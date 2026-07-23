@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -27,13 +27,14 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet
 public class PropBinAC2001 extends PropBinCSP {
 
     private IStateInt[] currentSupport0;
+
     private IStateInt[] currentSupport1;
 
     private int offset0;
+
     private int offset1;
 
     private final IntIterableBitSet vrms;
-
 
     public PropBinAC2001(IntVar x, IntVar y, Tuples tuples) {
         this(x, y, new CouplesTable(tuples, x, y));
@@ -59,71 +60,20 @@ public class PropBinAC2001 extends PropBinCSP {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        int support = 0;
-        boolean found = false;
-        vrms.clear();
-        vrms.setOffset(vars[0].getLB());
-        int ub0 = vars[0].getUB();
-        for (int val0 = vars[0].getLB(); val0 <= ub0; val0 = vars[0].nextValue(val0)) {
-            int ub1 = vars[1].getUB();
-            for (int val1 = vars[1].getLB(); val1 <= ub1; val1 = vars[1].nextValue(val1)) {
-                if (relation.isConsistent(val0, val1)) {
-                    support = val1;
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                vrms.add(val0);
-            } else
-                currentSupport0[val0 - offset0].set(support);
-
-            found = false;
-        }
-        vars[0].removeValues(vrms, this);
-
-        found = false;
-        vrms.clear();
-        vrms.setOffset(vars[1].getLB());
-        int ub1 = vars[1].getUB();
-        for (int val1 = vars[1].getLB(); val1 <= ub1; val1 = vars[1].nextValue(val1)) {
-            ub0 = vars[0].getUB();
-            for (int val0 = vars[0].getLB(); val0 <= ub0; val0 = vars[0].nextValue(val0)) {
-                if (relation.isConsistent(val0, val1)) {
-                    support = val0;
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                vrms.add(val1);
-            } else
-                currentSupport1[val1 - offset1].set(support);
-            found = false;
-        }
-        vars[1].removeValues(vrms, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (IntEventType.isInstantiate(mask)) {
-            onInstantiationOf(idxVarInProp);
-        } else {
-            if (idxVarInProp == 0) {
-                reviseV1();
-            } else {
-                reviseV0();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Bin_AC2001(" + vars[0].getName() + ", " + vars[1].getName() + ", " + this.relation.getClass().getSimpleName() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * updates the support for all values in the domain of v1, and remove unsupported values for v1
      *
@@ -140,7 +90,8 @@ public class PropBinAC2001 extends PropBinCSP {
                 int max1 = vars[0].getUB();
                 while (!found && support < max1) {
                     support = vars[0].nextValue(support);
-                    if (relation.isConsistent(support, val1)) found = true;
+                    if (relation.isConsistent(support, val1))
+                        found = true;
                 }
                 if (found) {
                     currentSupport1[val1 - offset1].set(support);
@@ -168,7 +119,8 @@ public class PropBinAC2001 extends PropBinCSP {
                 int max2 = vars[1].getUB();
                 while (!found && support < max2) {
                     support = vars[1].nextValue(support);
-                    if (relation.isConsistent(val0, support)) found = true;
+                    if (relation.isConsistent(val0, support))
+                        found = true;
                 }
                 if (found)
                     currentSupport0[val0 - offset0].set(support);

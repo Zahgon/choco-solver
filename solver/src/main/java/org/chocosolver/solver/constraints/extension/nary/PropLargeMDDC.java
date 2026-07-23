@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,9 +28,13 @@ import org.chocosolver.util.objects.graphs.MultivaluedDecisionDiagram;
 public class PropLargeMDDC extends Propagator<IntVar> {
 
     private final TIntSet yes;
+
     private final TIntSet[] sets;
+
     private final StoredSparseSet no;
+
     private final MultivaluedDecisionDiagram MDD;
+
     private final int nvars;
 
     /**
@@ -54,24 +58,13 @@ public class PropLargeMDDC extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        mddc();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int[] diag = MDD.getDiagram();
-            int l = 0;
-            int n = vars[l].getValue() - MDD.getOffset(l);
-            while (l < nvars - 1 && diag[n] > 0) {
-                l++;
-                n = diag[n] + vars[l].getValue() - MDD.getOffset(l);
-            }
-            return ESat.eval(l == nvars - 1 && diag[n] == MultivaluedDecisionDiagram.TERMINAL);
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void mddc() throws ContradictionException {
         yes.clear();
@@ -95,24 +88,28 @@ public class PropLargeMDDC extends Propagator<IntVar> {
 
     private boolean mddcSeekSupport(int node, int layer) {
         // If the node has already been visited
-        if (yes.contains(node)) return true;
-        if (no.contains(node)) return false;
+        if (yes.contains(node))
+            return true;
+        if (no.contains(node))
+            return false;
         // otherwise ...
         boolean res = false;
         // get the initial LB of the variable, required for 'contains'
         int o = MDD.getOffset(layer);
-        for (int i = 0; i < MDD.getNodeSize(layer); i++) { // for all node of the same layer
-            int sG = MDD.getEdge(node + i); // get the sub-mmd induced
+        for (int i = 0; i < MDD.getNodeSize(layer); i++) {
+            // for all node of the same layer
+            // get the sub-mmd induced
+            int sG = MDD.getEdge(node + i);
             // if there is a sub-mdds valid
-            if (sG != MultivaluedDecisionDiagram.EMPTY && vars[layer].contains(i + o)
-                    && (sG == MultivaluedDecisionDiagram.TERMINAL || mddcSeekSupport(sG, layer + 1))) {
+            if (sG != MultivaluedDecisionDiagram.EMPTY && vars[layer].contains(i + o) && (sG == MultivaluedDecisionDiagram.TERMINAL || mddcSeekSupport(sG, layer + 1))) {
                 res = true;
                 sets[layer].remove(i);
                 int l2 = layer;
                 while (l2 < nvars && sets[l2].isEmpty()) {
                     l2++;
                 }
-                if (l2 == nvars) break;
+                if (l2 == nvars)
+                    break;
             }
         }
         if (res) {

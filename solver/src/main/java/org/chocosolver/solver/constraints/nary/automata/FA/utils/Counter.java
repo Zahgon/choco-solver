@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,13 +18,12 @@ package org.chocosolver.solver.constraints.nary.automata.FA.utils;
 public class Counter implements ICounter {
 
     private int[][] costs;
+
     private Bounds bounds;
 
     public Counter(int[][] layer_value, int min, int max) {
         this.costs = layer_value;
         this.bounds = Bounds.makeBounds(min, min, max, max);
-
-
     }
 
     public Counter(int[][][] layer_value_state) {
@@ -37,19 +36,18 @@ public class Counter implements ICounter {
         }
     }
 
-
     @Override
     public Bounds bounds() {
-        return bounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double cost(int layer, int value) {
-        return this.costs[layer][value];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double cost(int layer, int value, int state) {
-        return cost(layer, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

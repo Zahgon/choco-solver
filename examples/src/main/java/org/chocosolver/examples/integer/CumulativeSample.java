@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 29/11/13
  * Time: 15:11
  */
-
 package org.chocosolver.examples.integer;
 
 import org.chocosolver.examples.AbstractProblem;
@@ -21,65 +20,39 @@ import org.chocosolver.solver.Model;
 import org.chocosolver.solver.Solver;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.Task;
-
 import java.util.Random;
-
 import static java.lang.System.out;
 import static org.chocosolver.solver.search.strategy.Search.lastConflict;
 import static org.chocosolver.solver.search.strategy.Search.minDomLBSearch;
 
-public class CumulativeSample extends AbstractProblem{
+public class CumulativeSample extends AbstractProblem {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    IntVar[] start;
 
-	IntVar[] start;
-	IntVar makespan;
+    IntVar makespan;
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public void buildModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void buildModel() {
-		model = new Model("Cumulative example: makespan minimisation");
-		IntVar capa = model.intVar(6);
-		int n = 10;
-		int max = 1000;
-		makespan = model.intVar("makespan", 0, max, true);
-		start = model.intVarArray("start", n, 0, max, true);
-		IntVar[] end = new IntVar[n];
-		IntVar[] duration = new IntVar[n];
-		IntVar[] height = new IntVar[n];
-		Task[] task = new Task[n];
-		Random rd = new Random(0);
-		for (int i = 0; i < n; i++) {
-			duration[i] = model.intVar(rd.nextInt(20) + 1);
-			height[i] = model.intVar(rd.nextInt(5) + 1);
-			end[i] = model.intOffsetView(start[i], duration[i].getValue());
-			task[i] = new Task(start[i], duration[i], end[i]);
-		}
-		model.cumulative(task, height, capa).post();
-		model.max(makespan, end).post();
-	}
+    @Override
+    public void configureSearch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void configureSearch() {
-		Solver r = model.getSolver();
-		r.setSearch(lastConflict(minDomLBSearch(start)));
-	}
+    @Override
+    public void solve() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void solve() {
-		model.setObjective(false, makespan);
-		while (model.getSolver().solve()) {
-			out.println("New solution found : " + makespan);
-		}
-		model.getSolver().printStatistics();
-	}
-
-	public static void main(String[] args){
-		new CumulativeSample().execute();
-	}
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

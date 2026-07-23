@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,7 +23,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.RealVar;
 import org.chocosolver.solver.variables.SetVar;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -34,11 +33,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import static org.chocosolver.solver.search.strategy.Search.*;
 
 /**
- *
  * <p>
  *     A Portfolio helper.
  * </p>
@@ -94,7 +91,6 @@ import static org.chocosolver.solver.search.strategy.Search.*;
  *     This class uses Java 8 streaming feature, and may be not compliant with older versions.
  * </p>
  *
- *
  * <p>
  * Project: choco.
  * @author Charles Prud'homme, Jean-Guillaume Fages
@@ -105,29 +101,38 @@ public class ParallelPortfolio {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////       VARIABLES       //////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    /** List of {@link Model}s to be executed in parallel. */
+    /**
+     * List of {@link Model}s to be executed in parallel.
+     */
     private final List<Model> models;
 
-    /** whether or not to use default search configurations for the different threads **/
+    /**
+     * whether or not to use default search configurations for the different threads *
+     */
     private boolean searchAutoConf;
 
-    /** This manager is used to synchronize nogood sharing.*/
+    /**
+     * This manager is used to synchronize nogood sharing.
+     */
     private NogoodStealer manager = NogoodStealer.NONE;
 
-    /** Stores whether or not prepare() method has been called */
+    /**
+     * Stores whether or not prepare() method has been called
+     */
     private boolean isPrepared = false;
 
     private AtomicBoolean solverTerminated = new AtomicBoolean(false);
+
     private AtomicBoolean solutionFound = new AtomicBoolean(false);
 
-    /** Point to (one of) the solver(s) which found a solution */
+    /**
+     * Point to (one of) the solver(s) which found a solution
+     */
     private Model finder;
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////      CONSTRUCTOR      //////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * Creates a new ParallelPortfolio
      * This class stores the models to be executed in parallel in a {@link ArrayList} initially empty.
@@ -152,199 +157,55 @@ public class ParallelPortfolio {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////          API          //////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    /**
-     * Calling this method will ensure that workers equipped with a restart policy not only
-     * record nogoods from themselves (based on {@link NogoodFromRestarts}) but also based on
-     * other workers of the portfolio.
-     * @implSpec
-     * It is assumed that all models in this portfolio are equivalent (ie, each variable has
-     * the same ID in each worker).
-     */
     public void stealNogoodsOnRestarts() {
-        this.manager = new NogoodStealer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Adds a model to the list of models to run in parallel.
-     * The model can either be a fresh one, ready for populating, or a populated one.
-     * </p>
-     * <p>
-     *     <b>Important:</b>
-     *  <ul>
-     *      <li>the populating process is not managed by this ParallelPortfolio
-     *  and should be done externally, with a dedicated method for example.
-     *  </li>
-     *  <li>
-     *      when dealing with optimization problems, the objective variables <b>HAVE</b> to be declared eagerly with
-     *      {@link Model#setObjective(boolean, Variable)}.
-     *  </li>
-     *  </ul>
-     *
-     * </p>
-     * @param model a model to add
-     */
-    public void addModel(Model model){
-        this.models.add(model);
+    public void addModel(Model model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Run the solve() instruction of every model of the portfolio in parallel.
-     *
-     * <p>
-     * Note that a call to {@link #getBestModel()} returns a model which has found the best solution.
-     * </p>
-     * @return <code>true</code> if and only if at least one new solution has been found.
-     * @throws SolverException if no model or only model has been added.
-     */
     public boolean solve() {
-        getSolverTerminated().set(false);
-        getSolutionFound().set(false);
-        if (!isPrepared) {
-            prepare();
-        }
-        ForkJoinPool forkJoinPool = new ForkJoinPool(models.size());
-        try {
-            forkJoinPool.submit(() -> models.parallelStream().forEach(m -> {
-                if (!getSolverTerminated().get()) {
-                    boolean so = m.getSolver().solve();
-                    if (!so || finder == m) {
-                        getSolverTerminated().set(true);
-                    }
-                }
-            })).get();
-        } catch (InterruptedException | ExecutionException | SolverException e) {
-            e.printStackTrace();
-        }
-        forkJoinPool.shutdownNow();
-        getSolverTerminated().set(false);// otherwise, solver.isStopCriterionMet() always returns true
-        if(getSolutionFound().get() && models.get(0).getResolutionPolicy()!=ResolutionPolicy.SATISFACTION) {
-            int bestAll = getBestModel().getSolver().getBestSolutionValue().intValue();
-            for (Model m : models) {
-                int mVal = m.getSolver().getBestSolutionValue().intValue();
-                if (m.getResolutionPolicy() == ResolutionPolicy.MAXIMIZE) {
-                    assert mVal <= bestAll : mVal + " > " + bestAll;
-                } else
-                    assert m.getResolutionPolicy() != ResolutionPolicy.MINIMIZE || mVal >= bestAll : mVal + " < " + bestAll;
-            }
-        }
-        return getSolutionFound().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the first model from the list which, either :
-     * <ul>
-     *     <li>
-     *         finds a solution when dealing with a satisfaction problem,
-     *     </li>
-     *     <li>
-     *         or finds (and possibly proves) the best solution when dealing with an optimization problem.
-     *     </li>
-     * </ul>
-     * or <tt>null</tt> if no such model exists.
-     * Note that there can be more than one "finder" in the list, yet, this method returns the index of the first one.
-     *
-     * @return the first model which finds a solution (or the best one) or <tt>null</tt> if no such model exists.
-     */
-    public Model getBestModel(){
-        return finder;
+    public Model getBestModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the (mutable!) list of models used in this ParallelPortfolio
-     */
-    public List<Model> getModels(){
-        return models;
+    public List<Model> getModels() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Attempts to find all solutions of the declared problem.
-     * <ul>
-     * <li>If the method returns an empty list:</li>
-     * <ul>
-     * <li>either a stop criterion (e.g., a time limit) stops the search before any solution has been found,</li>
-     * <li>or no solution exists for the problem (i.e., over-constrained).</li>
-     * </ul>
-     * <li>if the method returns a list with at least one element in it:</li>
-     * <ul>
-     * <li>either the resolution stops eagerly du to a stop criterion before finding all solutions,</li>
-     * <li>or all solutions have been found.</li>
-     * </ul>
-     * </ul>
-     * <p>
-     *
-     * Note that all variables will be recorded
-     *
-     * @return a list that contained the found solutions.
-     */
     public Stream<Solution> streamSolutions() {
-        Spliterator<Solution> it = new Spliterator<Solution>() {
-
-            @Override
-            public boolean tryAdvance(Consumer<? super Solution> action) {
-                if (solve()) {
-                    action.accept(new Solution(getBestModel()).record());
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public Spliterator<Solution> trySplit() {
-                return null;
-            }
-
-            @Override
-            public long estimateSize() {
-                return Long.MAX_VALUE;
-            }
-
-            @Override
-            public int characteristics() {
-                return Spliterator.ORDERED | Spliterator.DISTINCT | Spliterator.NONNULL | Spliterator.CONCURRENT;
-            }
-
-        };
-        return StreamSupport.stream(it, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////////////////////////   INTERNAL METHODS    //////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     @SuppressWarnings("unchecked")
-    public void prepare(){
-        isPrepared = true;
-        check();
-        for(int i=0;i<models.size();i++){
-            Solver s = models.get(i).getSolver();
-            s.addStopCriterion(() -> getSolverTerminated().get());
-            s.plugMonitor((IMonitorSolution) () -> updateFromSolution(s.getModel()));
-            if(searchAutoConf){
-                configureModel(i);
-            }
-        }
+    public void prepare() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private synchronized void updateFromSolution(Model m){
+    private synchronized void updateFromSolution(Model m) {
         if (m.getResolutionPolicy() == ResolutionPolicy.SATISFACTION) {
             finder = m;
             getSolutionFound().set(true);
-        }else{
-            int solverVal = ((IntVar)m.getObjective()).getValue();
+        } else {
+            int solverVal = ((IntVar) m.getObjective()).getValue();
             int bestVal = m.getSolver().getObjectiveManager().getBestSolutionValue().intValue();
-            if(m.getResolutionPolicy()==ResolutionPolicy.MAXIMIZE){
-                assert solverVal<=bestVal:solverVal+">"+bestVal;
-            }else
-                assert
-                    m.getResolutionPolicy() != ResolutionPolicy.MINIMIZE || solverVal >= bestVal :solverVal+"<"+bestVal;
-            if(solverVal == bestVal){
+            if (m.getResolutionPolicy() == ResolutionPolicy.MAXIMIZE) {
+                assert solverVal <= bestVal : solverVal + ">" + bestVal;
+            } else
+                assert m.getResolutionPolicy() != ResolutionPolicy.MINIMIZE || solverVal >= bestVal : solverVal + "<" + bestVal;
+            if (solverVal == bestVal) {
                 getSolutionFound().set(true);
                 finder = m;
                 if (m.getResolutionPolicy() == ResolutionPolicy.MAXIMIZE) {
                     models.forEach(s1 -> s1.getSolver().getObjectiveManager().updateBestLB(bestVal));
-                }else {
+                } else {
                     models.forEach(s1 -> s1.getSolver().getObjectiveManager().updateBestUB(bestVal));
                 }
             }
@@ -355,18 +216,17 @@ public class ParallelPortfolio {
         Model worker = getModels().get(workerID);
         Solver solver = worker.getSolver();
         ResolutionPolicy policy = worker.getResolutionPolicy();
-
         // compute decision variables
         Variable[] varsX;
         if (solver.getSearch() != null && solver.getSearch().getVariables().length > 0) {
             varsX = solver.getSearch().getVariables();
-        }else{
+        } else {
             varsX = worker.getVars();
         }
         IntVar[] ivars = new IntVar[varsX.length];
         SetVar[] svars = new SetVar[varsX.length];
         RealVar[] rvars = new RealVar[varsX.length];
-        int ki=0,ks=0,kr=0;
+        int ki = 0, ks = 0, kr = 0;
         for (Variable aVarsX : varsX) {
             if ((aVarsX.getTypeAndKind() & Variable.INT) > 0) {
                 ivars[ki++] = (IntVar) aVarsX;
@@ -381,74 +241,45 @@ public class ParallelPortfolio {
         ivars = Arrays.copyOf(ivars, ki);
         svars = Arrays.copyOf(svars, ks);
         rvars = Arrays.copyOf(rvars, kr);
-
         // set heuristic
         boolean opt = policy != ResolutionPolicy.SATISFACTION;
-        switch (workerID) {
+        switch(workerID) {
             case 0:
                 // DWD  + fast restart + LC (+ B2V)
-                solver.setSearch(
-                        lastConflict(
-                                VarH.DOMWDEG.make(solver, ivars, ValH.BEST, opt)
-                        )
-                );
-                Restarts.LUBY.declare(solver, 500, 0.d,5000);
+                solver.setSearch(lastConflict(VarH.DOMWDEG.make(solver, ivars, ValH.BEST, opt)));
+                Restarts.LUBY.declare(solver, 500, 0.d, 5000);
                 manager.add(worker);
                 break;
             case 1:
-                solver.setSearch(
-                        lastConflict(
-                                VarH.CHS.make(solver, ivars, ValH.MIN, opt)
-                        )
-                );
+                solver.setSearch(lastConflict(VarH.CHS.make(solver, ivars, ValH.MIN, opt)));
                 Restarts.LUBY.declare(solver, 500, 0.d, 5000);
                 manager.add(worker);
                 break;
             case 2:
                 // input order + LC
-                solver.setSearch(
-                        lastConflict(
-                                VarH.INPUT.make(solver, ivars, ValH.MIN, opt)
-                        )
-                );
+                solver.setSearch(lastConflict(VarH.INPUT.make(solver, ivars, ValH.MIN, opt)));
                 manager.add(worker);
                 break;
             case 3:
-                if(!opt) {
-                    solver.setSearch(
-                            lastConflict(
-                                    VarH.DOMWDEGR.make(solver, ivars, ValH.MIN, opt)
-                            )
-                    );
+                if (!opt) {
+                    solver.setSearch(lastConflict(VarH.DOMWDEGR.make(solver, ivars, ValH.MIN, opt)));
                     Restarts.LUBY.declare(solver, 500, 0.d, 5000);
                     break;
-                }else{
+                } else {
                     // input order + LC + LNS
-                    solver.setSearch(
-                            lastConflict(
-                                    VarH.INPUT.make(solver, ivars, ValH.MIN, opt)
-                            )
-                    );
+                    solver.setSearch(lastConflict(VarH.INPUT.make(solver, ivars, ValH.MIN, opt)));
                     solver.setLNS(INeighborFactory.blackBox(ivars), new FailCounter(solver.getModel(), 1000));
                 }
                 manager.add(worker);
                 break;
             case 4:
                 // ABS  + fast restart + LC
-                solver.setSearch(
-                        lastConflict(
-                                VarH.ABS.make(solver, ivars, ValH.DEFAULT, opt)
-                        )
-                );
+                solver.setSearch(lastConflict(VarH.ABS.make(solver, ivars, ValH.DEFAULT, opt)));
                 Restarts.LUBY.declare(solver, 500, 0.d, 5000);
                 break;
             case 5:
                 // DWD  + fast restart + COS
-                solver.setSearch(
-                        Search.conflictOrderingSearch(
-                                VarH.DOMWDEG.make(solver, ivars, ValH.MIN, opt)
-                        )
-                );
+                solver.setSearch(Search.conflictOrderingSearch(VarH.DOMWDEG.make(solver, ivars, ValH.MIN, opt)));
                 Restarts.LUBY.declare(solver, 500, 0.d, 5000);
                 solver.setSearch(lastConflict(solver.getSearch()));
                 break;
@@ -457,27 +288,19 @@ public class ParallelPortfolio {
                 if (!opt) {
                     solver.setSearch(VarH.DOMWDEG.make(solver, ivars, ValH.MIN, false));
                 } else {
-                    solver.setSearch(
-                            lastConflict(
-                                    VarH.DOMWDEGR.make(solver, ivars, ValH.MIN, opt)
-                            )
-                    );
+                    solver.setSearch(lastConflict(VarH.DOMWDEGR.make(solver, ivars, ValH.MIN, opt)));
                     Restarts.LUBY.declare(solver, 500, 0.d, 5000);
                 }
                 break;
             case 7:
-                solver.setSearch(
-                        lastConflict(
-                                VarH.CHS.make(solver, ivars, ValH.MIN, opt)
-                        )
-                );
+                solver.setSearch(lastConflict(VarH.CHS.make(solver, ivars, ValH.MIN, opt)));
                 Restarts.LUBY.declare(solver, 40, 0.d, 5000);
                 manager.add(worker);
                 break;
             default:
                 // random search (various seeds) + LNS if optim
-                solver.setSearch(lastConflict(randomSearch(ivars,workerID)));
-                if(policy!=ResolutionPolicy.SATISFACTION){
+                solver.setSearch(lastConflict(randomSearch(ivars, workerID)));
+                if (policy != ResolutionPolicy.SATISFACTION) {
                     solver.setLNS(INeighborFactory.blackBox(ivars), new FailCounter(solver.getModel(), 1000));
                 }
                 solver.plugMonitor(new NogoodFromRestarts(worker, manager));
@@ -485,40 +308,39 @@ public class ParallelPortfolio {
                 break;
         }
         // complete with set default search
-        if(ks>0) {
-            solver.setSearch(solver.getSearch(),setVarSearch(svars));
+        if (ks > 0) {
+            solver.setSearch(solver.getSearch(), setVarSearch(svars));
         }
         // complete with real default search
-        if(kr>0) {
-            solver.setSearch(solver.getSearch(),realVarSearch(rvars));
+        if (kr > 0) {
+            solver.setSearch(solver.getSearch(), realVarSearch(rvars));
         }
     }
 
-    private void check(){
+    private void check() {
         if (models.size() == 0) {
             throw new SolverException("No model found in the ParallelPortfolio.");
         }
-        if(models.get(0).getResolutionPolicy() != ResolutionPolicy.SATISFACTION) {
+        if (models.get(0).getResolutionPolicy() != ResolutionPolicy.SATISFACTION) {
             Variable objective = models.get(0).getObjective();
             if (objective == null) {
                 throw new UnsupportedOperationException("No objective has been defined");
             }
             if ((objective.getTypeAndKind() & Variable.REAL) != 0) {
-                for(Constraint c : models.get(0).getCstrs()){
-                    if(c instanceof RealConstraint){
-                        throw new UnsupportedOperationException("" +
-                                "Ibex is not multithread safe, ParallelPortfolio cannot be used");
+                for (Constraint c : models.get(0).getCstrs()) {
+                    if (c instanceof RealConstraint) {
+                        throw new UnsupportedOperationException("" + "Ibex is not multithread safe, ParallelPortfolio cannot be used");
                     }
                 }
             }
         }
     }
 
-    private synchronized AtomicBoolean getSolverTerminated(){
+    private synchronized AtomicBoolean getSolverTerminated() {
         return solverTerminated;
     }
 
-    private synchronized AtomicBoolean getSolutionFound(){
+    private synchronized AtomicBoolean getSolutionFound() {
         return solutionFound;
     }
 }

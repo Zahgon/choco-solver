@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,9 +19,13 @@ package org.chocosolver.util.objects;
 public class ArrayVal implements IVal {
 
     private final double[] Av;
+
     private final double[] mAv;
+
     private final int size;
-    private final int os;  // offset
+
+    // offset
+    private final int os;
 
     public ArrayVal(int size, int os) {
         this.size = size;
@@ -32,28 +36,21 @@ public class ArrayVal implements IVal {
 
     @Override
     public double activity(int value) {
-        return Av[value - os];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void setactivity(int value, double activity) {
-        Av[value - os] = activity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void update(int nb_probes) {
-        double activity, oldmA, U;
-        for (int j = 0; j < Av.length; j++) {
-            activity = Av[j];
-            oldmA = mAv[j];
-            U = activity - oldmA;
-            mAv[j] += (U / nb_probes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void transfer() {
-        System.arraycopy(mAv, 0, Av, 0, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

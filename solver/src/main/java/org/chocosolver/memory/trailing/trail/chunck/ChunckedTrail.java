@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,7 +17,7 @@ import org.chocosolver.memory.IStorage;
  * @author Charles Prud'homme
  * @since 29/05/2016
  */
-public abstract class ChunckedTrail<W extends World> implements IStorage{
+public abstract class ChunckedTrail<W extends World> implements IStorage {
 
     /**
      * The worlds.
@@ -29,40 +29,17 @@ public abstract class ChunckedTrail<W extends World> implements IStorage{
      */
     protected W current;
 
-
-    /**
-     * Moving down to the previous world.
-     *
-     * @param worldIndex current world index
-     */
     @Override
     public void worldPop(int worldIndex) {
-        current.revert();
-        if (worldIndex > 0) {
-            current = worlds[worldIndex - 1];
-        }else {
-            current = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void worldCommit(int worldIndex) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the allocated trail size.
-     *
-     * @return a positive number
-     */
     public int allocated() {
-        int n = 0;
-        for (World w : worlds) {
-            if (w != null) {
-                n += w.allocated();
-            }
-        }
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

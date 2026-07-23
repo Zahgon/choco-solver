@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,8 +11,6 @@ package org.chocosolver.solver.search.limits;
 
 import org.chocosolver.util.criteria.Criterion;
 import org.chocosolver.util.criteria.LongCriterion;
-
-
 
 /**
  * An interface to define count smth during search process
@@ -24,7 +22,7 @@ import org.chocosolver.util.criteria.LongCriterion;
  * @see SolutionCounter
  * @since 15 juil. 2010
  */
-public interface ICounter extends Criterion, LongCriterion{
+public interface ICounter extends Criterion, LongCriterion {
 
     void init();
 
@@ -36,41 +34,45 @@ public interface ICounter extends Criterion, LongCriterion{
 
     long currentValue();
 
-    enum Impl implements ICounter{
+    enum Impl implements ICounter {
+
         None {
+
             @Override
             public boolean isMet(long value) {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean isMet() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void init() {
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void update() {
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public long getLimitValue() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            public void overrideLimit(long newLimit) {}
+            public void overrideLimit(long newLimit) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
 
             @Override
             public long currentValue() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
-    }
 
+    }
 }

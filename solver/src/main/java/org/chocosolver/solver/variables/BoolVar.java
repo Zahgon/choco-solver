@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,7 +14,6 @@ import org.chocosolver.solver.constraints.nary.cnf.ILogical;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.expression.discrete.relational.ReExpression;
 import org.chocosolver.util.ESat;
-
 import java.util.HashSet;
 
 /**
@@ -27,7 +26,9 @@ import java.util.HashSet;
 public interface BoolVar extends IntVar, ILogical, ReExpression {
 
     int kFALSE = 0;
+
     int kTRUE = 1;
+
     int kUNDEF = 2;
 
     ESat getBooleanValue();
@@ -38,22 +39,22 @@ public interface BoolVar extends IntVar, ILogical, ReExpression {
 
     BoolVar not();
 
-	boolean hasNot();
+    boolean hasNot();
 
     void _setNot(BoolVar not);
 
     @Override
     default IntVar intVar() {
-        return boolVar();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default BoolVar boolVar(){
-        return this;
+    default BoolVar boolVar() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default void extractVar(HashSet<IntVar> variables){
-        variables.add(this);
+    default void extractVar(HashSet<IntVar> variables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

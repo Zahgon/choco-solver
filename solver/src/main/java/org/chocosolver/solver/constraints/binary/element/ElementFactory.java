@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,6 +22,7 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeS
  * Project: choco.
  */
 public class ElementFactory {
+
     private ElementFactory() {
     }
 
@@ -55,25 +56,7 @@ public class ElementFactory {
         return c;
     }
 
-    /**
-     * Detect and return the most adapted Element propagator wrt to the values in TABLE
-     *
-     * @param VALUE  the result variable
-     * @param TABLE  the array of values
-     * @param INDEX  the index variable
-     * @param OFFSET the offset
-     * @return an Element constraint
-     */
     public static Constraint detect(IntVar VALUE, int[] TABLE, IntVar INDEX, int OFFSET) {
-        // first chech the variables match
-        int st = sawtooth(TABLE);
-        if (st == -1) { // all values from TABLE are the same OR TABLE only contains one value
-            assert TABLE[0] == TABLE[TABLE.length - 1];
-            return new Constraint("FAKE_ELMT",
-                    new PropMember(INDEX, new IntIterableRangeSet(OFFSET, OFFSET + TABLE.length - 1)),
-                    new PropEqualXC(VALUE, TABLE[0])
-            );
-        }
-        return new Constraint(ConstraintsName.ELEMENT, new PropElement(VALUE, TABLE, INDEX, OFFSET));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

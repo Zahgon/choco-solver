@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,16 +29,15 @@ public class PropNotMemberIntSet extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private IntVar iv;
+
     private SetVar sv;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public PropNotMemberIntSet(IntVar iv, SetVar sv) {
-        super(new Variable[]{iv, sv}, PropagatorPriority.UNARY, true);
+        super(new Variable[] { iv, sv }, PropagatorPriority.UNARY, true);
         this.iv = iv;
         this.sv = sv;
     }
@@ -46,52 +45,23 @@ public class PropNotMemberIntSet extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vidx) {
-        if(vidx == 0) {
-            return IntEventType.instantiation();
-        }else{
-            return SetEventType.VOID.getMask();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (iv.isInstantiated()) {
-            sv.remove(iv.getValue(), this);
-			setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int vidx, int evtmask) throws ContradictionException {
-        assert iv.isInstantiated();
-        sv.remove(iv.getValue(), this);
-		setPassive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (iv.isInstantiated()) {
-            int v = iv.getValue();
-            if (sv.getUB().contains(v)) {
-                if (sv.getLB().contains(v)) {
-                    return ESat.FALSE;
-                } else {
-                    return ESat.UNDEFINED;
-                }
-            } else {
-                return ESat.TRUE;
-            }
-        } else {
-            for (int v = iv.getLB(); v <= iv.getUB(); v = iv.nextValue(v)) {
-                if (!sv.getLB().contains(v)) {
-                    return ESat.UNDEFINED;
-                }
-            }
-        }
-        return ESat.FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

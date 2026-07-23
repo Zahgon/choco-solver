@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -27,20 +27,22 @@ import org.chocosolver.util.procedure.IntProcedure;
 public class PropOffSet extends Propagator<SetVar> {
 
     private int offSet, tmp;
+
     private SetVar tmpSet;
+
     private IntProcedure forced, removed;
+
     private ISetDeltaMonitor[] sdm;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * set2 is an offSet view of set1
      * x in set1 <=> x+offSet in set2
      */
     public PropOffSet(SetVar set1, SetVar set2, int offSet) {
-        super(new SetVar[]{set1, set2}, PropagatorPriority.UNARY, true);
+        super(new SetVar[] { set1, set2 }, PropagatorPriority.UNARY, true);
         this.offSet = offSet;
         sdm = new ISetDeltaMonitor[2];
         sdm[0] = vars[0].monitorDelta(this);
@@ -52,62 +54,18 @@ public class PropOffSet extends Propagator<SetVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        // kernel
-        for (int j : vars[0].getLB()) {
-            vars[1].force(j + offSet, this);
-        }
-        for (int j : vars[1].getLB()) {
-            vars[0].force(j - offSet, this);
-        }
-        // envelope
-        for (int j : vars[0].getUB()) {
-            if (!vars[1].getUB().contains(j + offSet)) {
-                vars[0].remove(j, this);
-            }
-        }
-        for (int j : vars[1].getUB()) {
-            if (!vars[0].getUB().contains(j - offSet)) {
-                vars[1].remove(j, this);
-            }
-        }
-        sdm[0].unfreeze();
-        sdm[1].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int v, int mask) throws ContradictionException {
-        sdm[v].freeze();
-        if (v == 0) {
-            tmp = offSet;
-            tmpSet = vars[1];
-        } else {
-            tmp = -offSet;
-            tmpSet = vars[0];
-        }
-        sdm[v].forEach(forced, SetEventType.ADD_TO_KER);
-        sdm[v].forEach(removed, SetEventType.REMOVE_FROM_ENVELOPE);
-        sdm[v].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        for (int j : vars[0].getLB()) {
-            if (!vars[1].getUB().contains(j + offSet)) {
-                return ESat.FALSE;
-            }
-        }
-        for (int j : vars[1].getLB()) {
-            if (!vars[0].getUB().contains(j - offSet)) {
-                return ESat.FALSE;
-            }
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

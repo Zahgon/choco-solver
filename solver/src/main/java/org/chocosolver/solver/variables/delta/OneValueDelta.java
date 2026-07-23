@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,49 +22,37 @@ import org.chocosolver.solver.search.loop.TimeStampedObject;
 public final class OneValueDelta extends TimeStampedObject implements IEnumDelta {
 
     private int value;
+
     private ICause cause;
+
     private boolean set;
 
     public OneValueDelta(IEnvironment environment) {
         super(environment);
     }
 
-	@Override
+    @Override
     public void lazyClear() {
-        if (needReset()) {
-            set = false;
-            resetStamp();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int value, ICause cause) {
-		lazyClear();
-        this.value = value;
-        this.cause = cause;
-        set = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int get(int idx) {
-        if (idx < 1) {
-            return value;
-        } else {
-            throw new IndexOutOfBoundsException("OneValueDelta#get(): size must be checked before!");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICause getCause(int idx) {
-        if (idx < 1) {
-            return cause;
-        } else {
-            throw new IndexOutOfBoundsException("OneValueDelta#get(): size must be checked before!");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return set ? 1 : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

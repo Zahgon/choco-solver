@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -25,7 +25,6 @@ import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.iterators.EvtScheduler;
 import org.chocosolver.util.iterators.IntVarValueIterator;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableSet;
-
 import java.util.Iterator;
 
 /**
@@ -73,341 +72,188 @@ public class FixedIntVarImpl extends AbstractVariable implements IntVar {
 
     @Override
     public boolean removeValue(int value, ICause cause) throws ContradictionException {
-        if (value == constante) {
-            assert cause != null;
-            model.getSolver().getEventObserver().removeValue(this, constante, cause);
-            this.contradiction(cause, "unique value removal");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeValues(IntIterableSet values, ICause cause) throws ContradictionException {
-        if (values.contains(constante)) {
-            assert cause != null;
-            model.getSolver().getEventObserver().removeValue(this, constante, cause);
-            this.contradiction(cause, "unique value removal");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeAllValuesBut(IntIterableSet values, ICause cause) throws ContradictionException {
-        if (!values.contains(constante)) {
-            assert cause != null;
-            model.getSolver().getEventObserver().removeValue(this, constante, cause);
-            this.contradiction(cause, "unique value removal");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeInterval(int from, int to, ICause cause) throws ContradictionException {
-        if (from <= constante && constante <= to) {
-            assert cause != null;
-            model.getSolver().getEventObserver().removeValue(this, constante, cause);
-            this.contradiction(cause, "unique value removal");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean instantiateTo(int value, ICause cause) throws ContradictionException {
-        if (value != constante) {
-            assert cause != null;
-            model.getSolver().getEventObserver().instantiateTo(this, value, cause, constante, constante);
-            this.contradiction(cause, "outside domain instantitation");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateLowerBound(int value, ICause cause) throws ContradictionException {
-        if (value > constante) {
-            assert cause != null;
-            model.getSolver().getEventObserver().updateLowerBound(this, value, constante, cause);
-            this.contradiction(cause, "outside domain update bound");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateUpperBound(int value, ICause cause) throws ContradictionException {
-        if (value < constante) {
-            assert cause != null;
-            model.getSolver().getEventObserver().updateUpperBound(this, value, constante, cause);
-            this.contradiction(cause, "outside domain update bound");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBounds(int lb, int ub, ICause cause) throws ContradictionException {
-        if (lb > constante){
-            assert cause != null;
-            model.getSolver().getEventObserver().updateLowerBound(this, lb, constante, cause);
-            this.contradiction(cause, "outside domain update bound");
-        }else if(ub < constante){
-            model.getSolver().getEventObserver().updateUpperBound(this, ub, constante, cause);
-            this.contradiction(cause, "outside domain update bound");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(int value) {
-        return constante == value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInstantiatedTo(int value) {
-        return constante == value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getValue() {
-        return constante;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLB() {
-        return constante;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getUB() {
-        return constante;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDomainSize() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRange() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int nextValue(int v) {
-        if (v < constante) {
-            return constante;
-        } else {
-            return Integer.MAX_VALUE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int nextValueOut(int v) {
-        if(v == constante -1){
-            return constante + 1;
-        }else{
-            return v + 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previousValue(int v) {
-        if (v > constante) {
-            return constante;
-        } else {
-            return Integer.MIN_VALUE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previousValueOut(int v) {
-        if(v == constante + 1){
-            return constante - 1;
-        }else{
-            return v - 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasEnumeratedDomain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NoDelta getDelta() {
-        return NoDelta.singleton;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInstantiated() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override//void (a constant receives no event)
+    //void (a constant receives no event)
+    @Override
     public void addMonitor(IVariableMonitor monitor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override//void (a constant receives no event)
+    //void (a constant receives no event)
+    @Override
     public void removeMonitor(IVariableMonitor monitor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override//void (a constant receives no event)
+    //void (a constant receives no event)
+    @Override
     public void subscribeView(IView view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     @SuppressWarnings("unchecked")
     @Override
     public IIntDeltaMonitor monitorDelta(ICause propagator) {
-        return IIntDeltaMonitor.Default.NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void createDelta() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override//void (a constant receives no event)
+    //void (a constant receives no event)
+    @Override
     public void notifyPropagators(IEventType event, ICause cause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override//void (a constant receives no event)
+    //void (a constant receives no event)
+    @Override
     public void notifyMonitors(IEventType event) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override//void (a constant receives no event)
+    //void (a constant receives no event)
+    @Override
     public void notifyViews(IEventType event, ICause cause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name + " = " + constante;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTypeAndKind() {
-        return Variable.INT | Variable.CSTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EvtScheduler createScheduler() {
-        return new IntEvtScheduler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DisposableValueIterator getValueIterator(boolean bottomUp) {
-        if (_viterator == null || _viterator.isNotReusable()) {
-            _viterator = new DisposableValueIterator() {
-
-                /**
-                 * Set to <tt>true</tt> if iteration has not started yet, <tt>false</tt> otherwise
-                 */
-                boolean _next;
-
-                @Override
-                public void bottomUpInit() {
-                    super.bottomUpInit();
-                    _next = true;
-                }
-
-                @Override
-                public void topDownInit() {
-                    super.topDownInit();
-                    _next = true;
-                }
-
-                @Override
-                public boolean hasNext() {
-                    return _next;
-                }
-
-                @Override
-                public boolean hasPrevious() {
-                    return _next;
-                }
-
-                @Override
-                public int next() {
-                    _next = false;
-                    return constante;
-                }
-
-                @Override
-                public int previous() {
-                    _next = false;
-                    return constante;
-                }
-
-            };
-        }
-        if (bottomUp) {
-            _viterator.bottomUpInit();
-        } else {
-            _viterator.topDownInit();
-        }
-        return _viterator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DisposableRangeIterator getRangeIterator(boolean bottomUp) {
-        if (_riterator == null || _riterator.isNotReusable()) {
-            _riterator = new DisposableRangeIterator() {
-                /**
-                 * Set to <tt>true<tt/> if the iteration has not started yet, <tt>false<tt/> otherwise
-                 */
-                boolean _next;
-
-                @Override
-                public void bottomUpInit() {
-                    super.bottomUpInit();
-                    _next = true;
-                }
-
-                @Override
-                public void topDownInit() {
-                    super.topDownInit();
-                    _next = true;
-                }
-
-                @Override
-                public boolean hasNext() {
-                    return _next;
-                }
-
-                @Override
-                public boolean hasPrevious() {
-                    return _next;
-                }
-
-                @Override
-                public void next() {
-                    _next = false;
-                }
-
-                @Override
-                public void previous() {
-                    _next = false;
-                }
-
-                @Override
-                public int min() {
-                    return constante;
-                }
-
-                @Override
-                public int max() {
-                    return constante;
-                }
-            };
-        }
-        if (bottomUp) {
-            _riterator.bottomUpInit();
-        } else {
-            _riterator.topDownInit();
-        }
-        return _riterator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Integer> iterator() {
-        _javaIterator.reset();
-        return _javaIterator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -39,18 +38,21 @@ public class PropBoolChannel extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
+
     private int offSet;
+
     private BoolVar[] bools;
+
     private SetVar set;
+
     private ISetDeltaMonitor sdm;
+
     private IntProcedure setForced, setRemoved;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Channeling between a set variable and boolean variables
      * i in setVar <=> boolVars[i-offSet] = TRUE
@@ -59,7 +61,7 @@ public class PropBoolChannel extends Propagator<Variable> {
      * @param boolVars an array of boolean variables
      */
     public PropBoolChannel(SetVar setVar, BoolVar[] boolVars, final int offSet) {
-        super(ArrayUtils.append(boolVars, new Variable[]{setVar}), PropagatorPriority.UNARY, true);
+        super(ArrayUtils.append(boolVars, new Variable[] { setVar }), PropagatorPriority.UNARY, true);
         this.n = boolVars.length;
         this.bools = new BoolVar[n];
         for (int i = 0; i < n; i++) {
@@ -76,71 +78,18 @@ public class PropBoolChannel extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        for (int i = 0; i < n; i++) {
-            if (bools[i].isInstantiated()) {
-                if (bools[i].getValue() == 0) {
-                    set.remove(i + offSet, this);
-                } else {
-                    set.force(i + offSet, this);
-                }
-            } else if (!set.getUB().contains(i + offSet)) {
-                bools[i].setToFalse(this);
-            }
-        }
-        ISetIterator iter = set.getUB().iterator();
-        while (iter.hasNext()){
-            int j = iter.nextInt();
-            if (j < offSet || j >= n + offSet) {
-                set.remove(j, this);
-            }
-        }
-        iter = set.getLB().iterator();
-        while (iter.hasNext()){
-            int j = iter.nextInt();
-            bools[j - offSet].setToTrue(this);
-        }
-        sdm.unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int i, int mask) throws ContradictionException {
-        if (i < n) {
-            if (bools[i].getValue() == 0) {
-                set.remove(i + offSet, this);
-            } else {
-                set.force(i + offSet, this);
-            }
-        } else {
-            sdm.freeze();
-            sdm.forEach(setForced, SetEventType.ADD_TO_KER);
-            sdm.forEach(setRemoved, SetEventType.REMOVE_FROM_ENVELOPE);
-            sdm.unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        ISetIterator iter = set.getLB().iterator();
-        while (iter.hasNext()){
-            int i = iter.nextInt() - offSet;
-            if (i < 0 || i >= bools.length || bools[i].isInstantiatedTo(0)) {
-                return ESat.FALSE;
-            }
-        }
-        for (int i = 0; i < n; i++) {
-            if (bools[i].isInstantiatedTo(1)) {
-                if (!set.getUB().contains(i + offSet)) {
-                    return ESat.FALSE;
-                }
-            }
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

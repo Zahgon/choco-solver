@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -42,17 +42,6 @@ public class MoveBinaryDDS extends MoveBinaryLDS {
 
     @Override
     public boolean extend(Solver solver) {
-        boolean extended = false;
-        Decision current = strategy.getDecision();
-        if (current != null) { // null means there is no more decision
-            solver.getDecisionPath().pushDecision(current);
-            solver.getEnvironment().worldPush();
-            if (dis.get() == 1) {
-                solver.getDecisionPath().getLastDecision().buildNext();
-            }
-            dis.add(-1);
-            extended = true;
-        }
-        return extended;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

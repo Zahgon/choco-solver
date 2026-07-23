@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.examples.AbstractProblem;
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
 import org.kohsuke.args4j.Option;
-
 
 /**
  * Costas Arrays
@@ -33,46 +32,18 @@ import org.kohsuke.args4j.Option;
 public class CostasArrays extends AbstractProblem {
 
     @Option(name = "-o", usage = "Costas array size.", required = false)
-    private static int n = 14;  // should be <15 to be solved quickly
+    private static int // should be <15 to be solved quickly
+    n = 14;
 
     IntVar[] vars, vectors;
 
     @Override
-	public void buildModel() {
-		model = new Model("CostasArrays");
-		vars = model.intVarArray("v", n, 0, n - 1, false);
-		vectors = new IntVar[(n * (n - 1)) / 2];
-		for (int i = 0, k = 0; i < n; i++) {
-			for (int j = i + 1; j < n; j++, k++) {
-				IntVar d = model.intVar(model.generateName(), -n, n, false);
-				model.arithm(d, "!=", 0).post();
-				model.sum(new IntVar[]{vars[i], d}, "=", vars[j]).post();
-				vectors[k] = model.intOffsetView(d, 2 * n * (j - i));
-			}
-		}
-		model.allDifferent(vars, "AC").post();
-		model.allDifferent(vectors, "BC").post();
-
-		// symmetry-breaking
-		model.arithm(vars[0], "<", vars[n - 1]).post();
-	}
+    public void buildModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-		model.getSolver().printStatistics();
-        StringBuilder s = new StringBuilder();
-        for (int i = 0; i < n; i++) {
-            s.append("|");
-            for (int j = 0; j < n; j++) {
-                if (j == vars[i].getValue()) {
-                    s.append("x|");
-                } else {
-                    s.append("-|");
-                }
-            }
-            s.append("\n");
-        }
-        System.out.println(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

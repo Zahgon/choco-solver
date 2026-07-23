@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.search.measure;
 
 import org.chocosolver.solver.objective.IBoundsManager;
 import org.chocosolver.solver.search.SearchState;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -47,7 +46,7 @@ public final class MeasuresRecorder extends Measures {
         getTimeCountInNanoSeconds();
         out.defaultWriteObject();
     }
-    
+
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         // our "pseudo-constructor"
         in.defaultReadObject();
@@ -57,146 +56,76 @@ public final class MeasuresRecorder extends Measures {
 
     @Override
     public long getTimeCountInNanoSeconds() {
-        timeCount = currentNanoTime.getAsLong();
-        return super.getTimeCountInNanoSeconds();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateTimeToBestSolution() {
-        timeToBestSolution = currentNanoTime.getAsLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Start the stopwatch, to compute resolution time
-     *
-     */
     public void startStopwatch() {
-        startingTime = System.nanoTime();
-        currentNanoTime = () -> System.nanoTime() - startingTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Stop the stopwatch, the resolution time is fixed.
-     */
     public void stopStopwatch() {
-        timeCount = currentNanoTime.getAsLong();
-        currentNanoTime = () -> timeCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //****************************************************************************************************************//
     //**************************************** SETTERS ***************************************************************//
     //****************************************************************************************************************//
-
-    /**
-     * Update the name of the model to Measures
-     * @param name name of the model
-     */
-    public final void setModelName(String name){
-        this.modelName = name;
+    public final void setModelName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * indicates whether or not the optimum has been found and proved
-     * @param objectiveOptimal <tt>true</tt> if the objective is proven to be optimal
-     */
     public final void setObjectiveOptimal(boolean objectiveOptimal) {
-        this.objectiveOptimal = objectiveOptimal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reset every measure to its default value (mostly 0)
-     */
     public void reset() {
-        state = SearchState.NEW;
-        objectiveOptimal = false;
-        solutionCount = 0;
-        stopStopwatch();
-        timeCount = 0;
-        nodeCount = 0;
-        backtrackCount = 0;
-        failCount = 0;
-        restartCount = 0;
-        depth = 0;
-        maxDepth = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //****************************************************************************************************************//
     //**************************************** INCREMENTERS **********************************************************//
     //****************************************************************************************************************//
-
-    /**
-     * increment node counter
-     */
     public final void incNodeCount() {
-        nodeCount++;
-        depth = getCurrentDepth();
-        maxDepth = Math.max(maxDepth, depth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * increment backtrack counter
-     */
     public final void incBackTrackCount() {
-        backtrackCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * increment backtrack counter
-     */
     public final void incBackjumpCount() {
-        backjumpCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * increment fail counter
-     */
     public final void incFailCount() {
-        failCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * increment fail counter
-     */
     public final void incFixpointCount() {
-        fixpointCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * increment restart counter
-     */
     public final void incRestartCount() {
-        restartCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * increment solution counter
-     */
     public final void incSolutionCount() {
-        solutionCount++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Update the current search state
-     * @param state new search state
-     */
     public final void setSearchState(SearchState state) {
-        Objects.requireNonNull(state);
-        this.state = state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the bounds managed
-     * @param boundsManager new bound manager
-     */
     public final void setBoundsManager(IBoundsManager boundsManager) {
-        Objects.requireNonNull(boundsManager);
-        this.boundsManager = boundsManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void setReadingTimeCount(long readingTimeCount) {
-        if(this.readingTimeCount <= 0) {
-            this.readingTimeCount = readingTimeCount;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

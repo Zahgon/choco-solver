@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,7 +20,6 @@ import org.chocosolver.solver.variables.events.IEventType;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.iterators.EvtScheduler;
 import org.chocosolver.util.objects.queues.CircularQueue;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -45,18 +44,22 @@ public class PropagationEngine {
      * Mask to deal with emptiness (see {@link #notEmpty})
      */
     private static final int WORD_MASK = 0xffffffff;
+
     /**
      * The model declaring this engine
      */
     private final Model model;
+
     /**
      * The array of propagators to execute
      */
     private final List<Propagator> propagators;
+
     /**
      * To deal with propagators added dynamically
      */
     private final DynPropagators dynPropagators;
+
     /**
      * The main structure of this engine: seven circular queues,
      * each of them is dedicated to store propagator to execute wrt their priority.
@@ -66,22 +69,27 @@ public class PropagationEngine {
     private final CircularQueue<Variable> var_queue;
 
     private final CircularQueue<Propagator> awake_queue;
+
     /**
      * The last propagator executed
      */
     private Propagator lastProp;
+
     /**
      * One bit per queue: true if the queue is not empty.
      */
     private int notEmpty;
+
     /**
      * PropagatorEventType's mask for delayed propagation
      */
     private int delayedPropagationType;
+
     /**
      * Set to <tt>true</tt> once {@link #initialize()} has been called.
      */
     private boolean init;
+
     /**
      * When set to '0b00', this works as a constraint-oriented propagation engine;
      * when set to '0b01', this workds as an hybridization between variable and constraint oriented
@@ -89,13 +97,15 @@ public class PropagationEngine {
      * when set to '0b10', this workds as a variable- oriented propagation engine.
      */
     private final byte hybrid;
+
     /**
      * For dynamyc addition, avoid creating a new lambda at each call
      */
     private final Consumer<Propagator> consumer = new Consumer<Propagator>() {
+
         @Override
         public void accept(Propagator propagator) {
-            awake_queue.addLast(propagator);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -121,81 +131,17 @@ public class PropagationEngine {
         this.hybrid = model.getSettings().enableHybridizationOfPropagationEngine();
     }
 
-    /**
-     * Build up internal structure, if not yet done, in order to allow propagation.
-     * If new constraints are added after having initializing the engine, dynamic addition is used.
-     * A call to clear erase the internal structure, and allow new initialisation.
-     *
-     * @throws SolverException if a constraint is declared more than once in this propagation engine
-     */
     public void initialize() throws SolverException {
-        if (!init) {
-            notEmpty = 0;
-            init = true;
-            Constraint[] constraints = model.getCstrs();
-            for (int c = 0; c < constraints.length; c++) {
-                Propagator[] cprops = constraints[c].getPropagators();
-                Collections.addAll(propagators, cprops);
-            }
-            if (model.getSettings().sortPropagatorActivationWRTPriority()) {
-                propagators.sort(
-                        (p1, p2) -> {
-                            int p = p1.getPriority().priority - p2.getPriority().priority;
-                            if (p == 0) {
-                                return p1.getNbVars() - p2.getNbVars();
-                            } else return p;
-                        });
-            }
-            for (int i = 0; i < propagators.size(); i++) {
-                propagators.get(i).setPosition(i);
-                awake_queue.addLast(propagators.get(i));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is the engine initialized?
-     * Important for dynamic addition of constraints
-     *
-     * @return true if the engine has been initialized
-     */
     public boolean isInitialized() {
-        return init;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Launch the proapagation, ie, active propagators if necessary, then reach a fix point
-     *
-     * @throws ContradictionException if a contradiction occurs
-     */
-    @SuppressWarnings({"NullableProblems"})
+    @SuppressWarnings({ "NullableProblems" })
     public void propagate() throws ContradictionException {
-        activatePropagators();
-        do {
-            manageModifications();
-            for (int i = nextNotEmpty(); i > -1; i = nextNotEmpty()) {
-                assert !pro_queue[i].isEmpty() : "try to pop a propagator from an empty queue";
-                lastProp = pro_queue[i].pollFirst();
-                if (pro_queue[i].isEmpty()) {
-                    notEmpty &= ~(1 << i);
-                }
-                // revision of the variable
-                lastProp.unschedule();
-                delayedPropagationType = 0;
-                if (lastProp.reactToFineEvent()) {
-                    lastProp.doFinePropagation();
-                    // now we can check whether a delayed propagation has been scheduled
-                    if (delayedPropagationType > 0) {
-                        lastProp.propagate(delayedPropagationType);
-                    }
-                } else if (lastProp.isActive()) { // need to be checked due to views
-                    lastProp.propagate(PropagatorEventType.FULL_PROPAGATION.getMask());
-                }
-                if (hybrid < 0b01) {
-                    manageModifications();
-                }
-            }
-        } while (!var_queue.isEmpty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,30 +149,16 @@ public class PropagationEngine {
      * @throws ContradictionException if a propagation fails
      */
     private void activatePropagators() throws ContradictionException {
-        int cw = model.getEnvironment().getWorldIndex(); // get current index
+        // get current index
+        int cw = model.getEnvironment().getWorldIndex();
         dynPropagators.descending(cw, consumer);
         while (!awake_queue.isEmpty()) {
             execute(awake_queue.pollFirst());
         }
     }
 
-    /**
-     * Execute 'coarse' propagation on a newly added propagator
-     * or one that should be propagated on backtrack
-     *
-     * @param propagator a propagator to propagate
-     * @throws ContradictionException if propagation fails
-     */
     public void execute(Propagator propagator) throws ContradictionException {
-        if (propagator.isStateLess()) {
-            propagator.setActive();
-        }
-        if (propagator.isActive()) {
-            propagator.propagate(PropagatorEventType.FULL_PROPAGATION.getMask());
-            while (!var_queue.isEmpty()) {
-                schedule(var_queue.pollFirst());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void manageModifications() {
@@ -238,49 +170,17 @@ public class PropagationEngine {
     }
 
     private int nextNotEmpty() {
-        if (notEmpty == 0) return -1;
+        if (notEmpty == 0)
+            return -1;
         return Integer.numberOfTrailingZeros(notEmpty);
     }
 
-    /**
-     * Flush <code>this</code>, ie. remove every pending events
-     */
     public void flush() {
-        if (lastProp != null) {
-            lastProp.doFlush();
-        }
-        while (!var_queue.isEmpty()) {
-            var_queue.pollLast().clearEvents();
-        }
-        for (int i = nextNotEmpty(); i > -1; i = nextNotEmpty()) {
-            while (!pro_queue[i].isEmpty()) {
-                // revision of the variable
-                pro_queue[i].pollLast().doFlush();
-            }
-            notEmpty = notEmpty & ~(1 << i);
-        }
-        lastProp = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Take into account the modification of a variable
-     *
-     * @param variable modified variable
-     * @param type     type of modification event
-     * @param cause    origin of the modification
-     */
     public void onVariableUpdate(Variable variable, IEventType type, ICause cause) {
-        if (CHECK_SCOPE && Propagator.class.isAssignableFrom(cause.getClass())) {
-            // make sure the variable appears in prop scope
-            Propagator p = (Propagator) cause;
-            boolean found = false;
-            for (int i = 0; i < p.getNbVars() && !found; i++) {
-                found = (p.getVar(i) == variable);
-            }
-            assert found : variable + " not in scope of " + cause;
-        }
-        var_queue.addLast(variable);
-        variable.storeEvents(type.getMask(), cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void schedule(Variable variable) {
@@ -308,125 +208,47 @@ public class PropagationEngine {
     }
 
     public void schedule(Propagator prop, int pindice, int mask) {
-        prop.doScheduleEvent(pindice, mask);
-        notEmpty |= (1 << prop.doSchedule(pro_queue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Exeucte a delayed propagator
-     *
-     * @param propagator propagator to execute
-     * @param type       type of event to execute
-     */
     public void delayedPropagation(Propagator propagator, PropagatorEventType type) {
-        assert propagator == lastProp;
-        assert delayedPropagationType == 0 || delayedPropagationType == type.getMask();
-        delayedPropagationType = type.getMask();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Action to do when a propagator is executed
-     *
-     * @param propagator propagator to execute
-     */
     public void onPropagatorExecution(Propagator propagator) {
-        desactivatePropagator(propagator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the propagator as inactivated within the propagation engine
-     *
-     * @param propagator propagator to desactivate
-     */
     public void desactivatePropagator(Propagator propagator) {
-        if (propagator.reactToFineEvent()) {
-            propagator.doFlush();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reset the propagation engine.
-     */
     public void reset() {
-        flush();
-        clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Clear internal structures
-     */
     public void clear() {
-        dynPropagators.clear();
-        awake_queue.clear();
-        propagators.clear();
-        notEmpty = 0;
-        init = false;
-        lastProp = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ignoreModifications() {
-        while (!var_queue.isEmpty()) {
-            var_queue.pollFirst().clearEvents();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a constraint to the propagation engine
-     *
-     * @param permanent does the constraint is permanently added
-     * @param ps        propagators to add
-     *                  * @throws SolverException if a constraint is declared more than once in this propagation engine
-     */
     public void dynamicAddition(boolean permanent, Propagator... ps) throws SolverException {
-        int nbp = ps.length;
-        for (int i = 0; i < nbp; i++) {
-            if (permanent) {
-                ps[i].setPosition(propagators.size());
-                propagators.add(ps[i]);
-                dynPropagators.add(ps[i]);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Update the scope of variable of a propagator (addition or deletion are allowed -- p.vars are scanned)
-     *
-     * @param p a propagator
-     */
     public void updateInvolvedVariables(Propagator p) {
-        propagateOnBacktrack(p); // TODO: when p is not permanent AND a new var is added ... well, one looks for trouble!
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the scope of variable of a propagator (addition or deletion are allowed -- p.vars are scanned)
-     *
-     * @param propagator a propagator
-     */
     public void propagateOnBacktrack(Propagator propagator) {
-        int idx = propagator.getPosition();
-        assert propagators.get(idx) == propagator : "Try to remove the wrong propagator";
-        shift(idx);
-        propagators.set(propagators.size() - 1, propagator);
-        propagator.setPosition(propagators.size() - 1);
-        dynPropagators.addOrUpdate(propagator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delete the list of propagators in input from the engine
-     *
-     * @param ps a list of propagators
-     */
     public void dynamicDeletion(Propagator... ps) {
-        for (Propagator toDelete : ps) {
-            if (lastProp == toDelete) {
-                lastProp = null;
-            }
-            if (toDelete.getPosition() > -1) {
-                dynPropagators.remove(toDelete);
-                remove(toDelete);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void remove(Propagator propagator) {
@@ -450,7 +272,9 @@ public class PropagationEngine {
     private class DynPropagators {
 
         private Propagator[] elements;
+
         private int[] keys;
+
         private int size;
 
         DynPropagators() {
@@ -460,13 +284,11 @@ public class PropagationEngine {
         }
 
         public void clear() {
-            size = 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void add(Propagator e) {
-            ensureCapacity();
-            elements[size] = e;
-            keys[size++] = Integer.MAX_VALUE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void ensureCapacity() {
@@ -481,15 +303,11 @@ public class PropagationEngine {
         }
 
         void addOrUpdate(Propagator e) {
-            remove(e);
-            add(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void remove(Propagator e) {
-            int p = indexOf(e);
-            if (p > -1) {
-                removeAt(p);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void removeAt(int p) {
@@ -511,12 +329,7 @@ public class PropagationEngine {
         }
 
         void descending(int w, Consumer<Propagator> cons) {
-            int i = size - 1;
-            while (i >= 0 && keys[i] >= w) {
-                cons.accept(elements[i]);
-                keys[i] = w;
-                i--;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

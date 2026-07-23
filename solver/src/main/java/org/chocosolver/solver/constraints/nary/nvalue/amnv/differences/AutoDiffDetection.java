@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -25,8 +25,9 @@ public class AutoDiffDetection implements D {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
-    /** whether or not disequality constraints may be added during search **/
+    /**
+     * whether or not disequality constraints may be added during search *
+     */
     public static boolean dynamicAdditions = false;
 
     private Variable[] scope;
@@ -34,7 +35,6 @@ public class AutoDiffDetection implements D {
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public AutoDiffDetection(Variable[] scope) {
         this.scope = scope;
     }
@@ -42,22 +42,8 @@ public class AutoDiffDetection implements D {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public boolean mustBeDifferent(int i1, int i2) {
-        // automatic detection of binary disequalities and allDifferent constraints
-        if (dynamicAdditions || scope[i1].getEnvironment().getWorldIndex() <= 1) {
-            int nbp = scope[i1].getNbProps();
-            for (int i = 0; i < nbp; i++) {
-                Propagator p = scope[i1].getPropagator(i);
-                if (p.isActive())
-                    if (p.getClass().getName().contains("PropNotEqualX_Y") || p.getClass().getName().contains("PropAllDiff"))
-                        for (Variable v : p.getVars())
-                            if (v == scope[i2])
-                                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

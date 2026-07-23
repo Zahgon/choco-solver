@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import static java.lang.Integer.MAX_VALUE;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
@@ -36,14 +35,13 @@ public class PropCountVar extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
+
     private IntVar val, card;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Propagator for Count Constraint for integer variables
      * Performs Arc Consistency
@@ -61,120 +59,27 @@ public class PropCountVar extends Propagator<IntVar> {
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder();
-        st.append("PropCountVar_(");
-        int i = 0;
-        for (; i < Math.min(4, vars.length-1); i++) {
-            st.append(vars[i].getName()).append(", ");
-        }
-        if (i < vars.length - 2) {
-            st.append("..., ");
-        }
-        st.append(vars[vars.length - 1].getName());
-	    st.append(", value=").append(val.getName());
-	    st.append(", cardinality=").append(card.getName());
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        int minCard = MAX_VALUE / 10;
-        int maxCard = -minCard;
-        int cardLB = card.getLB();
-        int cardUB = card.getUB();
-        for (int value = val.getLB(); value <= val.getUB(); value = val.nextValue(value)) {
-            int min = 0;
-            int max = 0;
-            for (int i = 0; i < n; i++) {
-                IntVar v = vars[i];
-                if (v.contains(value)) {
-                    max++;
-                    if (v.isInstantiated()) {
-                        min++;
-                    }
-                }
-            }
-            if (cardLB > max || cardUB < min) {
-                val.removeValue(value, this);
-            } else {
-                minCard = min(minCard, min);
-                maxCard = max(maxCard, max);
-            }
-        }
-        card.updateBounds(minCard, maxCard, this);
-        if (val.isInstantiated() && card.isInstantiated()) {
-            int nb = card.getValue();
-            int value = val.getValue();
-            if (maxCard == nb) {
-                for (int i = 0; i < n; i++) {
-                    if (vars[i].contains(value)) {
-                        vars[i].instantiateTo(value, this);
-                    }
-                }
-                setPassive();
-            } else if (minCard == nb) {
-                int nbInst = 0; // security
-                for (int i = 0; i < n; i++) {
-                    if (vars[i].contains(value)) {
-                        if (vars[i].isInstantiated()) {
-                            nbInst++;
-                        } else {
-                            vars[i].removeValue(value, this);
-                        }
-                    }
-                }
-                card.instantiateTo(nbInst, this);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx == vars.length - 2) {// cardinality variables
-            return IntEventType.boundAndInst();
-        }
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        boolean support = false;
-        boolean instSupport = false;
-        for (int value = val.getLB(); value <= val.getUB(); value = val.nextValue(value)) {
-            int min = 0;
-            int max = 0;
-            for (int i = 0; i < n; i++) {
-                IntVar v = vars[i];
-                if (v.contains(value)) {
-                    max++;
-                    if (v.isInstantiated()) {
-                        min++;
-                    }
-                }
-            }
-            if (card.getLB() <= max && card.getUB() >= min) {
-                support = true;
-                if (min == max) {
-                    instSupport = true;
-                }
-            }
-        }
-        if (!support) {
-            return ESat.FALSE;
-        }
-        if (val.isInstantiated() && instSupport && card.isInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,34 +22,11 @@ import org.chocosolver.solver.learn.ExplanationForSignedClause;
  */
 public interface ILearnFactory extends ISelf<Solver> {
 
-	/**
-     * Indicate that no learning should be achieved during search (default configuration)
-     */
-    default void setNoLearning(){
-        ref().setEventObserver(AbstractEventObserver.SILENT_OBSERVER);
-        ref().setLearner(new LearnNothing());
+    default void setNoLearning() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a learning object based on Conflict-Driven Clause-Learning (CD-CL) strategy.
-     * It backtracks up to the most recent decision involved in the explanation, and forget younger decisions.
-     * It also posts signed clauses learnt on failures.
-     * Some settings related to explanation can be define thanks to {@link org.chocosolver.solver.Settings}:
-     * <ul>
-     *     <il>{@link Settings#setNbMaxLearntClauses(int)}</il>
-     *     <il>{@link Settings#setRatioForClauseStoreReduction(float)}</il>
-     *     <il>{@link Settings#setMaxLearntClauseCardinality(int)}</il>
-     *     <il>{@link Settings#setLearntClausesDominancePerimeter(int)}</il>
-     * </ul>
-     */
     default void setLearningSignedClauses() {
-        AbstractEventObserver evtObs = ref().getEventObserver();
-        if (evtObs == AbstractEventObserver.SILENT_OBSERVER) {
-            evtObs = new EventRecorder(ref());
-        }
-        LearnSignedClauses<ExplanationForSignedClause> learner = new LearnSignedClauses<>(ref());
-        assert evtObs.getGI().isPresent();
-        learner.setExplanation(new ExplanationForSignedClause(evtObs.getGI().get()));
-        ref().setLearner(learner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

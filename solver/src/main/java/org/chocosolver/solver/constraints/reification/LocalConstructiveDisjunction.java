@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,17 +16,16 @@ import org.chocosolver.solver.constraints.Propagator;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.Arrays;
 
 /**
- *
  * <p>
  * Project: choco.
  * @author Charles Prud'homme
  * @since 25/02/2016.
  */
 public class LocalConstructiveDisjunction extends Constraint {
+
     /**
      * Make a new constraint defined as a set of given propagators
      *
@@ -59,12 +58,11 @@ public class LocalConstructiveDisjunction extends Constraint {
         }
         IntVar[] vars = Arrays.copyOf(allvars, k);
         assert vars.length > 0;
-        return ArrayUtils.append(new Propagator[]{new PropLocalConDis(vars, propagators)},
-                ArrayUtils.flatten(propagators));
+        return ArrayUtils.append(new Propagator[] { new PropLocalConDis(vars, propagators) }, ArrayUtils.flatten(propagators));
     }
 
     @Override
     public ESat isSatisfied() {
-        return propagators[0].isEntailed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

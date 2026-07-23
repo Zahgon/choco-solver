@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.solver.search.measure;
-
 
 import org.chocosolver.solver.objective.IBoundsManager;
 import org.chocosolver.solver.objective.ObjectiveFactory;
@@ -26,7 +25,6 @@ public class Measures implements IMeasures, Cloneable {
     //***********************************************************************************
     // VARIABLE
     //***********************************************************************************
-
     /**
      * Name of the model observed -- no reference to the model should be done in this class
      */
@@ -110,7 +108,6 @@ public class Measures implements IMeasures, Cloneable {
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     /**
      * Create empty measures.
      */
@@ -146,112 +143,108 @@ public class Measures implements IMeasures, Cloneable {
     //****************************************************************************************************************//
     //**************************************** GETTERS ***************************************************************//
     //****************************************************************************************************************//
-
-
     @Override
     public final long getBackTrackCount() {
-        return backtrackCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long getFailCount() {
-        return failCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long getFixpointCount() {
-        return fixpointCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getBackjumpCount() {
-        return backjumpCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long getNodeCount() {
-        return nodeCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public long getTimeCountInNanoSeconds() {
-        return timeCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getTimeToBestSolutionInNanoSeconds() {
-        return timeToBestSolution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getReadingTimeCountInNanoSeconds() {
-        return readingTimeCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public final long getRestartCount() {
-        return restartCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long getMaxDepth() {
-        return maxDepth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long getCurrentDepth() {
-        return depth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isObjectiveOptimal() {
-        return objectiveOptimal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean hasObjective() {
-        return boundsManager.isOptimization();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Number getBestSolutionValue() {
-        return boundsManager.getBestSolutionValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final SearchState getSearchState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String getModelName() {
-        return modelName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getTimestamp() {
-        return nodeCount + backtrackCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final IBoundsManager getBoundsManager() {
-        return boundsManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final long getSolutionCount() {
-        return solutionCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getDecisionCount() {
-        return nodeCount - solutionCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toMultiLineString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

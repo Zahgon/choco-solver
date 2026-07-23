@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,7 +18,6 @@ import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetFactory;
 import org.chocosolver.util.objects.setDataStructures.SetType;
 import org.chocosolver.util.sort.ArraySort;
-
 import java.util.BitSet;
 import java.util.Comparator;
 
@@ -36,16 +35,17 @@ public class PropGraphCumulative extends PropCumulative {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private final UndirectedGraph g;
+
     private ISet tasks, toCompute;
+
     private long timestamp;
+
     private boolean full, fast;
 
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     /**
      * Graph-based cumulative propagator:
      * - only filters over subsets of overlapping tasks
@@ -55,90 +55,32 @@ public class PropGraphCumulative extends PropCumulative {
      * @param e       end			variables
      * @param h       height		variables
      * @param capa    capacity	variable
-	 * @param fast    reduces the number of propagation (less filtering)
+     * @param fast    reduces the number of propagation (less filtering)
      * @param filters filtering algorithm to use
      */
-    public PropGraphCumulative(IntVar[] s, IntVar[] d, IntVar[] e, IntVar[] h, IntVar capa, boolean fast,
-                               CumulFilter... filters) {
+    public PropGraphCumulative(IntVar[] s, IntVar[] d, IntVar[] e, IntVar[] h, IntVar capa, boolean fast, CumulFilter... filters) {
         super(s, d, e, h, capa, true, filters);
         this.g = new UndirectedGraph(model, n, SetType.BITSET, true);
         this.tasks = SetFactory.makeBipartiteSet(0);
         this.toCompute = SetFactory.makeBipartiteSet(0);
-		this.fast = fast;
+        this.fast = fast;
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            super.propagate(evtmask);
-            graphComputation();
-        } else {
-            if(full){
-                filter(allTasks);
-            }else {
-                int count = 0;
-                ISetIterator tcIt = toCompute.iterator();
-                while (tcIt.hasNext()){
-                    int i = tcIt.nextInt();
-                    for (int j : g.getNeighOf(i)) {
-                        if (disjoint(i, j)) {
-                            g.removeEdge(i, j);
-                        }
-                    }
-                    count += g.getNeighOf(i).size();
-                    if(count >= 2*n)break;
-                }
-                if (count >= 2*n) {
-                    filter(allTasks);
-                } else {
-                    ISetIterator iter = toCompute.iterator();
-                    while (iter.hasNext()){
-                        filterAround(iter.nextInt());
-                    }
-                }
-            }
-        }
-        toCompute.clear();
-        full = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        if (timestamp != model.getEnvironment().getTimeStamp()) {
-            timestamp = model.getEnvironment().getTimeStamp();
-            toCompute.clear();
-            full = false;
-        }
-        if (varIdx < 4 * n) {
-            int v = varIdx % n;
-            if(h[v].getUB()==0 || d[v].getUB()==0){
-                allTasks.remove(v);
-                ISetIterator gIt = g.getNeighOf(v).iterator();
-                while (gIt.hasNext()){
-                    g.removeEdge(v,gIt.nextInt());
-                }
-            }else if(s[v].getUB()<e[v].getLB() || !fast){
-                toCompute.add(v);
-            }
-        } else {
-            updateMaxCapa();
-            full = true;
-        }
-		forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void filterAround(int taskIndex) throws ContradictionException {
-        tasks.clear();
-        tasks.add(taskIndex);
-        ISetIterator env = g.getNeighOf(taskIndex).iterator();
-        while (env.hasNext()) {
-            tasks.add(env.nextInt());
-        }
-        filter(tasks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean disjoint(int i, int j) {
@@ -168,12 +110,12 @@ public class PropGraphCumulative extends PropCumulative {
         int timeIndex = 0;
         while (timeIndex < n * 2) {
             Event event = events[timeIndex++];
-            switch (event.type) {
+            switch(event.type) {
                 case (START):
-                    boolean eok = h[event.index].getUB()>0 && d[event.index].getUB()>0;
-                    if(eok) {
+                    boolean eok = h[event.index].getUB() > 0 && d[event.index].getUB() > 0;
+                    if (eok) {
                         for (int i = tprune.nextSetBit(0); i >= 0; i = tprune.nextSetBit(i + 1)) {
-                            if(h[i].getUB()>0 && d[i].getUB()>0) {
+                            if (h[i].getUB() > 0 && d[i].getUB() > 0) {
                                 g.addEdge(i, event.index);
                             }
                         }
@@ -190,17 +132,17 @@ public class PropGraphCumulative extends PropCumulative {
     }
 
     private static class Event {
+
         protected int type;
+
         protected int index;
+
         protected int date;
 
         protected void set(int t, int i, int d) {
-            date = d;
-            type = t;
-            index = i;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private final static int START = 1, END = 2;
-
 }

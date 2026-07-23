@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,6 +21,7 @@ package org.chocosolver.parser.flatzinc.ast.expression;
 public final class ESetBounds extends ESet {
 
     final int low;
+
     final int upp;
 
     public ESetBounds(EInt sl, EInt su) {
@@ -30,23 +31,19 @@ public final class ESetBounds extends ESet {
     }
 
     public int[] enumVal() {
-        int[] values = new int[upp - low + 1];
-        for (int i = low; i <= upp; i++) {
-            values[i - low] = i;
-        }
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return low + ".." + upp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLow() {
-        return low;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getUpp() {
-        return upp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

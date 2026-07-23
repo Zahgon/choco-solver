@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,6 +32,7 @@ public final class LubyCutoffStrategy extends AbstractCutoffStrategy {
      * anytime {@link #getNextCutoff()} is called.
      */
     private int un = 1;
+
     /**
      * Current limit, which set {@link #un} to 1 when reached.
      */
@@ -46,26 +47,13 @@ public final class LubyCutoffStrategy extends AbstractCutoffStrategy {
         super(s);
     }
 
-    /**
-     * From SAT 2012: computing Luby values the way presented by Donald Knuth 
-     * in his invited talk at the SAT 2012 conference.
-     * </br> 
-     * Credits: sat4j.
-     */
     @Override
     public long getNextCutoff() {
-        final long cutoff = scaleFactor * this.vn;
-        if ((this.un & -this.un) == this.vn) {
-            this.un = this.un + 1;
-            this.vn = 1;
-        } else {
-            this.vn = this.vn << 1;
-        }
-        return cutoff;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "LUBY(s=" + scaleFactor + ",log2)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

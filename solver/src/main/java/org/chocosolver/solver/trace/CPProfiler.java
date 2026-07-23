@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,9 +10,7 @@
 package org.chocosolver.solver.trace;
 
 import com.github.cpprofiler.Connector;
-
 import org.chocosolver.solver.Solver;
-
 import java.io.Closeable;
 import java.io.IOException;
 
@@ -56,62 +54,37 @@ public class CPProfiler extends SearchViz {
 
     @Override
     protected boolean connect(String label) {
-        if(connector == null){
-            connector = new Connector();
-        }
-        try {
-            connector.connect(6565); // 6565 is the port used by cpprofiler by default
-            connector.restart(label, 0); // starting a new tree (also used in case of a restart)
-        } catch (IOException e) {
-            System.err.println("Unable to connect to CPProfiler, make sure it is started. No information will be sent.");
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void disconnect(){
-        if(connected) {
-            try {
-                connector.disconnect();
-            } catch (IOException e) {
-                System.err.println("Unable to disconnect CPProfiler.");
-            }
-        }
+    protected void disconnect() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendNode(int nc, int pid, int alt, int kid, int rid, String label, String info) {
-        send(nc, pid, alt, kid, rid, Connector.NodeStatus.BRANCH, label, info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendSolution(int nc, int pid, int alt, int kid, int rid, String label, String info) {
-        send(nc, pid, alt, kid, rid, Connector.NodeStatus.SOLVED, label, info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendFailure(int nc, int pid, int alt, int kid, int rid, String label, String info) {
-        send(nc, pid, alt, kid, rid, Connector.NodeStatus.FAILED, label, info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendRestart(int rid) {
-        try {
-            connector.restart(rid);
-        } catch (IOException e) {
-            System.err.println("Lost connection with CPProfiler. No more information will be sent.");
-            connected = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void send(int nc, int pid, int alt, int kid, int rid, Connector.NodeStatus status, String label, String info) {
         try {
-            connector.createNode(nc, pid, alt, kid, status)
-                    .setRestartId(rid)
-                    .setLabel(label)
-                    .setInfo(info)
-                    .send();
+            connector.createNode(nc, pid, alt, kid, status).setRestartId(rid).setLabel(label).setInfo(info).send();
         } catch (IOException e) {
             System.err.println("Lost connection with CPProfiler. No more information will be sent.");
             connected = false;

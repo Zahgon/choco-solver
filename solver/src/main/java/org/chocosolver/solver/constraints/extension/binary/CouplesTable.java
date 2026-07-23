@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.constraints.extension.binary;
 
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.BitSet;
 
 class CouplesTable extends BinRelation {
@@ -25,7 +24,6 @@ class CouplesTable extends BinRelation {
      * first value of x, and y
      */
     private final int offset1, offset2;
-
 
     private final int range2;
 
@@ -47,21 +45,15 @@ class CouplesTable extends BinRelation {
     }
 
     public boolean isConsistent(int x, int y) {
-        return table.get((x - offset1) * range2 + y - offset2) == feasible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean checkCouple(int x, int y) {
-        return table.get((x - offset1) * range2 + y - offset2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuples convert() {
-        Tuples tuples = new Tuples(feasible);
-        for (int b = table.nextSetBit(0); b > -1; b = table.nextSetBit(b + 1)) {
-            int v1 = (b / range2) + offset1;
-            int v2 = (b % range2) + offset2;
-            tuples.add(v1, v2);
-        }
-        return tuples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

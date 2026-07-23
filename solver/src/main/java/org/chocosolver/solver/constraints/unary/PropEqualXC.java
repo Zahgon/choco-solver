@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -34,55 +34,27 @@ public class PropEqualXC extends Propagator<IntVar> {
     private final int constant;
 
     public PropEqualXC(IntVar var, int cste) {
-        super(new IntVar[]{var}, PropagatorPriority.UNARY, false);
+        super(new IntVar[] { var }, PropagatorPriority.UNARY, false);
         this.constant = cste;
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        vars[0].instantiateTo(constant, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (vars[0].isInstantiatedTo(constant)) {
-            return ESat.TRUE;
-        } else if (vars[0].contains(constant)) {
-            return ESat.UNDEFINED;
-        }
-        return ESat.FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @implSpec
-     * <p>
-     *     Consider that v1 has been modified by propagation of this.
-     *     Before the propagation, the domains were like:
-     * <pre>
-     *         (v1 &isin; D1)
-     *     </pre>
-     * Then this propagates v1 = c, then:
-     * <pre>
-     *         (v1 &isin; D1) &rarr; v1 = c
-     *     </pre>
-     * Converting to DNF:
-     * <pre>
-     *         (v1 &isin; (U \ D1) &cup; {c})
-     *     </pre>
-     * </p>
-     */
     @Override
-    public void explain(ExplanationForSignedClause explanation,
-                        ValueSortedMap<IntVar> front,
-                        Implications ig, int p) {
-        IntIterableRangeSet set = explanation.getFreeSet();
-        set.add(constant);
-        explanation.addLiteral(vars[0], set, true);
+    public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return vars[0].getName() + " = " + constant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

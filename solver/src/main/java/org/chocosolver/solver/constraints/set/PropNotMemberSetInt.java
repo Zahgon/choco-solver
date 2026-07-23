@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,76 +26,48 @@ import org.chocosolver.util.procedure.IntProcedure;
  */
 public class PropNotMemberSetInt extends Propagator<SetVar> {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    private IntVar iv;
 
-	private IntVar iv;
-	private SetVar sv;
+    private SetVar sv;
 
-	private ISetDeltaMonitor sdm;
-	private IntProcedure elemRem;
+    private ISetDeltaMonitor sdm;
 
-	//***********************************************************************************
-	// CONSTRUCTORS
-	//***********************************************************************************
+    private IntProcedure elemRem;
 
+    //***********************************************************************************
+    // CONSTRUCTORS
+    //***********************************************************************************
     public PropNotMemberSetInt(IntVar intVar, SetVar setVar) {
-        super(new SetVar[]{setVar}, PropagatorPriority.UNARY, true);
+        super(new SetVar[] { setVar }, PropagatorPriority.UNARY, true);
         this.iv = intVar;
         this.sv = setVar;
         this.sdm = sv.monitorDelta(this);
         this.elemRem = i -> iv.removeValue(i, this);
-	}
+    }
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public int getPropagationConditions(int vidx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int getPropagationConditions(int vidx){
-		return SetEventType.ADD_TO_KER.getMask();
-	}
+    @Override
+    public void propagate(int evtmask) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void propagate(int evtmask) throws ContradictionException {
-        ISetIterator iter = sv.getLB().iterator();
-        while (iter.hasNext()){
-			iv.removeValue(iter.nextInt(), this);
-		}
-		if(sv.isInstantiated()) setPassive();
-		sdm.unfreeze();
-	}
-
-	@Override
-	public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-		sdm.freeze();
-		sdm.forEach(elemRem, SetEventType.ADD_TO_KER);
-		sdm.unfreeze();
-		if(sv.isInstantiated()) setPassive();
-	}
+    @Override
+    public void propagate(int idxVarInProp, int mask) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public ESat isEntailed() {
-        if (iv.isInstantiated()) {
-            int v = iv.getValue();
-            if (sv.getUB().contains(v)) {
-                if (sv.getLB().contains(v)) {
-                    return ESat.FALSE;
-                } else {
-                    return ESat.UNDEFINED;
-                }
-            } else {
-                return ESat.TRUE;
-            }
-        } else {
-            for (int v = iv.getLB(); v <= iv.getUB(); v = iv.nextValue(v)) {
-                if (!sv.getLB().contains(v)) {
-                    return ESat.UNDEFINED;
-                }
-            }
-        }
-        return ESat.FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

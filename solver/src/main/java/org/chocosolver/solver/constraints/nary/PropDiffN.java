@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,16 +32,17 @@ public class PropDiffN extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
+
     private UndirectedGraph overlappingBoxes;
+
     private TIntArrayList boxesToCompute;
+
     private TIntArrayList pruneList;
 
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     public PropDiffN(IntVar[] x, IntVar[] y, IntVar[] dx, IntVar[] dy) {
         super(ArrayUtils.append(x, y, dx, dy), PropagatorPriority.LINEAR, true);
         n = x.length;
@@ -63,16 +64,14 @@ public class PropDiffN extends Propagator<IntVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int idx) {
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        prop(varIdx);
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void prop(int varIdx) {
@@ -91,36 +90,7 @@ public class PropDiffN extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        boolean hasFiltered = true;
-        while(hasFiltered) {
-            hasFiltered = false;
-            if(PropagatorEventType.isFullPropagation(evtmask)) {
-                boxesToCompute.resetQuick();
-                for (int i = 0; i < n; i++) {
-                    boxesToCompute.add(i);
-                    for (int j = i + 1; j < n; j++) {
-                        if (mayOverlap(i, j)) {
-                            overlappingBoxes.addEdge(i, j);
-                            if (boxInstantiated(i) && boxInstantiated(j)) {
-                                fails(); // TODO: could be more precise, for explanation purpose
-                            }
-                        } else {
-                            overlappingBoxes.removeEdge(i, j);
-                        }
-                    }
-                }
-            }
-            pruneList.clear();
-            for(int k = 0; k<boxesToCompute.size(); k++)  {
-                int i = boxesToCompute.getQuick(k);
-                energyCheck(i);
-                hasFiltered |= prune(i);
-            }
-            boxesToCompute.clear();
-            for(int k = 0; k< pruneList.size(); k++) {
-                prop(pruneList.getQuick(k));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean prune(int j) throws ContradictionException {
@@ -128,10 +98,10 @@ public class PropDiffN extends Propagator<IntVar> {
         ISetIterator iter = overlappingBoxes.getNeighOf(j).iterator();
         while (iter.hasNext()) {
             int i = iter.nextInt();
-            if(doOverlap(i, j, true)) {
+            if (doOverlap(i, j, true)) {
                 hasFiltered |= filter(i, j, false);
             }
-            if(doOverlap(i, j, false)) {
+            if (doOverlap(i, j, false)) {
                 hasFiltered |= filter(i, j, true);
             }
         }
@@ -155,15 +125,15 @@ public class PropDiffN extends Propagator<IntVar> {
             yM = Math.max(yM, vars[j + n].getUB() + vars[j + 3 * n].getUB());
             am += vars[j + 2 * n].getLB() * vars[j + 3 * n].getLB();
             if (am > (xM - xm) * (yM - ym)) {
-                fails(); // TODO: could be more precise, for explanation purpose
+                // TODO: could be more precise, for explanation purpose
+                fails();
             }
             xLengthMin = Math.min(xLengthMin, vars[j + 2 * n].getLB());
             yLengthMin = Math.min(yLengthMin, vars[j + 3 * n].getLB());
         }
-
         if (xLengthMin > 0 && yLengthMin > 0) {
             int maxNumberRectangles = ((xM - xm) / xLengthMin) * ((yM - ym) / yLengthMin);
-            if (maxNumberRectangles < overlappingBoxes.getNeighOf(i).size()+1) {
+            if (maxNumberRectangles < overlappingBoxes.getNeighOf(i).size() + 1) {
                 fails();
             }
         }
@@ -175,8 +145,7 @@ public class PropDiffN extends Propagator<IntVar> {
 
     private boolean isNotDisjoint(int i, int j, boolean horizontal) {
         int off = (horizontal) ? 0 : n;
-        return (vars[i + off].getLB() < vars[j + off].getUB() + vars[j + off + 2 * n].getUB())
-            && (vars[j + off].getLB() < vars[i + off].getUB() + vars[i + off + 2 * n].getUB());
+        return (vars[i + off].getLB() < vars[j + off].getUB() + vars[j + off + 2 * n].getUB()) && (vars[j + off].getLB() < vars[i + off].getUB() + vars[i + off + 2 * n].getUB());
     }
 
     private boolean doOverlap(int i, int j, boolean hori) {
@@ -185,8 +154,7 @@ public class PropDiffN extends Propagator<IntVar> {
         int e_i = vars[i + offSet].getLB() + vars[i + 2 * n + offSet].getLB();
         int s_j = vars[j + offSet].getUB();
         int e_j = vars[j + offSet].getLB() + vars[j + 2 * n + offSet].getLB();
-        return (s_i < e_i && e_j > s_i && s_j < e_i)
-            || (s_j < e_j && e_i > s_j && s_i < e_j);
+        return (s_i < e_i && e_j > s_i && s_j < e_i) || (s_j < e_j && e_i > s_j && s_i < e_j);
     }
 
     private boolean filter(int i, int j, boolean hori) throws ContradictionException {
@@ -198,32 +166,32 @@ public class PropDiffN extends Propagator<IntVar> {
         int e_j = vars[j + offSet].getLB() + vars[j + 2 * n + offSet].getLB();
         if (s_i < e_i || s_j < e_j) {
             if (e_j > s_i) {
-                if(vars[j + offSet].updateLowerBound(e_i, this)) {
-                    if(!pruneList.contains(j)) {
+                if (vars[j + offSet].updateLowerBound(e_i, this)) {
+                    if (!pruneList.contains(j)) {
                         pruneList.add(j);
                     }
                     hasFiltered = true;
                 }
                 boolean filtPrun1 = vars[i + offSet].updateUpperBound(s_j - vars[i + 2 * n + offSet].getLB(), this);
                 boolean filtPrun2 = vars[i + offSet + 2 * n].updateUpperBound(s_j - vars[i + offSet].getLB(), this);
-                if(filtPrun1 || filtPrun2) {
-                    if(!pruneList.contains(i)) {
+                if (filtPrun1 || filtPrun2) {
+                    if (!pruneList.contains(i)) {
                         pruneList.add(i);
                     }
                     hasFiltered = true;
                 }
             }
             if (s_j < e_i) {
-                if(vars[i + offSet].updateLowerBound(e_j, this)) {
-                    if(!pruneList.contains(i)) {
+                if (vars[i + offSet].updateLowerBound(e_j, this)) {
+                    if (!pruneList.contains(i)) {
                         pruneList.add(i);
                     }
                     hasFiltered = true;
                 }
                 boolean filtPrun1 = vars[j + offSet].updateUpperBound(s_i - vars[j + 2 * n + offSet].getLB(), this);
                 boolean filtPrun2 = vars[j + offSet + 2 * n].updateUpperBound(s_i - vars[j + offSet].getLB(), this);
-                if(filtPrun1 || filtPrun2) {
-                    if(!pruneList.contains(j)) {
+                if (filtPrun1 || filtPrun2) {
+                    if (!pruneList.contains(j)) {
                         pruneList.add(j);
                     }
                     hasFiltered = true;
@@ -235,40 +203,15 @@ public class PropDiffN extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        for (int i = 0; i < n; i++) {
-            if (boxInstantiated(i))
-                for (int j = i + 1; j < n; j++) {
-                    if (boxInstantiated(j)) {
-                        if (mayOverlap(i, j)) {
-                            return ESat.FALSE;
-                        }
-                    }
-                }
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean boxInstantiated(int i) {
-        return vars[i].isInstantiated() && vars[i + n].isInstantiated()
-            && vars[i + 2 * n].isInstantiated() && vars[i + 3 * n].isInstantiated();
+        return vars[i].isInstantiated() && vars[i + n].isInstantiated() && vars[i + 2 * n].isInstantiated() && vars[i + 3 * n].isInstantiated();
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("DIFFN(");
-        sb.append("");
-        for (int i = 0; i < n; i++) {
-            if (i > 0) sb.append(",");
-            sb.append("[").append(vars[i].toString());
-            sb.append(",").append(vars[i + n].toString());
-            sb.append(",").append(vars[i + 2 * n].toString());
-            sb.append(",").append(vars[i + 3 * n].toString()).append("]");
-        }
-        sb.append(")");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

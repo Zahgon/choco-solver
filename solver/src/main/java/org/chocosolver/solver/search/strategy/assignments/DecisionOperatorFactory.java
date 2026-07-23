@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,41 +15,42 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.SetVar;
 
 /**
- * Create serializable decisions. 
+ * Create serializable decisions.
  * Decisions are static nested classes because serialization of lambda functions or anonymous classes is compiler-dependent.
  * Furthermore, the serialization of the singleton pattern requires a special treatment.
- * 
+ *
  * @see <a href="@linkp http://stackoverflow.com/questions/19440511/explanation-needed-why-adding-implements-serializable-to-singleton-class-is-ins">stack overflow</a>
  * @author Arnaud Malapert
- *
  */
 public final class DecisionOperatorFactory {
 
-    private DecisionOperatorFactory() {}
+    private DecisionOperatorFactory() {
+    }
 
     public static DecisionOperator<IntVar> makeIntEq() {
-        return IntEqDecision.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DecisionOperator<IntVar> makeIntNeq() {
-        return IntNeqDecision.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DecisionOperator<IntVar> makeIntSplit() {
-        return IntSplitDecision.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DecisionOperator<IntVar> makeIntReverseSplit() {
-        return IntReverseSplitDecision.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DecisionOperator<SetVar> makeSetForce() {
-        return SetForceDecision.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DecisionOperator<SetVar> makeSetRemove() {
-        return SetRemoveDecision.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     // INTEGERS
     private static final class IntEqDecision implements DecisionOperator<IntVar> {
 
@@ -58,7 +59,7 @@ public final class DecisionOperatorFactory {
         private final static IntEqDecision INSTANCE = new IntEqDecision();
 
         public static IntEqDecision getInstance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -72,36 +73,33 @@ public final class DecisionOperatorFactory {
 
         @Override
         public boolean apply(IntVar var, int value, ICause cause) throws ContradictionException {
-        	// not true because of parallel portfolio (bound update)
-            // assert var.contains(value) : "branching on value not in domain ; var :"+var+" val : "+value;
-            // not true because of ABS
-            // assert var.hasEnumeratedDomain() || var.getLB() == value || var.getUB() == value: "branching in the middle of bounded domain ; var :"+var+" val : "+value;
-            return var.instantiateTo(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(IntVar var, int value, ICause cause) throws ContradictionException {
-            return var.removeValue(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " == ";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<IntVar> opposite() {
-            return makeIntNeq();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static final class IntNeqDecision implements DecisionOperator<IntVar> {
 
         private static final long serialVersionUID = 3056222234436601667L;
+
         private final static IntNeqDecision INSTANCE = new IntNeqDecision();
 
         public static IntNeqDecision getInstance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -115,35 +113,33 @@ public final class DecisionOperatorFactory {
 
         @Override
         public boolean apply(IntVar var, int value, ICause cause) throws ContradictionException {
-			// not true because of parallel portfolio (bound update)
-			// assert var.contains(value) : "branching on value not in domain ; var :"+var+" val : "+value;
-            assert var.hasEnumeratedDomain() || var.getLB() == value || var.getUB() == value: "branching in the middle of bounded domain ; var :"+var+" val : "+value;
-            return var.removeValue(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(IntVar var, int value, ICause cause) throws ContradictionException {
-            return var.instantiateTo(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " != ";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<IntVar> opposite() {
-            return makeIntEq();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static final class IntSplitDecision implements DecisionOperator<IntVar> {
 
         private static final long serialVersionUID = 2796498653106384502L;
+
         private final static IntSplitDecision INSTANCE = new IntSplitDecision();
 
         public static IntSplitDecision getInstance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private IntSplitDecision() {
@@ -152,27 +148,23 @@ public final class DecisionOperatorFactory {
 
         @Override
         public boolean apply(IntVar var, int value, ICause cause) throws ContradictionException {
-			// not true because of parallel portfolio (bound update)
-			// assert var.contains(value) : "branching on value not in domain ; var :"+var+" val : "+value;
-            assert var.getUB()>value : "Branching value should be < UB; var :"+var+" val : "+value;
-            return var.updateUpperBound(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(IntVar var, int value, ICause cause) throws ContradictionException {
-            return var.updateLowerBound(value + 1, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " <= ";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<IntVar> opposite() {
-            return makeIntReverseSplit();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final class IntReverseSplitDecision implements DecisionOperator<IntVar> {
@@ -182,10 +174,11 @@ public final class DecisionOperatorFactory {
         private final static IntReverseSplitDecision INSTANCE = new IntReverseSplitDecision();
 
         public static IntReverseSplitDecision getInstance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private IntReverseSplitDecision() {}
+        private IntReverseSplitDecision() {
+        }
 
         /**
          * readResolve method to preserve singleton property
@@ -198,28 +191,24 @@ public final class DecisionOperatorFactory {
 
         @Override
         public boolean apply(IntVar var, int value, ICause cause) throws ContradictionException {
-			// not true because of parallel portfolio (bound update)
-			// assert var.contains(value) : "branching on value not in domain ; var :"+var+" val : "+value;
-            assert var.getLB()<value : "Branching value should be > LB; var :"+var+" val : "+value;
-            return var.updateLowerBound(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(IntVar var, int value, ICause cause) throws ContradictionException {
-            return var.updateUpperBound(value - 1, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " >= ";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<IntVar> opposite() {
-            return makeIntSplit();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 
     // SETS
     private static final class SetForceDecision implements DecisionOperator<SetVar> {
@@ -229,10 +218,11 @@ public final class DecisionOperatorFactory {
         private final static SetForceDecision INSTANCE = new DecisionOperatorFactory.SetForceDecision();
 
         public static SetForceDecision getInstance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private SetForceDecision() {}
+        private SetForceDecision() {
+        }
 
         /**
          * readResolve method to preserve singleton property
@@ -245,23 +235,22 @@ public final class DecisionOperatorFactory {
 
         @Override
         public boolean apply(SetVar var, int element, ICause cause) throws ContradictionException {
-            assert var.getUB().contains(element) && !var.getLB().contains(element): "Invalid branching; var :"+var+" val : "+element;
-            return var.force(element, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(SetVar var, int element, ICause cause) throws ContradictionException {
-            return var.remove(element, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " contains ";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<SetVar> opposite() {
-            return DecisionOperatorFactory.makeSetRemove();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -272,10 +261,11 @@ public final class DecisionOperatorFactory {
         private final static SetRemoveDecision INSTANCE = new SetRemoveDecision();
 
         public static SetRemoveDecision getInstance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private SetRemoveDecision() {}
+        private SetRemoveDecision() {
+        }
 
         /**
          * readResolve method to preserve singleton property
@@ -288,23 +278,22 @@ public final class DecisionOperatorFactory {
 
         @Override
         public boolean apply(SetVar var, int element, ICause cause) throws ContradictionException {
-            assert var.getUB().contains(element) && !var.getLB().contains(element): "Invalid branching; var :"+var+" val : "+element;
-            return var.remove(element, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(SetVar var, int element, ICause cause) throws ContradictionException {
-            return var.force(element, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " !contains ";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<SetVar> opposite() {
-            return DecisionOperatorFactory.makeSetForce();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

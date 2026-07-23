@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,16 +31,11 @@ public class SetSearch {
     }
 
     public static AbstractStrategy build(SetVar[] variables, VarChoice varChoice, Assignment assignment, Model solver) {
-        VariableSelector<SetVar> varsel = variableSelector(varChoice, solver);
-        if (varsel == null) { // free search
-            System.err.println("% No free search defined for SetVar");
-            return null;
-        }
-        return valueSelector(variables, varsel, assignment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static VariableSelector<SetVar> variableSelector(VarChoice varChoice, Model solver) {
-        switch (varChoice) {
+        switch(varChoice) {
             case input_order:
                 return new InputOrder<>(solver);
             case occurrence:
@@ -57,10 +52,9 @@ public class SetSearch {
         }
     }
 
-    private static SetStrategy valueSelector(SetVar[] scope, VariableSelector<SetVar> variableSelector,
-                                             Assignment assignment) {
+    private static SetStrategy valueSelector(SetVar[] scope, VariableSelector<SetVar> variableSelector, Assignment assignment) {
         SetValueSelector valSelector;
-        switch (assignment) {
+        switch(assignment) {
             case indomain:
             case indomain_min:
                 valSelector = new SetDomainMin();
@@ -78,7 +72,4 @@ public class SetSearch {
         }
         return new SetStrategy(scope, variableSelector, valSelector, true);
     }
-
-
 }
-

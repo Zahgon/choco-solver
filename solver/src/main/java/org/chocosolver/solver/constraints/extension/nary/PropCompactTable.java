@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -35,19 +35,24 @@ public class PropCompactTable extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     RSparseBitSet currTable;
-    protected Tuples tuples; // only for checker
+
+    // only for checker
+    protected Tuples tuples;
+
     protected long[][][] supports;
+
     int[][] residues;
+
     protected int[] offset;
+
     protected IIntDeltaMonitor[] monitors;
+
     private UnaryIntProcedure<Integer> onValRem;
 
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     /**
      * Create a propagator for table constraint Only for feasible Tuples
      *
@@ -69,104 +74,30 @@ public class PropCompactTable extends Propagator<IntVar> {
     //***********************************************************************************
     // INITIALIZATION
     //***********************************************************************************
-
     protected UnaryIntProcedure<Integer> makeProcedure() {
-        return new UnaryIntProcedure<Integer>() {
-            int var, off;
-
-            @Override
-            public UnaryIntProcedure set(Integer o) {
-                var = o;
-                off = offset[var];
-                return this;
-            }
-
-            @Override
-            public void execute(int i) throws ContradictionException {
-                currTable.addToMask((supports[var][i - off]));
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void computeSupports(Tuples tuples) {
-        int n = vars.length;
-        offset = new int[n];
-        supports = new long[n][][];
-        residues = new int[n][];
-        long[] tmp;
-        for (int i = 0; i < n; i++) {
-            int lb = vars[i].getLB();
-            int ub = vars[i].getUB();
-            offset[i] = lb;
-            supports[i] = new long[ub - lb + 1][currTable.words.length];
-            residues[i] = new int[ub - lb + 1];
-        }
-        int wI = 0;
-        byte bI = 63;
-        top:
-        for (int ti = 0; ti < tuples.nbTuples(); ti++) {
-            int[] tuple = tuples.get(ti);
-            for (int i = 0; i < tuple.length; i++) {
-                if (!vars[i].contains(tuple[i])) {
-                    continue top;
-                }
-            }
-            for (int i = 0; i < tuple.length; i++) {
-                tmp = supports[i][tuple[i] - offset[i]];
-                tmp[wI] |= 1L << (bI);
-            }
-            if (--bI < 0) {
-                bI = 63;
-                wI++;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // FILTERING
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            for (int i = 0; i < vars.length; i++) {
-                currTable.clearMask();
-                int ub = vars[i].getUB();
-                for (int v = vars[i].getLB(); v <= ub; v = vars[i].nextValue(v)) {
-                    currTable.addToMask(supports[i][v - offset[i]]);
-                }
-                currTable.intersectWithMask();
-            }
-        }
-        filterDomains();
-        for (int i = 0; i < vars.length; i++) {
-            monitors[i].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int vIdx, int mask) throws ContradictionException {
-        currTable.clearMask();
-        monitors[vIdx].freeze();
-        if (vars[vIdx].getDomainSize() > monitors[vIdx].sizeApproximation()) {
-            monitors[vIdx].forEachRemVal(onValRem.set(vIdx));
-            currTable.reverseMask();
-        } else {
-            int ub = vars[vIdx].getUB();
-            for (int v = vars[vIdx].getLB(); v <= ub; v = vars[vIdx].nextValue(v)) {
-                currTable.addToMask(supports[vIdx][v - offset[vIdx]]);
-            }
-        }
-        currTable.intersectWithMask();
-        monitors[vIdx].unfreeze();
-        if (currTable.isEmpty()) { // fail as soon as possible
-            fails();
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void filterDomains() throws ContradictionException {
-        if (currTable.isEmpty()) {// to keep as we skip instantiated vars
+        if (currTable.isEmpty()) {
+            // to keep as we skip instantiated vars
             fails();
         }
         for (int i = 0; i < vars.length; i++) {
@@ -230,23 +161,26 @@ public class PropCompactTable extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        // TODO optim : check current according to currTable?
-        return tuples.check(vars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//***********************************************************************************
-// RSparseBitSet
-//***********************************************************************************
-
+    //***********************************************************************************
+    // RSparseBitSet
+    //***********************************************************************************
     protected class RSparseBitSet {
+
         protected IStateLong[] words;
+
         private int[] index;
+
         private IStateInt limit;
+
         private long[] mask;
 
         protected RSparseBitSet(IEnvironment environment, int nbBits) {
             int nw = nbBits / 64;
-            if (nw * 64 < nbBits) nw++;
+            if (nw * 64 < nbBits)
+                nw++;
             index = new int[nw];
             mask = new long[nw];
             limit = environment.makeInt(nw - 1);
@@ -262,24 +196,15 @@ public class PropCompactTable extends Propagator<IntVar> {
         }
 
         protected void clearMask() {
-            for (int i = limit.get(); i >= 0; i--) {
-                int offset = index[i];
-                mask[offset] = 0L;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected void reverseMask() {
-            for (int i = limit.get(); i >= 0; i--) {
-                int offset = index[i];
-                mask[offset] = ~mask[offset];
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected void addToMask(long[] wordsToAdd) {
-            for (int i = limit.get(); i >= 0; i--) {
-                int offset = index[i];
-                mask[offset] = mask[offset] | wordsToAdd[offset];
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void intersectWithMask() {

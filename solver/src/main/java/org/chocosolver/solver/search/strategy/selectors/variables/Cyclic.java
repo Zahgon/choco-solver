@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,7 +20,7 @@ import org.chocosolver.solver.variables.Variable;
  * @author Charles Prud'homme
  * @since 18/07/12
  */
-public class Cyclic <V extends Variable> implements VariableSelector<V> {
+public class Cyclic<V extends Variable> implements VariableSelector<V> {
 
     protected int current;
 
@@ -30,13 +30,6 @@ public class Cyclic <V extends Variable> implements VariableSelector<V> {
 
     @Override
     public V getVariable(V[] vars) {
-        int nbvars = vars.length;
-        int start = current == -1 ? nbvars - 1 : current;
-        int n = (current + 1) % nbvars;
-        while (n != start && vars[n].isInstantiated()) {
-            n = (n + 1) % nbvars;
-        }
-        current = n;
-        return vars[current].isInstantiated() ? null : vars[current];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

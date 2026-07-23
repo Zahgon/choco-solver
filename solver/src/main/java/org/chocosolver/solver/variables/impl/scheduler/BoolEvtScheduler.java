@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,36 +18,35 @@ import org.chocosolver.util.iterators.EvtScheduler;
  */
 public class BoolEvtScheduler implements EvtScheduler<IntEventType> {
 
-    private static final int[] DIS = new int[]{0, 1, -1, // INSTANTIATE
-    };
+    private static final int[] DIS = new int[] { // INSTANTIATE
+    0, // INSTANTIATE
+    1, // INSTANTIATE
+    -1 };
+
     private int i = 0;
 
     @Override
     public void init(int mask) {
-        i = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int select(int mask) {
-        if(mask > 0){
-            return 0;
-        }else{
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNext() {
-        return DIS[i] > -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int next() {
-        return DIS[i++];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

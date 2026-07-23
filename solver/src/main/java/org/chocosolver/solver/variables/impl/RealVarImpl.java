@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,7 +21,6 @@ import org.chocosolver.solver.variables.events.RealEventType;
 import org.chocosolver.solver.variables.impl.scheduler.RealEvtScheduler;
 import org.chocosolver.util.iterators.EvtScheduler;
 import org.chocosolver.util.objects.RealInterval;
-
 import java.util.List;
 import java.util.TreeSet;
 
@@ -35,6 +34,7 @@ import java.util.TreeSet;
 public class RealVarImpl extends AbstractVariable implements RealVar {
 
     private IStateDouble LB, UB;
+
     private double precision;
 
     public RealVarImpl(String name, double lb, double ub, double precision, Model model) {
@@ -46,107 +46,52 @@ public class RealVarImpl extends AbstractVariable implements RealVar {
 
     @Override
     public double getPrecision() {
-        return precision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void silentlyAssign(RealInterval bounds) {
-	silentlyAssign(bounds.getLB(), bounds.getUB());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void silentlyAssign(double lb, double ub) {
-        this.LB.set(lb);
-        this.UB.set(ub);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getLB() {
-        return LB.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getUB() {
-        return UB.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void intersect(double l, double u, ICause cause) throws ContradictionException {
-        updateBounds(l, u, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateLowerBound(double value, ICause cause) throws ContradictionException {
-        assert cause != null;
-//        TODO ICause antipromo = cause;
-        double old = this.getLB();
-        if (old < value) {
-            if (this.getUB() < value) {
-//                TODO solver.getExplainer().updateLowerBound(this, old, value, antipromo);
-                this.contradiction(cause, MSG_LOW);
-            } else {
-                LB.set(value);
-                this.notifyPropagators(RealEventType.INCLOW, cause);
-
-//                TODO solver.getExplainer().updateLowerBound(this, old, value, antipromo);
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateUpperBound(double value, ICause cause) throws ContradictionException {
-        assert cause != null;
-//        TODO ICause antipromo = cause;
-        double old = this.getUB();
-        if (old > value) {
-            if (this.getLB() > value) {
-//                TODO solver.getExplainer().updateUpperBound(this, old, value, antipromo);
-                this.contradiction(cause, MSG_UPP);
-            } else {
-                UB.set(value);
-                this.notifyPropagators(RealEventType.DECUPP, cause);
-//                TODO solver.getExplainer().updateUpperBound(this, old, value, antipromo);
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBounds(double lowerbound, double upperbound, ICause cause) throws ContradictionException {
-        assert cause != null;
-//        TODO ICause antipromo = cause;
-        double oldlb = this.getLB();
-        double oldub = this.getUB();
-        if (oldlb < lowerbound || oldub > upperbound) {
-            if (oldub < lowerbound || oldlb > upperbound) {
-//                TODO solver.getExplainer()...
-                this.contradiction(cause, MSG_BOUND);
-            } else {
-				RealEventType e = RealEventType.VOID;
-                if (oldlb < lowerbound) {
-                    LB.set(lowerbound);
-                    e = RealEventType.INCLOW;
-                }
-                if (oldub > upperbound) {
-                    UB.set(upperbound);
-                    e = (e == RealEventType.INCLOW) ? RealEventType.BOUND : RealEventType.DECUPP;
-                }
-                this.notifyPropagators(e, cause);
-//                TODO solver.getExplainer()...
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInstantiated() {
-        double lb = LB.get();
-        double ub = UB.get();
-        return ub - lb < precision || nextValue(lb) >= ub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private double nextValue(double x) {
@@ -157,60 +102,63 @@ public class RealVarImpl extends AbstractVariable implements RealVar {
         } else if (x < Double.POSITIVE_INFINITY) {
             return Double.longBitsToDouble(Double.doubleToLongBits(x) + 1);
         } else {
-            return x; // nextValue(infty) = infty
+            // nextValue(infty) = infty
+            return x;
         }
     }
 
     @Override
     public NoDelta getDelta() {
-        return NoDelta.singleton;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void createDelta() {
-        throw new SolverException("Unable to create delta for RealVar!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTypeAndKind() {
-        return VAR | REAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EvtScheduler createScheduler() {
-        return new RealEvtScheduler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s = [%.16f .. %.16f]", name, getLB(), getUB());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void tighten() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void project(ICause cause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void collectVariables(TreeSet<RealVar> set) {
-        set.add(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subExps(List<CArExpression> list) {
-        list.add(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isolate(RealVar var, List<CArExpression> wx, List<CArExpression> wox) {
-        return var == this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void init() {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

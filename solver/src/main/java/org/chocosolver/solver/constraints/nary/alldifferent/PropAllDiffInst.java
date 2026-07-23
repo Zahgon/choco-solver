@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.constraints.nary.alldifferent;
 
 import gnu.trove.stack.array.TIntArrayStack;
-
 import org.chocosolver.solver.constraints.Propagator;
 import org.chocosolver.solver.constraints.PropagatorPriority;
 import org.chocosolver.solver.exception.ContradictionException;
@@ -29,19 +28,20 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeS
  */
 public class PropAllDiffInst extends Propagator<IntVar> {
 
-    protected static class FastResetArrayStack extends TIntArrayStack{
-        void resetQuick(){
-            this._list.resetQuick();
+    protected static class FastResetArrayStack extends TIntArrayStack {
+
+        void resetQuick() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     protected final int n;
+
     protected FastResetArrayStack toCheck = new FastResetArrayStack();
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * AllDifferent constraint for integer variables
      * enables to control the cardinality of the matching
@@ -53,107 +53,38 @@ public class PropAllDiffInst extends Propagator<IntVar> {
         n = vars.length;
     }
 
-
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.instantiation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-//        toCheck.clear();
-        toCheck.resetQuick();
-        for (int v = 0; v < n; v++) {
-            if (vars[v].isInstantiated()) {
-                toCheck.push(v);
-            }
-        }
-        fixpoint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-//        toCheck.clear();
-        toCheck.resetQuick();
-        toCheck.push(varIdx);
-        fixpoint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fixpoint() throws ContradictionException {
-        while (toCheck.size() > 0) {
-            int vidx = toCheck.pop();
-            int val = vars[vidx].getValue();
-            for (int i = 0; i < n; i++) {
-                if (i != vidx) {
-                    if (vars[i].removeValue(val, this) && vars[i].isInstantiated()) {
-                        toCheck.push(i);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public ESat isEntailed() {
-        int nbInst = 0;
-        for (int i = 0; i < n; i++) {
-            if (vars[i].isInstantiated()) {
-                nbInst++;
-                for (int j = i + 1; j < n; j++) {
-                    if (vars[j].isInstantiatedTo(vars[i].getValue())) {
-                        return ESat.FALSE;
-                    }
-                }
-            }
-        }
-        if (nbInst == vars.length) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @implSpec
-     * This version of alldiff algo only reacts on instantiation.
-     * So, the explaining algorithm should also be basic, and only infer on instantiation.
-     * <p>
-     *     First, from Dx and Dx', resp. the domain of x before and after propagation, deduce the values removed.
-     *     Then, scan other variables and store those that intersect the set of values.
-     *     Fill the clause with stored variables only.
-     * </p>
-     * <p>
-     *     Optionally, since this propagator can filter multiple variables in one loop, a good approach is to
-     *     go back in the implication graph as much as possible.
-     * </p>
-     *
-     */
     @Override
     public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
-        IntVar pivot = ig.getIntVarAt(p);
-        IntIterableRangeSet dbef = explanation.getSet(pivot);
-        dbef.removeAll(ig.getDomainAt(p));
-        assert dbef.size() == 1;
-        for(int i = 0; i < vars.length; i++){
-            if(vars[i].isInstantiatedTo(dbef.min()) && vars[i]!= pivot){
-                IntIterableRangeSet set = explanation.getRootSet(vars[i]);
-                set.remove(dbef.min());
-                explanation.addLiteral(vars[i], set, false);
-                break;
-            }
-        }
-        IntIterableRangeSet set = explanation.getRootSet(pivot);
-        set.removeAll(dbef);
-        explanation.addLiteral(pivot, set, true);
-        explanation.returnSet(dbef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

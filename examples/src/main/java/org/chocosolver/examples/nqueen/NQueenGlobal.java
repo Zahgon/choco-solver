@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -9,10 +9,8 @@
  */
 package org.chocosolver.examples.nqueen;
 
-
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
-
 import static org.chocosolver.solver.search.strategy.Search.minDomLBSearch;
 
 /**
@@ -25,28 +23,15 @@ public class NQueenGlobal extends AbstractNQueen {
 
     @Override
     public void buildModel() {
-        model = new Model("NQueen");
-        vars = new IntVar[n];
-        IntVar[] diag1 = new IntVar[n];
-        IntVar[] diag2 = new IntVar[n];
-
-        for (int i = 0; i < n; i++) {
-            vars[i] = model.intVar("Q_" + i, 1, n, false);
-            diag1[i] = model.intOffsetView(vars[i], i);
-            diag2[i] = model.intOffsetView(vars[i], -i);
-        }
-
-        model.allDifferent(vars, "BC").post();
-        model.allDifferent(diag1, "BC").post();
-        model.allDifferent(diag2, "BC").post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(minDomLBSearch(vars));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new NQueenGlobal().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

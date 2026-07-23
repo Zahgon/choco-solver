@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,9 +22,8 @@ import org.chocosolver.util.objects.graphs.UndirectedGraph;
  * @author Jean-Guillaume Fages
  */
 public class R1 implements R {
-	
-	public void filter(IntVar[] vars, UndirectedGraph graph, F heur, Propagator aCause) throws ContradictionException{
-		int LB = heur.getMIS().cardinality();
-		vars[vars.length-1].updateLowerBound(LB, aCause);
-	}
+
+    public void filter(IntVar[] vars, UndirectedGraph graph, F heur, Propagator aCause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

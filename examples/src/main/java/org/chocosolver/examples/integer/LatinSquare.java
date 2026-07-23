@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,9 +14,7 @@ import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.StringUtils;
 import org.kohsuke.args4j.Option;
-
 import java.text.MessageFormat;
-
 import static org.chocosolver.solver.search.strategy.Search.inputOrderLBSearch;
 
 /**
@@ -32,58 +30,25 @@ public class LatinSquare extends AbstractProblem {
 
     @Option(name = "-n", usage = "Latin square size.", required = false)
     int m = 20;
+
     IntVar[] vars;
 
     @Override
     public void buildModel() {
-        model = new Model("Latin square");
-        vars = new IntVar[m * m];
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < m; j++) {
-                vars[i * m + j] = model.intVar("C" + i + "_" + j, 0, m - 1, false);
-            }
-        }
-        // Constraints
-        for (int i = 0; i < m; i++) {
-            IntVar[] row = new IntVar[m];
-            IntVar[] col = new IntVar[m];
-            for (int x = 0; x < m; x++) {
-                row[x] = vars[i * m + x];
-                col[x] = vars[x * m + i];
-            }
-            model.allDifferent(col, "AC").post();
-            model.allDifferent(row, "AC").post();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(inputOrderLBSearch(vars));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-
-        StringBuilder st = new StringBuilder();
-        String line = "+";
-        for (int i = 0; i < m; i++) {
-            line += "----+";
-        }
-        line += "\n";
-        st.append(line);
-        for (int i = 0; i < m; i++) {
-            st.append("|");
-            for (int j = 0; j < m; j++) {
-                st.append(StringUtils.pad((char) (vars[i * m + j].getValue() + 97) + "", -3, " ")).append(" |");
-            }
-            st.append(MessageFormat.format("\n{0}", line));
-        }
-        st.append("\n\n\n");
-        System.out.println(st.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new LatinSquare().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

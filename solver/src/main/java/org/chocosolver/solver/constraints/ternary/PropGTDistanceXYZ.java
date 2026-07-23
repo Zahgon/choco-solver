@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,34 +18,32 @@ import org.chocosolver.solver.variables.IntVar;
  */
 public final class PropGTDistanceXYZ extends AbstractPropDistanceXYZ {
 
-	
-	public PropGTDistanceXYZ(IntVar[] vars) {
-		super(vars);
-	}
+    public PropGTDistanceXYZ(IntVar[] vars) {
+        super(vars);
+    }
 
-	@Override
-	protected boolean filterFromYZToX() throws ContradictionException {
-		return filterGreaterFromIZToJ(Y, X, 0);
-	}
+    @Override
+    protected boolean filterFromYZToX() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected boolean filterFromXZToY() throws ContradictionException {
-		return filterGreaterFromIZToJ(X, Y, 0);
-	}
+    @Override
+    protected boolean filterFromXZToY() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected boolean filterFromXYtoZ() throws ContradictionException {
-		return filterFromXYtoUBZ(1);
-	}
+    @Override
+    protected boolean filterFromXYtoZ() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected boolean isEntailed(int distance, int value) {
-		return distance > value;
-	}
-	
-	@Override
-	protected String getOperator() {
-		return ">";
-	}
+    @Override
+    protected boolean isEntailed(int distance, int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    protected String getOperator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

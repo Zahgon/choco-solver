@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -42,23 +42,13 @@ public class Random<T extends Variable> implements VariableSelector<T>, Variable
         random = new java.util.Random(seed);
     }
 
-
     @Override
     public T getVariable(T[] variables) {
-        sets.clear();
-        for (int idx = 0; idx < variables.length; idx++) {
-            if (!variables[idx].isInstantiated()) {
-                sets.add(idx);
-            }
-        }
-        if (sets.size() > 0) {
-            int rand_idx = sets.get(random.nextInt(sets.size()));
-            return variables[rand_idx];
-        } else return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double evaluate(T variable) {
-        return random.nextDouble();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

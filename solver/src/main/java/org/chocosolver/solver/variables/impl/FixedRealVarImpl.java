@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,12 +21,10 @@ import org.chocosolver.solver.variables.events.IEventType;
 import org.chocosolver.solver.variables.impl.scheduler.RealEvtScheduler;
 import org.chocosolver.util.iterators.EvtScheduler;
 import org.chocosolver.util.objects.RealInterval;
-
 import java.util.List;
 import java.util.TreeSet;
 
 /**
- *
  * <p>
  * Project: choco-solver.
  * @author Charles Prud'homme
@@ -38,6 +36,7 @@ public class FixedRealVarImpl extends AbstractVariable implements RealVar {
      * The lower bound of this interval
      */
     double lb;
+
     /**
      * The upper bound of this interval
      */
@@ -70,116 +69,106 @@ public class FixedRealVarImpl extends AbstractVariable implements RealVar {
 
     @Override
     public double getLB() {
-        return lb;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getUB() {
-        return ub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void intersect(double l, double u, ICause cause) throws ContradictionException {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateLowerBound(double value, ICause cause) throws ContradictionException {
-        if (value > this.lb) {
-            assert cause != null;
-            this.contradiction(cause, "outside domain update bound");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateUpperBound(double value, ICause cause) throws ContradictionException {
-        if (value < this.ub) {
-            assert cause != null;
-            this.contradiction(cause, "outside domain update bound");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBounds(double lowerbound, double upperbound, ICause cause) throws ContradictionException {
-        if (lowerbound > lb || upperbound < ub) {
-            assert cause != null;
-            this.contradiction(cause, "outside domain update bound");
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getPrecision() {
-        return Double.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void silentlyAssign(RealInterval bounds) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void silentlyAssign(double lb, double ub) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInstantiated() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IDelta getDelta() {
-        return NoDelta.singleton;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void createDelta() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyMonitors(IEventType event) throws ContradictionException {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTypeAndKind() {
-        return Variable.REAL | Variable.CSTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EvtScheduler createScheduler() {
-        return new RealEvtScheduler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void tighten() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void project(ICause cause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void collectVariables(TreeSet<RealVar> set) {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subExps(List<CArExpression> list) {
-        list.add(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isolate(RealVar var, List<CArExpression> wx, List<CArExpression> wox) {
-        return var == this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void init() {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

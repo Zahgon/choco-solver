@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -36,46 +36,62 @@ import org.chocosolver.util.tools.ArrayUtils;
  * @author Arthur Godet <arth.godet@gmail.com>, Jean-Guillaume Fages
  */
 public class PropBinPacking extends Propagator<IntVar> {
+
     private IntVar[] itemBin;
+
     protected int[] itemSize;
+
     protected IntVar[] binLoad;
+
     protected final int offset;
 
     private final int nbItems;
+
     private final int nbAvailableBins;
 
     protected IIntDeltaMonitor[] monitors;
+
     protected ISet[] P;
+
     protected ISet[] R;
+
     protected IStateInt[] sumR;
+
     private IStateInt[] sumP;
+
     private BitSet binsToProcess;
 
     // NoSum parameters and Java variables
     private boolean useNoSumFiltering;
+
     private int sumA;
+
     private int sumB;
+
     private int sumC;
+
     private int k;
+
     private int kPrime;
+
     private int[] indexSortedBySize;
+
     private int[] X;
+
     private int xSize;
 
     private UnaryIntProcedure<Integer> procedure = new UnaryIntProcedure<Integer>() {
+
         int item;
+
         @Override
         public UnaryIntProcedure<Integer> set(Integer itemIdx) {
-            item = itemIdx;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         @Override
         public void execute(int bin) throws ContradictionException {
-            bin -= offset;
-            if(bin >= 0 && bin < nbAvailableBins && P[bin].contains(item)) {
-                P[bin].remove(item);
-                binLoad[bin].updateUpperBound(sumP[bin].add(-itemSize[item]), PropBinPacking.this);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -107,29 +123,26 @@ public class PropBinPacking extends Propagator<IntVar> {
         this.binLoad = binLoad;
         this.offset = offset;
         this.useNoSumFiltering = useNoSumFiltering;
-
         nbItems = itemBin.length;
         nbAvailableBins = binLoad.length;
-
         monitors = new IIntDeltaMonitor[nbItems];
-        for(int i=0; i<nbItems; i++){
+        for (int i = 0; i < nbItems; i++) {
             monitors[i] = itemBin[i].monitorDelta(this);
         }
-
         P = new ISet[nbAvailableBins];
         R = new ISet[nbAvailableBins];
         sumR = new IStateInt[nbAvailableBins];
         sumP = new IStateInt[nbAvailableBins];
-        for(int j = 0; j<nbAvailableBins; j++) {
+        for (int j = 0; j < nbAvailableBins; j++) {
             P[j] = SetFactory.makeStoredSet(SetType.BITSET, 0, itemBin[0].getModel());
             R[j] = SetFactory.makeStoredSet(SetType.BITSET, 0, itemBin[0].getModel());
             int pj = 0;
             int rj = 0;
-            for(int i = 0; i<nbItems; i++) {
-                if(itemBin[i].contains(j+offset)) {
+            for (int i = 0; i < nbItems; i++) {
+                if (itemBin[i].contains(j + offset)) {
                     P[j].add(i);
                     pj += itemSize[i];
-                    if(itemBin[i].isInstantiated()) {
+                    if (itemBin[i].isInstantiated()) {
                         R[j].add(i);
                         rj += itemSize[i];
                     }
@@ -138,68 +151,48 @@ public class PropBinPacking extends Propagator<IntVar> {
             sumR[j] = itemBin[0].getModel().getEnvironment().makeInt(rj);
             sumP[j] = itemBin[0].getModel().getEnvironment().makeInt(pj);
         }
-
         binsToProcess = new BitSet(nbAvailableBins);
-
         // NoSum init
         X = new int[itemSize.length];
-        indexSortedBySize = IntStream.range(0, itemSize.length)
-            .boxed()
-            .sorted(Comparator.comparingInt(i -> -itemSize[i]))
-            .mapToInt(i -> i)
-            .toArray();
+        indexSortedBySize = IntStream.range(0, itemSize.length).boxed().sorted(Comparator.comparingInt(i -> -itemSize[i])).mapToInt(i -> i).toArray();
     }
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if(vIdx < nbItems) {
-            return IntEventType.all();
-        } else {
-            return IntEventType.boundAndInst();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////
     //////////////////////////////    FILTERING ALGORITHMS    //////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////
-
     private void removeItemFromBin(int binIdx, int itemIdx) throws ContradictionException {
-        if(P[binIdx].contains(itemIdx)) {
+        if (P[binIdx].contains(itemIdx)) {
             P[binIdx].remove(itemIdx);
             binLoad[binIdx].updateUpperBound(sumP[binIdx].add(-itemSize[itemIdx]), this);
             binsToProcess.set(binIdx);
-            if(itemBin[itemIdx].isInstantiated()) {
+            if (itemBin[itemIdx].isInstantiated()) {
                 updateRAfterInstantiation(itemBin[itemIdx].getValue() - offset, itemIdx);
             }
         }
     }
 
     protected void updateRAfterInstantiation(int binIdx, int itemIdx) throws ContradictionException {
-        if(R[binIdx].add(itemIdx)) {
-            binLoad[binIdx].updateLowerBound(sumR[binIdx].add(itemSize[itemIdx]), this);
-            binsToProcess.set(binIdx);
-            for(int k = 0; k<nbAvailableBins; k++) {
-                if(k != binIdx && P[k].remove(itemIdx)) {
-                    binLoad[k].updateUpperBound(sumP[k].add(-itemSize[itemIdx]), this);
-                    binsToProcess.set(k);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean singleItemEliminationAndCommitment(int j) throws ContradictionException {
         boolean hasFiltered = false;
         ISetIterator iter = P[j].iterator();
-        while(iter.hasNext()) {
+        while (iter.hasNext()) {
             int i = iter.nextInt();
-            if(!itemBin[i].contains(j + offset)) {
+            if (!itemBin[i].contains(j + offset)) {
                 removeItemFromBin(j, i);
-            } else if(!R[j].contains(i)) {
-                if(sumP[j].get() - itemSize[i] < binLoad[j].getLB()) {
-                    hasFiltered |= itemBin[i].instantiateTo(j+offset, this);
+            } else if (!R[j].contains(i)) {
+                if (sumP[j].get() - itemSize[i] < binLoad[j].getLB()) {
+                    hasFiltered |= itemBin[i].instantiateTo(j + offset, this);
                     updateRAfterInstantiation(j, i);
                 } else {
-                    if(sumR[j].get() + itemSize[i] > binLoad[j].getUB() && itemBin[i].removeValue(j+offset, this)) {
+                    if (sumR[j].get() + itemSize[i] > binLoad[j].getUB() && itemBin[i].removeValue(j + offset, this)) {
                         hasFiltered = true;
                         removeItemFromBin(j, i);
                     }
@@ -214,23 +207,19 @@ public class PropBinPacking extends Propagator<IntVar> {
         boolean hasFiltered;
         do {
             hasFiltered = singleItemEliminationAndCommitment(j);
-            if(useNoSumFiltering) {
+            if (useNoSumFiltering) {
                 hasFiltered |= noSumFiltering(j);
             }
-        } while(hasFiltered);
+        } while (hasFiltered);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////    NO_SUM METHODS    /////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////
-
     private void fillXArrayWithCj(int j, int idxToRemove) {
         xSize = 0;
-        for(int i = 0; i < nbItems; i++) {
-            if(indexSortedBySize[i] != idxToRemove
-                && P[j].contains(indexSortedBySize[i])
-                && !R[j].contains(indexSortedBySize[i])
-            ) {
+        for (int i = 0; i < nbItems; i++) {
+            if (indexSortedBySize[i] != idxToRemove && P[j].contains(indexSortedBySize[i]) && !R[j].contains(indexSortedBySize[i])) {
                 X[xSize++] = indexSortedBySize[i];
             }
         }
@@ -245,24 +234,24 @@ public class PropBinPacking extends Propagator<IntVar> {
     }
 
     private boolean noSumComputings(int alpha, int beta) {
-        while(kPrime < xSize && sumC + itemSize[X[xSize-1-kPrime]] < alpha) {
-            sumC += itemSize[X[xSize-1-kPrime]];
+        while (kPrime < xSize && sumC + itemSize[X[xSize - 1 - kPrime]] < alpha) {
+            sumC += itemSize[X[xSize - 1 - kPrime]];
             kPrime++;
         }
-        if(kPrime < xSize) {
-            sumB = itemSize[X[xSize-1-kPrime]];
+        if (kPrime < xSize) {
+            sumB = itemSize[X[xSize - 1 - kPrime]];
         }
-        while(k<xSize && sumA < alpha && sumB <= beta) {
+        while (k < xSize && sumA < alpha && sumB <= beta) {
             sumA += itemSize[X[k]];
             k++;
-            if(sumA < alpha) {
+            if (sumA < alpha) {
                 kPrime--;
-                sumB += itemSize[X[xSize-1-kPrime]];
-                sumC -= itemSize[X[xSize-1-kPrime]];
-                while(sumA + sumC >= alpha) {
+                sumB += itemSize[X[xSize - 1 - kPrime]];
+                sumC -= itemSize[X[xSize - 1 - kPrime]];
+                while (sumA + sumC >= alpha) {
                     kPrime--;
-                    sumC -= itemSize[X[xSize-1-kPrime]];
-                    sumB += itemSize[X[xSize-1-kPrime]] - itemSize[X[xSize-1-kPrime-k-1]];
+                    sumC -= itemSize[X[xSize - 1 - kPrime]];
+                    sumB += itemSize[X[xSize - 1 - kPrime]] - itemSize[X[xSize - 1 - kPrime - k - 1]];
                 }
             }
         }
@@ -274,7 +263,7 @@ public class PropBinPacking extends Propagator<IntVar> {
     }
 
     private boolean noSum(int j, int alpha, int beta, int idxToRemove) {
-        if(alpha <= 0 || beta >= sumP[j].get()-sumR[j].get()) {
+        if (alpha <= 0 || beta >= sumP[j].get() - sumR[j].get()) {
             return false;
         }
         noSumInit();
@@ -285,36 +274,36 @@ public class PropBinPacking extends Propagator<IntVar> {
     private boolean noSumFiltering(int j) throws ContradictionException {
         boolean hasFiltered = false;
         // Pruning Rule
-        if(noSum(j, binLoad[j].getLB()-sumR[j].get(), binLoad[j].getUB()-sumR[j].get())) {
+        if (noSum(j, binLoad[j].getLB() - sumR[j].get(), binLoad[j].getUB() - sumR[j].get())) {
             fails();
         }
         // Tightening Bounds on Bin Load
-        int lbVal = binLoad[j].getLB()-sumR[j].get();
-        if(noSum(j, lbVal, lbVal)) {
+        int lbVal = binLoad[j].getLB() - sumR[j].get();
+        if (noSum(j, lbVal, lbVal)) {
             hasFiltered = true;
             binLoad[j].updateLowerBound(sumR[j].get() + sumB, this);
         }
-        int ubVal = binLoad[j].getUB()-sumR[j].get();
-        if(noSum(j, ubVal, ubVal)) {
+        int ubVal = binLoad[j].getUB() - sumR[j].get();
+        if (noSum(j, ubVal, ubVal)) {
             binLoad[j].updateUpperBound(sumR[j].get() + sumA + sumC, this);
         }
         // Elimination and Commitment of Items
         ISetIterator iter = P[j].iterator();
-        while(iter.hasNext()) {
+        while (iter.hasNext()) {
             int i = iter.nextInt();
-            if(!R[j].contains(i)) {
-                int lbVal2 = binLoad[j].getLB()-sumR[j].get()-itemSize[i];
-                int ubVal2 = binLoad[j].getUB()-sumR[j].get()-itemSize[i];
-                if(noSum(j, lbVal2, ubVal2, i)) {
-                    if(itemBin[i].removeValue(j+offset, this)) {
+            if (!R[j].contains(i)) {
+                int lbVal2 = binLoad[j].getLB() - sumR[j].get() - itemSize[i];
+                int ubVal2 = binLoad[j].getUB() - sumR[j].get() - itemSize[i];
+                if (noSum(j, lbVal2, ubVal2, i)) {
+                    if (itemBin[i].removeValue(j + offset, this)) {
                         hasFiltered = true;
                         removeItemFromBin(j, i);
                     }
                 }
                 lbVal2 += itemSize[i];
                 ubVal2 += itemSize[i];
-                if(noSum(j, lbVal2, ubVal2, i)) {
-                    hasFiltered |= itemBin[i].instantiateTo(j+offset, this);
+                if (noSum(j, lbVal2, ubVal2, i)) {
+                    hasFiltered |= itemBin[i].instantiateTo(j + offset, this);
                     updateRAfterInstantiation(j, i);
                 }
             }
@@ -325,79 +314,18 @@ public class PropBinPacking extends Propagator<IntVar> {
     ////////////////////////////////////////////////////////////////////////////////////////
     //////////////////////////////////    PROPAGATION    ///////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////
-
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if(idxVarInProp < nbItems) {
-            monitors[idxVarInProp].freeze();
-            monitors[idxVarInProp].forEachRemVal(procedure.set(idxVarInProp));
-            monitors[idxVarInProp].unfreeze();
-            if(itemBin[idxVarInProp].isInstantiated()) {
-                int j = itemBin[idxVarInProp].getValue() - offset;
-                updateRAfterInstantiation(j, idxVarInProp);
-                binsToProcess.set(j);
-            }
-        } else {
-            binsToProcess.set(idxVarInProp - nbItems);
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if(PropagatorEventType.isFullPropagation(evtmask)) {
-            for(int i = 0; i<itemBin.length; i++) { // Pack All
-                itemBin[i].updateBounds(offset, nbAvailableBins+offset-1, this);
-                if(itemBin[i].isInstantiated()) {
-                    int j = itemBin[i].getValue() - offset;
-                    updateRAfterInstantiation(j, i);
-                } else {
-                    for(int j = 0; j<nbAvailableBins; j++) {
-                        if(!itemBin[i].contains(j + offset)) {
-                            removeItemFromBin(j, i);
-                        }
-                    }
-                }
-            }
-            binsToProcess.set(0, nbAvailableBins);
-            for(int i=0; i<nbItems; i++){
-                monitors[i].unfreeze();
-            }
-        }
-        while(!binsToProcess.isEmpty()) {
-            processBin(binsToProcess.nextSetBit(0));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        for(int i=0; i<nbItems; i++){
-            if(itemBin[i].isInstantiated()){
-                int val = itemBin[i].getValue();
-                if(val<offset || val>=nbAvailableBins+offset){
-                    return ESat.FALSE;
-                }
-            }
-        }
-        for(int b = 0; b<nbAvailableBins; b++) {
-            int min = 0;
-            int max = 0;
-            for(int i = 0; i<nbItems; i++) {
-                if(itemBin[i].contains(b+offset)) {
-                    max += itemSize[i];
-                    if(itemBin[i].isInstantiated()) {
-                        min += itemSize[i];
-                    }
-                }
-            }
-            if( min > binLoad[b].getUB() || max < binLoad[b].getLB()) {
-                return ESat.FALSE;
-            }
-        }
-        if(isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

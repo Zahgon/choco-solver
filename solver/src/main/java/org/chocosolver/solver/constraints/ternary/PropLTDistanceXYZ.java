@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,40 +18,37 @@ import org.chocosolver.solver.variables.IntVar;
  */
 public final class PropLTDistanceXYZ extends AbstractPropDistanceXYZ {
 
-	
-	public PropLTDistanceXYZ(IntVar[] vars) {
-		super(vars);
-	}
-	
-	@Override
-	public void propagate(int evtmask) throws ContradictionException {
-		vars[Z].updateLowerBound(1, this);
-		propagate();
-	}
-	
-	@Override
-	protected boolean filterFromYZToX() throws ContradictionException {
-		return filterLowerFromIZToJ(Y, X, 1);
-	}
+    public PropLTDistanceXYZ(IntVar[] vars) {
+        super(vars);
+    }
 
-	@Override
-	protected boolean filterFromXZToY() throws ContradictionException {
-		return filterLowerFromIZToJ(X, Y, 1);
-	}
+    @Override
+    public void propagate(int evtmask) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected boolean filterFromXYtoZ() throws ContradictionException {
-		return filterFromXYtoLBZ(1);
-	}
+    @Override
+    protected boolean filterFromYZToX() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected boolean isEntailed(int distance, int value) {
-		return distance < value;
-	}
-	
-	@Override
-	protected String getOperator() {
-		return "<";
-	}
+    @Override
+    protected boolean filterFromXZToY() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    protected boolean filterFromXYtoZ() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected boolean isEntailed(int distance, int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected String getOperator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,7 +15,6 @@ import org.chocosolver.solver.search.strategy.Search;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.util.ESat;
 import org.kohsuke.args4j.Option;
-
 import static java.lang.String.format;
 import static org.chocosolver.util.tools.ArrayUtils.flatten;
 
@@ -55,85 +54,24 @@ public class BIBD extends AbstractProblem {
     @Option(name = "-r", usage = "ones per row.", required = false)
     private int r = -1;
 
-
     BoolVar[][] vars, _vars;
 
     @Override
     public void buildModel() {
-        model = new Model("BIBD");
-        if (b == -1) {
-            b = (v * (v - 1) * l) / (k * (k - 1));
-        }
-        if (r == -1) {
-            r = (l * (v - 1)) / (k - 1);
-        }
-        vars = new BoolVar[v][b];
-        _vars = new BoolVar[b][v];
-        for (int i = 0; i < v; i++) {
-            for (int j = 0; j < b; j++) {
-                vars[i][j] = model.boolVar("V(" + i + "," + j + ")");
-                _vars[j][i] = vars[i][j];
-            }
-
-        }
-        // r ones per row
-        for (int i = 0; i < v; i++) {
-            model.sum(vars[i], "=", r).post();
-        }
-        // k ones per column
-        for (int j = 0; j < b; j++) {
-            model.sum(_vars[j], "=", k).post();
-        }
-
-        // Exactly l ones in scalar product between two different rows
-        for (int i1 = 0; i1 < v; i1++) {
-            for (int i2 = i1 + 1; i2 < v; i2++) {
-                BoolVar[] score = model.boolVarArray(format("row(%d,%d)", i1, i2), b);
-                for (int j = 0; j < b; j++) {
-                    model.times(_vars[j][i1], _vars[j][i2], score[j]).post();
-                }
-                model.sum(score, "=", l).post();
-            }
-        }
-        // Symmetry breaking
-        BoolVar[][] rev = new BoolVar[v][];
-        for (int i = 0; i < v; i++) {
-            rev[i] = vars[v - 1 - i];
-        }
-        model.lexChainLessEq(rev).post();
-        BoolVar[][] _rev = new BoolVar[b][];
-        for (int i = 0; i < b; i++) {
-            _rev[i] = _vars[b - 1 - i];
-        }
-        model.lexChainLessEq(_rev).post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(Search.inputOrderLBSearch(flatten(vars)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-        System.out.println(String.format("BIBD(%d,%d,%d,%d,%d)", v, b, r, k, l));
-        StringBuilder st = new StringBuilder();
-        if (model.getSolver().isFeasible() == ESat.TRUE) {
-            for (int i = 0; i < v; i++) {
-                st.append("\t");
-                for (int j = 0; j < b; j++) {
-                    st.append(_vars[j][i].getValue()).append(" ");
-                }
-                st.append("\n");
-            }
-        } else {
-            st.append("\tINFEASIBLE");
-        }
-        System.out.println(st.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new BIBD().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

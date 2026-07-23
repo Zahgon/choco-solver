@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,32 +32,27 @@ import java.util.NoSuchElementException;
  */
 public interface ISetIterator extends Iterator<Integer> {
 
-	/**
-	 * Reset iteration (to avoid creating a new ISetIterator for every iteration)
-	 */
-	void reset();
+    /**
+     * Reset iteration (to avoid creating a new ISetIterator for every iteration)
+     */
+    void reset();
 
-	/**
-	 * Inform the iterator that value <code>item</code> has been removed
-	 * (may require to update iterator structure)
-	 * @param item removed value
-	 */
-	default void notifyRemoving(int item){
-		// nothing to do by default
-	}
+    default void notifyRemoving(int item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Returns the next int in the iteration.
-	 *
-	 * Beware : avoids autoboxing
-	 *
-	 * @return the next int in the iteration
-	 * @throws NoSuchElementException if the iteration has no more elements
-	 */
-	int nextInt();
+    /**
+     * Returns the next int in the iteration.
+     *
+     * Beware : avoids autoboxing
+     *
+     * @return the next int in the iteration
+     * @throws NoSuchElementException if the iteration has no more elements
+     */
+    int nextInt();
 
-	@Override
-	default Integer next() {
-		return nextInt();
-	}
+    @Override
+    default Integer next() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

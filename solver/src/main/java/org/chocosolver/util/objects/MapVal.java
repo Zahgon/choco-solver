@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.util.objects;
 import gnu.trove.map.hash.TIntDoubleHashMap;
 
 /**
- *
  * <p>
  * Project: choco-solver.
  * @author Charles Prud'homme
@@ -21,8 +20,11 @@ import gnu.trove.map.hash.TIntDoubleHashMap;
 public class MapVal implements IVal {
 
     private final TIntDoubleHashMap Av;
+
     private final TIntDoubleHashMap mAv;
-    private final int os;  // offset
+
+    // offset
+    private final int os;
 
     public MapVal(int os) {
         this.os = os;
@@ -32,28 +34,21 @@ public class MapVal implements IVal {
 
     @Override
     public double activity(int value) {
-        return Av.get(value - os);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setactivity(int value, double activity) {
-        Av.put(value - os, activity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void update(int nb_probes) {
-        double activity, oldmA, U;
-        for (int k : Av.keys()) {
-            activity = Av.get(k);
-            oldmA = mAv.get(k);
-            U = activity - oldmA;
-            mAv.adjustValue(k, U / nb_probes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void transfer() {
-        Av.clear();
-        Av.putAll(mAv);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

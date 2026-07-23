@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,19 +24,27 @@ import org.chocosolver.util.tools.ArrayUtils;
  * @author Charles Prud'homme
  * @since 02 feb. 2015
  */
-
 public final class PropKeysorting extends Propagator<IntVar> {
 
-    private int n; // size of X, and obviously Y
-    private int m;
-    private int k; // number of keys
+    // size of X, and obviously Y
+    private int n;
 
-    private IntVar[][] X, Y; // ref to X and Y, instead of vars
+    private int m;
+
+    // number of keys
+    private int k;
+
+    // ref to X and Y, instead of vars
+    private IntVar[][] X, Y;
+
     private int[][] XLB, XUB, YLB, YUB;
+
     private int[] CHUNK, SORTMIN, SORTMAX, XMATE, YMATE, NODE, ROOT, RIGHTMOST, MAXX, SCC, SORTY, ARRAY, CUR;
+
     private boolean prune;
 
     protected final ArraySort sorter;
+
     private final IntComparator sortmincomp1 = (i, j) -> {
         int z = 0;
         while (z <= k && XLB[i][z] == XLB[j][z]) {
@@ -77,7 +85,6 @@ public final class PropKeysorting extends Propagator<IntVar> {
         }
     };
 
-
     /**
      * Creates a new <code>PropSort</code> instance.
      *
@@ -99,7 +106,6 @@ public final class PropKeysorting extends Propagator<IntVar> {
             System.arraycopy(x[i], k, X[i], k + 1, m - k);
             System.arraycopy(y[i], k, Y[i], k + 1, m - k);
         }
-
         this.XLB = new int[n][k + 1];
         this.XUB = new int[n][k + 1];
         this.YLB = new int[n][k + 1];
@@ -117,59 +123,22 @@ public final class PropKeysorting extends Propagator<IntVar> {
         this.CHUNK = new int[n];
         this.ARRAY = new int[n];
         this.CUR = new int[k + 1];
-
         sorter = new ArraySort(n, false, true);
     }
 
-
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            IntVar[] ys;
-            ys = Y[0];
-            for (int i = 1; i < n; i++) {
-                // ensure Y[i-1] <= lex Y[i]
-                for (int j = 0; j < k + 1; j++) {
-                    if (ys[j].getValue() != Y[i][j].getValue()) {
-                        if (ys[j].getValue() < Y[i][j].getValue()) {
-                            break;
-                        } else {
-                            return ESat.FALSE;
-                        }
-                    }
-                }
-                // then make sure Y[i][j] = X[P[i]-1][j]
-                int p = ys[k].getValue() - 1;
-                for (int j = 0; j <= m; j++) {
-                    if (X[p][j].getValue() != ys[j].getValue()) {
-                        return ESat.FALSE;
-                    }
-                }
-                ys = Y[i];
-            }
-            // deal with the last one
-            int p = ys[k].getValue() - 1;
-            for (int j = 0; j <= m; j++) {
-                if (X[p][j].getValue() != ys[j].getValue()) {
-                    return ESat.FALSE;
-                }
-            }
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * Main program
      */
@@ -202,7 +171,6 @@ public final class PropKeysorting extends Propagator<IntVar> {
         }
         return true;
     }
-
 
     /**
      * Normalize endpoints of Y intervals
@@ -265,7 +233,6 @@ public final class PropKeysorting extends Propagator<IntVar> {
         }
     }
 
-
     /**
      * Matching, up phase. Simulate a priority queue iterating y from 0 to n-1 ...
      */
@@ -294,10 +261,10 @@ public final class PropKeysorting extends Propagator<IntVar> {
             x = SORTMAX[e];
             y = CHUNK[x];
             while (y < ARRAY[y]) {
-                ARRAY[y] = ARRAY[ARRAY[y]]; //path compression
+                //path compression
+                ARRAY[y] = ARRAY[ARRAY[y]];
                 y = ARRAY[y];
             }
-
             if (lexLt(XUB[x], YLB[y], k + 1)) {
                 this.fails();
             }
@@ -341,7 +308,8 @@ public final class PropKeysorting extends Propagator<IntVar> {
             x = SORTMIN[e];
             y = CHUNK[x];
             while (y > ARRAY[y]) {
-                ARRAY[y] = ARRAY[ARRAY[y]]; //path compression
+                //path compression
+                ARRAY[y] = ARRAY[ARRAY[y]];
                 y = ARRAY[y];
             }
             if (lexLt(YUB[y], XLB[x], k + 1)) {
@@ -478,7 +446,6 @@ public final class PropKeysorting extends Propagator<IntVar> {
                 while (j < i) {
                     y = SORTY[j++];
                     x = YMATE[y];
-
                     prune |= X[x][d].updateLowerBound(ylb, this);
                     prune |= X[x][d].updateUpperBound(yub, this);
                     prune |= Y[y][d].updateLowerBound(xlb, this);
@@ -592,7 +559,6 @@ public final class PropKeysorting extends Propagator<IntVar> {
         }
     }
 
-
     /**
      * A1[0..N] is <_lex thant A2[0..N] if:
      * - A1[0] < A2[0] or
@@ -607,7 +573,4 @@ public final class PropKeysorting extends Propagator<IntVar> {
         }
         return false;
     }
-
 }
-
-

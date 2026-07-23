@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,38 +28,13 @@ public class LimitHandler extends OneArgumentOptionHandler<ParserParameters.LimC
         super(parser, option, setter);
     }
 
-    /**
-     * Returns {@code "[String+]"}.
-     *
-     * @return return "[String+]";
-     */
     @Override
     public String getDefaultMetaVariable() {
-        return "[String+]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     protected ParserParameters.LimConf parse(String argument) throws NumberFormatException, CmdLineException {
-        if (argument.startsWith("[")) argument = argument.substring(1);
-        if (argument.endsWith("]")) argument = argument.substring(0, argument.length() - 1);
-        String[] pars = argument.split(",");
-        long time = -1;
-        int sols = -1;
-        int runs = -1;
-        for (String params : pars) {
-            if (params.endsWith("runs")) {
-                params = params.substring(0, params.length() - 4);
-                runs = Integer.parseInt(params);
-                continue;
-            }
-            if (params.endsWith("sols")) {
-                params = params.substring(0, params.length() - 4);
-                sols = Integer.parseInt(params);
-                continue;
-            }
-            time = TimeUtils.convertInMilliseconds(params);
-        }
-        return new ParserParameters.LimConf(time, sols, runs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

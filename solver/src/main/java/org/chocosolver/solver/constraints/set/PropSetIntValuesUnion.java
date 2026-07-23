@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,89 +28,32 @@ import org.chocosolver.util.tools.ArrayUtils;
  */
 public class PropSetIntValuesUnion extends Propagator<Variable> {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    private IntVar[] X;
 
-	private IntVar[] X;
-	private SetVar values;
+    private SetVar values;
 
-	//***********************************************************************************
-	// CONSTRUCTORS
-	//***********************************************************************************
+    //***********************************************************************************
+    // CONSTRUCTORS
+    //***********************************************************************************
+    public PropSetIntValuesUnion(IntVar[] X, SetVar values) {
+        super(ArrayUtils.append(X, new Variable[] { values }));
+        this.X = X;
+        this.values = values;
+    }
 
-	public PropSetIntValuesUnion(IntVar[] X, SetVar values){
-		super(ArrayUtils.append(X,new Variable[]{values}));
-		this.X = X;
-		this.values = values;
-	}
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public void propagate(int evtmask) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
-
-	@Override
-	public void propagate(int evtmask) throws ContradictionException {
-		ISetIterator iter = values.getUB().iterator();
-		while (iter.hasNext()){
-			int v = iter.nextInt();
-			int support = -1;
-			for(int i=0;i<X.length;i++){
-				if(X[i].contains(v)){
-					if(support==-1){
-						support = i;
-					}else{
-						support = -2;
-						break;
-					}
-				}
-			}
-			if(support == -1){
-				values.remove(v, this);
-			}else if(support!=-2 && values.getLB().contains(v)){
-				X[support].instantiateTo(v, this);
-			}
-		}
-		for(int i=0;i<X.length;i++){
-			if(X[i].isInstantiated()){
-				values.force(X[i].getValue(), this);
-			}else {
-				for (int v = X[i].getLB(); v <= X[i].getUB(); v = X[i].nextValue(v)) {
-					if (!values.getUB().contains(v)) {
-						X[i].removeValue(v, this);
-					}
-				}
-			}
-		}
-	}
-
-	@Override
-	public ESat isEntailed() {
-		ISetIterator iter = values.getLB().iterator();
-		while (iter.hasNext()){
-			int v = iter.nextInt();
-			int support = -1;
-			for(int i=0;i<X.length;i++){
-				if(X[i].contains(v)){
-					if(support==-1){
-						support = i;
-					}else{
-						support = -2;
-						break;
-					}
-				}
-			}
-			if(support == -1){
-				return ESat.FALSE;
-			}
-		}
-		for(IntVar x:X){
-			if(x.isInstantiated() && !values.getUB().contains(x.getValue())){
-				return ESat.FALSE;
-			}
-		}
-		if(isCompletelyInstantiated()){
-			return ESat.TRUE;
-		}return ESat.UNDEFINED;
-	}
+    @Override
+    public ESat isEntailed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.constraints.nary.alldifferent;
 
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.Random;
 
 /**
@@ -27,14 +26,13 @@ public class PropAllDiffAdaptative extends PropAllDiffAC {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private Random rd;
+
     private int calls, success;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * AllDifferent constraint for integer variables
      * enables to control the cardinality of the matching
@@ -50,21 +48,8 @@ public class PropAllDiffAdaptative extends PropAllDiffAC {
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        double p = (success * 1.d) / (calls * 1.d);
-        if (rd.nextFloat() < p) {
-            boolean rem = true;
-            try {
-                rem = filter.propagate();
-            } finally {
-                calls++;
-                if (rem) {
-                    success++;
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -25,76 +25,72 @@ import org.chocosolver.solver.variables.IntVar;
  */
 public class IntStrategy extends AbstractStrategy<IntVar> {
 
-	// Search strategy parameters
-	/**
-	 * How a variable is selected
-	 */
-	private VariableSelector<IntVar> variableSelector;
+    // Search strategy parameters
+    /**
+     * How a variable is selected
+     */
+    private VariableSelector<IntVar> variableSelector;
+
     /**
      * How a value is selected
      */
-	protected IntValueSelector valueSelector;
+    protected IntValueSelector valueSelector;
+
     /**
      * The decision operator
      */
-	private DecisionOperator<IntVar> decisionOperator;
+    private DecisionOperator<IntVar> decisionOperator;
 
-	/**
-	 * Creates a search strategy which selects a variable X and a value V to perform
-	 * the decision X = V
-	 *
-	 * BEWARE: if the variable domain is not enumerated, the value V should be a domain bound.
-	 * Otherwise, the decision cannot be negated, and the search may loop infinitely.
-	 *
-	 * @param scope			defines which variables to branch on
-	 * @param varSelector	defines how to select the next variable to branch on
-	 * @param valSelector	defines how to select the value involved in the branching decision
-	 */
+    /**
+     * Creates a search strategy which selects a variable X and a value V to perform
+     * the decision X = V
+     *
+     * BEWARE: if the variable domain is not enumerated, the value V should be a domain bound.
+     * Otherwise, the decision cannot be negated, and the search may loop infinitely.
+     *
+     * @param scope			defines which variables to branch on
+     * @param varSelector	defines how to select the next variable to branch on
+     * @param valSelector	defines how to select the value involved in the branching decision
+     */
     public IntStrategy(IntVar[] scope, VariableSelector<IntVar> varSelector, IntValueSelector valSelector) {
-        this(scope, varSelector, valSelector,DecisionOperatorFactory.makeIntEq());
+        this(scope, varSelector, valSelector, DecisionOperatorFactory.makeIntEq());
     }
 
-	/**
-	 * Creates a search strategy which selects a variable X and a value V to perform
-	 * the decision X decOperator V
-	 *
-	 * This can be X <= V for instance.
-	 *
-	 * BEWARE: if the variable domain is not enumerated, and if the operator is either "=" or "!=",
-	 * then the value V should be a domain bound. Otherwise, the decision cannot be negated,
-	 * and the search may loop infinitely.
-	 *
-	 * @param scope			defines which variables to branch on
-	 * @param varSelector	defines how to select the next variable to branch on
-	 * @param valSelector	defines how to select the value involved in the branching decision
-	 * @param decOperator	defines what to do in a branching decision
-	 */
-    public IntStrategy(IntVar[] scope, VariableSelector<IntVar> varSelector, IntValueSelector valSelector,
-					   DecisionOperator<IntVar> decOperator) {
+    /**
+     * Creates a search strategy which selects a variable X and a value V to perform
+     * the decision X decOperator V
+     *
+     * This can be X <= V for instance.
+     *
+     * BEWARE: if the variable domain is not enumerated, and if the operator is either "=" or "!=",
+     * then the value V should be a domain bound. Otherwise, the decision cannot be negated,
+     * and the search may loop infinitely.
+     *
+     * @param scope			defines which variables to branch on
+     * @param varSelector	defines how to select the next variable to branch on
+     * @param valSelector	defines how to select the value involved in the branching decision
+     * @param decOperator	defines what to do in a branching decision
+     */
+    public IntStrategy(IntVar[] scope, VariableSelector<IntVar> varSelector, IntValueSelector valSelector, DecisionOperator<IntVar> decOperator) {
         super(scope);
         this.variableSelector = varSelector;
         this.valueSelector = valSelector;
-		this.decisionOperator = decOperator;
+        this.decisionOperator = decOperator;
     }
 
     @Override
     public boolean init() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<IntVar> computeDecision(IntVar variable) {
-        if (variable == null || variable.isInstantiated()) {
-            return null;
-        }
-        int value = valueSelector.selectValue(variable);
-        return variable.getModel().getSolver().getDecisionPath().makeIntDecision(variable, decisionOperator, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     @Override
     public Decision<IntVar> getDecision() {
-        IntVar variable = variableSelector.getVariable(vars);
-        return computeDecision(variable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

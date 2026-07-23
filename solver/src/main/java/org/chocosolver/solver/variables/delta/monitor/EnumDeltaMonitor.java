@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -27,11 +27,13 @@ import org.chocosolver.util.procedure.SafeIntProcedure;
 public class EnumDeltaMonitor extends TimeStampedObject implements IIntDeltaMonitor {
 
     private final IEnumDelta delta;
+
     private int first, frozenFirst, frozenLast;
+
     private final ICause propagator;
 
     public EnumDeltaMonitor(IEnumDelta delta, ICause propagator) {
-		super(delta.getEnvironment());
+        super(delta.getEnvironment());
         this.delta = delta;
         this.first = 0;
         this.frozenFirst = 0;
@@ -41,48 +43,31 @@ public class EnumDeltaMonitor extends TimeStampedObject implements IIntDeltaMoni
 
     @Override
     public void freeze() {
-		if (needReset()) {
-            delta.lazyClear();
-			this.first = 0;
-			resetStamp();
-		}
-        this.frozenFirst = first; // freeze indices
-        this.frozenLast = delta.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unfreeze() {
-        //propagator is idempotent
-        delta.lazyClear();    // fix 27/07/12
-        resetStamp();
-        this.first = delta.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemVal(SafeIntProcedure proc) {
-		for (int i = frozenFirst; i < frozenLast; i++) {
-			if (propagator == Cause.Null || propagator != delta.getCause(i)) {
-				proc.execute(delta.get(i));
-			}
-		}
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemVal(IntProcedure proc) throws ContradictionException {
-		for (int i = frozenFirst; i < frozenLast; i++) {
-			if (propagator == Cause.Null || propagator != delta.getCause(i)) {
-				proc.execute(delta.get(i));
-			}
-		}
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("(%d,last) => (%d,%d) :: %d", first, frozenFirst, frozenLast, delta.size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public int sizeApproximation(){
-		return frozenLast-frozenFirst;
-	}
+    @Override
+    public int sizeApproximation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

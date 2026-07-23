@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,7 +20,9 @@ import org.chocosolver.solver.variables.IntVar;
 public class DisposableRangeBoundIterator extends DisposableRangeIterator {
 
     private int from;
+
     private int to;
+
     private boolean _next = true;
 
     private IntVar var;
@@ -31,47 +33,41 @@ public class DisposableRangeBoundIterator extends DisposableRangeIterator {
 
     @Override
     public void bottomUpInit() {
-        super.bottomUpInit();
-        _next = true;
-        from = var.getLB();
-        to = var.getUB();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void topDownInit() {
-        super.topDownInit();
-        _next = true;
-        from = var.getLB();
-        to = var.getUB();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNext() {
-        return _next;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasPrevious() {
-        return _next;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void next() {
-        _next = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void previous() {
-        _next = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int min() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int max() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

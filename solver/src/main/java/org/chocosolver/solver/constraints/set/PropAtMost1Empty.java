@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.memory.IStateInt;
@@ -36,7 +35,6 @@ public class PropAtMost1Empty extends Propagator<SetVar> {
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * At most one set in the array sets can be empty
      *
@@ -50,61 +48,23 @@ public class PropAtMost1Empty extends Propagator<SetVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        return SetEventType.REMOVE_FROM_ENVELOPE.getMask();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        for (int i = 0; i < vars.length; i++) {
-            propagate(i, 0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int v, int mask) throws ContradictionException {
-        if (vars[v].getUB().size() == 0) {
-            if (emptySetIndex.get() != -1) {
-                fails(); // TODO: could be more precise, for explanation purpose
-            } else {
-                emptySetIndex.set(v);
-                for (int i = 0; i < vars.length; i++) {
-                    int s = vars[i].getUB().size();
-                    if (i != v && s != vars[i].getLB().size()) {
-                        if (s == 0) {
-                            fails(); // TODO: could be more precise, for explanation purpose
-                        } else if (s == 1) {
-                            vars[i].force(vars[i].getUB().iterator().next(), this);
-                        }
-                    }
-                }
-            }
-        }
-        if (vars[v].getUB().size() == 1 && emptySetIndex.get() != -1) {
-            vars[v].force(vars[v].getUB().iterator().next(), this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        boolean none = true;
-        boolean allInstantiated = true;
-        for (int i = 0; i < vars.length; i++) {
-            if (vars[i].getUB().size() == 0) {
-                if (!none) {
-                    return ESat.FALSE;
-                }
-                none = false;
-            } else if (!vars[i].isInstantiated()) {
-                allInstantiated = false;
-            }
-        }
-        if (allInstantiated) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

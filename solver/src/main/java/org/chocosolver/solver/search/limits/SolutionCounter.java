@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,7 +21,7 @@ import org.chocosolver.solver.search.measure.IMeasures;
  * @author Charles Prud'homme
  * @since 15 juil. 2010
  */
-public class SolutionCounter extends ACounter{
+public class SolutionCounter extends ACounter {
 
     public SolutionCounter(Model model, long solutionlimit) {
         this(model.getSolver().getMeasures(), solutionlimit);
@@ -33,6 +33,6 @@ public class SolutionCounter extends ACounter{
 
     @Override
     public long currentValue() {
-        return measures.getSolutionCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,39 +32,42 @@ public interface IIntDeltaMonitor extends IDeltaMonitor {
      * @param proc a procedure
      * @throws ContradictionException if contradiction occurs
      */
-
     void forEachRemVal(IntProcedure proc) throws ContradictionException;
 
-	/**
-     * @return a rough estimation of the number of removed values 
+    /**
+     * @return a rough estimation of the number of removed values
      */
     int sizeApproximation();
 
     enum Default implements IIntDeltaMonitor {
-        NONE() {
+
+        NONE {
+
             @Override
-           	public int sizeApproximation(){
-           		return 0;
-           	}
+            public int sizeApproximation() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+
             @Override
             public void freeze() {
-                // nothing to do by default
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void unfreeze() {
-                // nothing to do by default
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void forEachRemVal(SafeIntProcedure proc) {
-                // nothing to do by default
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void forEachRemVal(IntProcedure proc) throws ContradictionException {
-                // nothing to do by default
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+
     }
 }

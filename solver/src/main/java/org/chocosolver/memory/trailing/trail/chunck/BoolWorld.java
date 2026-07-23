@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.memory.trailing.trail.chunck;
-
 
 import org.chocosolver.memory.trailing.StoredBool;
 
@@ -18,8 +17,7 @@ import org.chocosolver.memory.trailing.StoredBool;
  * @author Charles Prud'homme
  * @since 29/05/2016
  */
-public class BoolWorld implements World{
-
+public class BoolWorld implements World {
 
     /**
      * Stack of backtrackable search variables.
@@ -30,7 +28,6 @@ public class BoolWorld implements World{
      * Stack of values (former values that need be restored upon backtracking).
      */
     private boolean[] valueStack;
-
 
     /**
      * Stack of timestamps indicating the world where the former value
@@ -55,34 +52,17 @@ public class BoolWorld implements World{
         this.defaultSize = defaultSize;
     }
 
-    /**
-     * Reacts when a StoredBool is modified: push the former value & timestamp
-     * on the stacks.
-     */
     public void savePreviousState(StoredBool v, boolean oldValue, int oldStamp) {
-        if (stampStack == null) {
-            valueStack = new boolean[defaultSize];
-            stampStack = new int[defaultSize];
-            variableStack = new StoredBool[defaultSize];
-        }
-        valueStack[now] = oldValue;
-        variableStack[now] = v;
-        stampStack[now] = oldStamp;
-        now++;
-        if (now == valueStack.length) {
-            resizeUpdateCapacity();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void revert() {
-        for (int i = now - 1; i >= 0; i--) {
-            variableStack[i]._set(valueStack[i], stampStack[i]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void resizeUpdateCapacity() {
-        int newCapacity = (int)(variableStack.length * loadfactor);
+        int newCapacity = (int) (variableStack.length * loadfactor);
         final StoredBool[] tmp1 = new StoredBool[newCapacity];
         System.arraycopy(variableStack, 0, tmp1, 0, variableStack.length);
         variableStack = tmp1;
@@ -96,16 +76,16 @@ public class BoolWorld implements World{
 
     @Override
     public void clear() {
-        now = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int used() {
-        return now;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int allocated() {
-        return stampStack == null ? 0 : stampStack.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

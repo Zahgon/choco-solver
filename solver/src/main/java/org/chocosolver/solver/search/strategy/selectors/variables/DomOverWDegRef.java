@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.search.loop.monitors.IMonitorContradiction;
 import org.chocosolver.solver.search.strategy.selectors.values.IntValueSelector;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.HashMap;
 
 /**
@@ -65,128 +64,82 @@ public class DomOverWDegRef extends AbstractCriterionBasedStrategy implements IM
 
     @Override
     public boolean init() {
-        Solver solver = vars[0].getModel().getSolver();
-        if (!solver.getSearchMonitors().contains(this)) {
-            vars[0].getModel().getSolver().plugMonitor(this);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        Solver solver = vars[0].getModel().getSolver();
-        if (solver.getSearchMonitors().contains(this)) {
-            vars[0].getModel().getSolver().unplugMonitor(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public void onContradiction(ContradictionException cex) {
-        if (cex.c instanceof Propagator) {
-            Propagator<IntVar> p = (Propagator<IntVar>) cex.c;
-            double[] weigths = p2w.computeIfAbsent(p.getId(), k -> new double[p.getNbVars()]);
-            if (p.getNbVars() >= weigths.length) {
-                // may happen propagators (like PropNogoods) with dynamic variable addition
-                double[] nws = new double[p.getNbVars()];
-                System.arraycopy(weigths, 0, nws, 0, weigths.length);
-                p2w.replace(p.getId(), nws);
-                weigths = nws;
-            }
-            incWeight.clearCache();
-            for (int i = 0; i < p.getNbVars(); i++) {
-                if (!p.getVar(i).isInstantiated()) {
-                    weigths[i] += 1d / incWeight.inc(p, p.getVar(i));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected double weight(IntVar v) {
-        double w = 1d;
-        int nbp = v.getNbProps();
-        for (int i = 0; i < nbp; i++) {
-            Propagator prop = v.getPropagator(i);
-            if (futVars(prop) > 1) {
-                double[] ws = p2w.get(prop.getId());
-                if (ws != null) {
-                    int idx = v.getIndexInPropagator(i);
-                    if (idx >= ws.length) {
-                        // may happen propagators (like PropNogoods) with dynamic variable addition
-                        double[] nws = new double[prop.getNbVars()];
-                        System.arraycopy(ws, 0, nws, 0, ws.length);
-                        p2w.replace(prop.getId(), nws);
-                        ws = nws;
-                    }
-                    w += ws[idx];
-                }
-            }
-        }
-        return w / v.getDomainSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     private enum IncWeight {
+
         ONE {
+
             @Override
             public int inc(Propagator p, IntVar x) {
-                return 1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        IA {
+        }
+        , IA {
+
             @Override
             public int inc(Propagator p, IntVar x) {
-                return p.getNbVars();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        CA {
+        }
+        , CA {
+
             Propagator p;
+
             int fv;
 
             @Override
             void clearCache() {
-                p = null;
-                fv = 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int inc(Propagator p, IntVar x) {
-                if (this.p == p) {
-                    return this.fv;
-                }
-                int futVars = 0;
-                for (int i = 0; i < p.getNbVars(); i++) {
-                    if (!p.getVar(i).isInstantiated()) {
-                        futVars++;
-                    }
-                }
-                this.p = p;
-                fv = futVars;
-                return futVars;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        CD {
+        }
+        , CD {
+
             @Override
             public int inc(Propagator p, IntVar x) {
-                return 1 + x.getDomainSize();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        CACD {
+        }
+        , CACD {
+
             @Override
             void clearCache() {
-                CA.clearCache();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int inc(Propagator p, IntVar x) {
-                return CA.inc(p, x) * CD.inc(p, x);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         abstract int inc(Propagator p, IntVar x);
 
         void clearCache() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

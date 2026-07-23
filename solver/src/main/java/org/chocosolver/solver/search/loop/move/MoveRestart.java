@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,7 +14,6 @@ import org.chocosolver.solver.Solver;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.Variable;
 import org.chocosolver.util.criteria.LongCriterion;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -34,22 +33,27 @@ public class MoveRestart implements Move {
      * the default {@link Move} to execute when no restart has to be done
      */
     private Move move;
+
     /**
      * How often the restart should occur
      */
     private ICutoffStrategy restartStrategy;
+
     /**
      * How to trigger a restart
      */
     private LongCriterion criterion;
+
     /**
      * Count the number of restarts
      */
     private int restartFromStrategyCount;
+
     /**
      * restrict the total number of restart
      */
     private int restartLimit;
+
     /**
      * When the next restart should be triggered
      */
@@ -70,82 +74,50 @@ public class MoveRestart implements Move {
 
     @Override
     public boolean init() {
-        restartFromStrategyCount = 0;
-        limit = restartStrategy.getNextCutoff();
-        return move.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean extend(Solver solver) {
-        boolean extend;
-        if (!criterion.isMet(limit)) {
-            extend =  move.extend(solver);
-        }else{
-            restart(solver);
-            extend = true;
-        }
-        return extend;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean repair(Solver solver) {
-        boolean repair;
-        if (!criterion.isMet(limit)) {
-            repair =  move.repair(solver);
-        }else{
-            restart(solver);
-            repair = true;
-        }
-        return repair;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTopDecisionPosition(int position) {
-        this.move.setTopDecisionPosition(position);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <V extends Variable> AbstractStrategy<V> getStrategy() {
-        return move.getStrategy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <V extends Variable> void setStrategy(AbstractStrategy<V> aStrategy) {
-        move.setStrategy(aStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeStrategy() {
-        move.removeStrategy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Execute the restart and update measures
-     * @param solver reference to the solver
-     */
     protected void restart(Solver solver) {
-        // update parameters for restarts
-        restartFromStrategyCount++;
-        if (restartFromStrategyCount >= restartLimit) {
-            limit = Long.MAX_VALUE;
-        } else if(criterion.isMet(limit)){
-            limit += restartStrategy.getNextCutoff();
-        }
-        // then do the restart
-        solver.restart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Move> getChildMoves() {
-        return Collections.singletonList(move);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setChildMoves(List<Move> someMoves) {
-        if(someMoves.size() == 1) {
-            this.move = someMoves.get(0);
-        }else{
-            throw new UnsupportedOperationException("Only one child move can be attached to it.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

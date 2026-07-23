@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,12 +21,10 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.RealVar;
 import org.chocosolver.solver.variables.Variable;
 import org.chocosolver.util.tools.VariableUtils;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.regex.Pattern;
-
 import static java.lang.Math.ceil;
 import static java.lang.Math.floor;
 
@@ -47,35 +45,43 @@ import static java.lang.Math.floor;
 public class IbexHandler {
 
     private static final Pattern p1 = Pattern.compile("\\{_");
+
     /**
      * Ibex instances.
      */
     private Ibex ibex;
+
     /**
      * Store for each function declared, the index of the corresponding contractor in Ibex. Since
      * Ibex instance is lazily created, the mapping can be dynamically updated.
      */
     private TObjectIntHashMap<RealPropagator> ibexCtr = new TObjectIntHashMap<>(16, 0.5f, -1);
+
     /**
      * Store, for each function declared, indices of the associated variables.
      */
     private TObjectIntHashMap<Variable> ibexVar = new TObjectIntHashMap<>(16, 0.5f, -1);
+
     /**
      * List of all variables known by Ibex
      */
     private List<Variable> vars = new ArrayList<>();
+
     /**
      * Each boolean indicates whether a variable is integral or not.
      */
     private TDoubleList precisions = new TDoubleArrayList();
+
     /**
      * Each boolean indicates whether a variable is integral or not.
      */
     private double[] domains;
+
     /**
      * Indicates whether the constraint store changed
      */
     private boolean hasChanged = false;
+
     /**
      * Indicates whether the resolution status 0: not started, 1: started, 2: search over.
      */
@@ -86,84 +92,22 @@ public class IbexHandler {
      * Since Ibex' parser is not thread safe, this method is synchronized
      * @param ibex ibex instance to build.
      */
-    private synchronized static void build(Ibex ibex){
-        if(!ibex.build()){
+    private synchronized static void build(Ibex ibex) {
+        if (!ibex.build()) {
             throw new SolverException("Malformed Ibex function");
         }
     }
 
-    /**
-     * Add new functions to Ibex
-     *
-     * @param prop propagator that manages the function
-     */
     public void declare(RealPropagator prop) {
-        ibexCtr.put(prop, -1);
-        hasChanged = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove 'prop' and thus the function it managed.
-     *
-     * @param prop propagator that manages the function
-     */
     public void remove(RealPropagator prop) {
-        ibexCtr.remove(prop);
-        hasChanged = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Call Ibex to contract the function managed by 'prop'
-     *
-     * @param prop propagator to propagate
-     */
     void contract(RealPropagator prop) throws ContradictionException {
-        Ibex mIbex = getIbexInstance();
-        boolean filter;
-        int reif;
-        do {
-            filter = false;
-            extractDomains();
-            reif = getReif(prop);
-            int result = mIbex.contract(ibexCtr.get(prop), domains, reif);
-            switch (result) {
-                case Ibex.FAIL:
-                    // "Ibex failed"
-                    if (reif == Ibex.FALSE_OR_TRUE) {
-                        prop.reified.setToFalse(prop);
-                        filter = true;
-                    } else if (reif == Ibex.TRUE) {
-                        prop.fails();
-                    }
-                    break;
-                case Ibex.CONTRACT:
-                    assert reif != Ibex.FALSE_OR_TRUE;
-                    injectDomains(prop);
-                    filter = true;
-                    break;
-                case Ibex.ENTAILED:
-                    if (reif == Ibex.FALSE_OR_TRUE) {
-                        prop.reified.setToTrue(prop);
-                        filter = true;
-                    } else if (reif == Ibex.FALSE) {
-                        prop.fails();
-                    } else {
-                        injectDomains(prop);
-                        // Validated by G. Chabert:
-                        // When contracting returns ENTAIL, Ibex does not passivate the contractor.
-                        // Indeed, even if all combinations are satisfiable the contractor may filter
-                        // in the future. This happens when the search is delegated to Ibex,
-                        // when calling {@link Ibex#start_solve(double[])}.
-                        // so, we can set passivate the propagator in choco.
-                    }
-                    break;
-                case Ibex.NOTHING:
-                    break;
-                default:
-                    throw new SolverException("Bad return " + result);
-            }
-        } while (filter);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // NOT TESTED: it has to deal with environment backup, like a move.
@@ -172,8 +116,9 @@ public class IbexHandler {
         Ibex mIbex = getIbexInstance();
         extractDomains();
         int result = mIbex.start_solve(domains);
-        switch (result) {
-            case Ibex.STARTED: // success, a solution was found
+        switch(result) {
+            case // success, a solution was found
+            Ibex.STARTED:
                 break;
             case Ibex.DISCRETE_NOT_INSTANCIATED:
             case Ibex.NOT_BUILT:
@@ -182,33 +127,13 @@ public class IbexHandler {
         }
     }
 
-    public boolean nextSolution(boolean reinit){
-        if (startSolve == 0 || (startSolve == 2 && reinit)) {
-            this.start_solve();
-            startSolve = 1;
-        }
-        if (startSolve == 1) {
-            Ibex mIbex = getIbexInstance();
-            int result = mIbex.next_solution(domains);
-            switch (result) {
-                case Ibex.SOLUTION:
-                case Ibex.UNKNOWN:
-                    return true;
-                case Ibex.SEARCH_OVER:
-                    startSolve = 2;
-                    return false;
-                case Ibex.NOT_STARTED:
-                case Ibex.BAD_DOMAIN:
-                    throw new IllegalStateException("Ibex cannot terminate the solving, error #" + result + " is thrown");
-            }
-        }
-        return false;
+    public boolean nextSolution(boolean reinit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void injectDomain() throws ContradictionException {
-        injectDomains(Cause.Null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private Ibex getIbexInstance() {
         if (hasChanged && ibex != null) {
@@ -278,10 +203,7 @@ public class IbexHandler {
      * Create the instance of Ibex
      */
     private synchronized void createInstance() {
-        RealPropagator[] props = ibexCtr.keySet()
-                .stream()
-                .sorted(Comparator.comparingInt(Propagator::getId))
-                .toArray(RealPropagator[]::new);
+        RealPropagator[] props = ibexCtr.keySet().stream().sorted(Comparator.comparingInt(Propagator::getId)).toArray(RealPropagator[]::new);
         // first pass to collect variable
         vars.clear();
         precisions.clear();
@@ -302,9 +224,7 @@ public class IbexHandler {
         for (int i = 0; i < props.length; i++) {
             String fct = props[i].functions;
             for (int j = 0; j < props[i].getNbVars() - (props[i].reified != null ? 1 : 0); j++) {
-                fct = fct.replaceAll(
-                        "\\{" + j + "\\}",
-                        "{_" + ibexVar.get(props[i].getVar(j)) + "}");
+                fct = fct.replaceAll("\\{" + j + "\\}", "{_" + ibexVar.get(props[i].getVar(j)) + "}");
             }
             ibexCtr.put(props[i], k++);
             ibex.add_ctr(p1.matcher(fct).replaceAll("{"));
@@ -315,14 +235,8 @@ public class IbexHandler {
         IbexHandler.build(ibex);
     }
 
-
     @Override
     protected void finalize() throws Throwable {
-        if (ibex != null) {
-            ibex.release();
-        }
-        super.finalize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-
-

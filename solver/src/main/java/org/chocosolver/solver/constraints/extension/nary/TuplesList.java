@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.solver.constraints.extension.nary;
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.exception.SolverException;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -32,8 +31,10 @@ public class TuplesList extends LargeRelation {
         int n = o1.length;
         int i = 0;
         while (i < n && o1[i] == o2[i]) i++;
-        if (i == n) return 0;
-        if (o1[i] < o2[i]) return -1;
+        if (i == n)
+            return 0;
+        if (o1[i] < o2[i])
+            return -1;
         return 1;
     };
 
@@ -56,31 +57,26 @@ public class TuplesList extends LargeRelation {
         tuplesIndexes = new int[k][];
         System.arraycopy(_tuplesIndexes, 0, tuplesIndexes, 0, k);
         Arrays.sort(tuplesIndexes, TCOMP);
-
     }
 
     public int[] getTuple(int support) {
-        return tuplesIndexes[support];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int[][] getTupleTable() {
-        return tuplesIndexes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean checkTuple(int[] tuple) {
-        throw new SolverException("TuplesList is an unusual large relation...");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConsistent(int[] tuple) {
-        return Arrays.binarySearch(tuplesIndexes, tuple, TCOMP) >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuples convert() {
-        Tuples tuples = new Tuples(true);
-        for(int[] t: tuplesIndexes){
-            tuples.add(t);
-        }
-        return tuples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

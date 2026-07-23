@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,14 +20,17 @@ import org.chocosolver.solver.search.loop.TimeStampedObject;
  * and execute a <code>Procedure</code> for each value stored.
  */
 public final class EnumDelta extends TimeStampedObject implements IEnumDelta {
+
     private static final int SIZE = 32;
 
     private int[] rem;
+
     private ICause[] causes;
+
     private int last;
 
     public EnumDelta(IEnvironment environment) {
-		super(environment);
+        super(environment);
         rem = new int[SIZE];
         causes = new ICause[SIZE];
     }
@@ -43,40 +46,28 @@ public final class EnumDelta extends TimeStampedObject implements IEnumDelta {
         }
     }
 
-	@Override
+    @Override
     public void lazyClear() {
-        if (needReset()) {
-			last = 0;
-			resetStamp();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a new value to the delta
-     *
-     * @param value value to add
-     * @param cause of the removal
-     */
     @Override
     public void add(int value, ICause cause) {
-		lazyClear();
-        ensureCapacity();
-        causes[last] = cause;
-        rem[last++] = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int get(int idx) {
-        return rem[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICause getCause(int idx) {
-        return causes[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return last;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,36 +11,47 @@ package org.chocosolver.solver.objective;
 
 import org.chocosolver.solver.ResolutionPolicy;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.Objects;
 import java.util.function.Function;
 
 /**
  * This class defines common methods to COP based on maximization or minimization of integer or real variable
  * @author Jean-Guillaume Fages, Charles Prud'homme, Arnaud Malapert
- *
  */
 abstract class AbstractObjManager<V extends Variable> implements IObjectiveManager<V> {
 
     private static final long serialVersionUID = 4330218142281861652L;
 
-    /** The variable to optimize **/
+    /**
+     * The variable to optimize *
+     */
     transient protected final V objective;
 
-    /** Define how should the objective be optimize */
+    /**
+     * Define how should the objective be optimize
+     */
     protected final ResolutionPolicy policy;
 
-    /** define the precision to consider a variable as instantiated **/
+    /**
+     * define the precision to consider a variable as instantiated *
+     */
     protected final Number precision;
 
-    /** best lower bound found so far **/
+    /**
+     * best lower bound found so far *
+     */
     protected Number bestProvedLB;
 
-    /** best upper bound found so far **/
+    /**
+     * best upper bound found so far *
+     */
     protected Number bestProvedUB;
 
-    /** Define how the cut should be update when posting the cut **/
-    transient protected Function<Number, Number> cutComputer = n -> n; // walking cut by default
+    /**
+     * Define how the cut should be update when posting the cut *
+     */
+    // walking cut by default
+    transient protected Function<Number, Number> cutComputer = n -> n;
 
     public AbstractObjManager(AbstractObjManager<V> objman) {
         objective = objman.objective;
@@ -50,7 +61,6 @@ abstract class AbstractObjManager<V extends Variable> implements IObjectiveManag
         bestProvedUB = objman.bestProvedUB;
         cutComputer = objman.cutComputer;
     }
-
 
     public AbstractObjManager(V objective, ResolutionPolicy policy, Number precision) {
         super();
@@ -64,33 +74,31 @@ abstract class AbstractObjManager<V extends Variable> implements IObjectiveManag
 
     @Override
     public final V getObjective() {
-        return objective;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ResolutionPolicy getPolicy() {
-        return policy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Number getBestLB() {
-        return bestProvedLB;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Number getBestUB() {
-        return bestProvedUB;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void setCutComputer(Function<Number, Number> cutComputer) {
-        this.cutComputer = cutComputer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void setWalkingDynamicCut() {
-        cutComputer = (obj) -> obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

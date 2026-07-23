@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 03/10/11
  * Time: 19:56
  */
-
 package org.chocosolver.solver.constraints.nary.circuit;
 
 import gnu.trove.list.array.TIntArrayList;
@@ -25,7 +24,6 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.ESat;
-
 import java.util.Arrays;
 import java.util.BitSet;
 
@@ -39,15 +37,16 @@ public class PropNoSubtour extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
-    private int offset; // lower bound
+
+    // lower bound
+    private int offset;
+
     private IStateInt[] origin, end, size;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Ensures that graph has no subCircuit, with Caseaux/Laburthe/Pesant algorithm
      * runs incrementally in O(1) per instantiation event
@@ -73,25 +72,14 @@ public class PropNoSubtour extends Propagator<IntVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        TIntArrayList fixedVar = new TIntArrayList();
-        for (int i = 0; i < n; i++) {
-            vars[i].removeValue(i + offset, this);
-            vars[i].updateBounds(offset, n - 1 + offset, this);
-            if (vars[i].isInstantiated()) {
-                fixedVar.add(i);
-            }
-        }
-        for (int i = 0; i < fixedVar.size(); i++) {
-            varInstantiated(fixedVar.get(i), vars[fixedVar.get(i)].getValue() - offset);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        varInstantiated(idxVarInProp, vars[idxVarInProp].getValue() - offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,17 +93,22 @@ public class PropNoSubtour extends Propagator<IntVar> {
         if (isPassive()) {
             return;
         }
-        int last = end[val].get(); // last in [0,n-1]
-        int start = origin[var].get(); // start in [0,n-1]
+        // last in [0,n-1]
+        int last = end[val].get();
+        // start in [0,n-1]
+        int start = origin[var].get();
         if (origin[val].get() != val) {
-            fails(); // TODO: could be more precise, for explanation purpose
+            // TODO: could be more precise, for explanation purpose
+            fails();
         }
         if (end[var].get() != var) {
-            fails(); // TODO: could be more precise, for explanation purpose
+            // TODO: could be more precise, for explanation purpose
+            fails();
         }
         if (val == start) {
             if (size[start].get() != n) {
-                fails(); // TODO: could be more precise, for explanation purpose
+                // TODO: could be more precise, for explanation purpose
+                fails();
             }
         } else {
             size[start].add(size[val].get());
@@ -139,37 +132,16 @@ public class PropNoSubtour extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.instantiation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        for (int i = 0; i < n; i++) {
-            if (!vars[i].isInstantiated()) {
-                return ESat.UNDEFINED;
-            }
-        }
-        BitSet visited = new BitSet(n);
-        int i = 0;
-        int size = 0;
-        while (size != n) {
-            size++;
-            i = vars[i].getValue() - offset;
-            if (visited.get(i)) {
-                return ESat.FALSE;
-            }
-            visited.set(i);
-        }
-        if (i == 0) {
-            return ESat.TRUE;
-        } else {
-            return ESat.FALSE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "PropNoSubTour(" + Arrays.toString(vars) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

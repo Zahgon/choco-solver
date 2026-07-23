@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,42 +21,26 @@ import org.chocosolver.solver.variables.IntVar;
  * @author Charles Prud'homme
  * @since 2 juil. 2010
  */
-public class AntiFirstFail implements VariableSelector<IntVar>,VariableEvaluator<IntVar> {
+public class AntiFirstFail implements VariableSelector<IntVar>, VariableEvaluator<IntVar> {
 
-    private IStateInt lastIdx; // index of the last non-instantiated variable
+    // index of the last non-instantiated variable
+    private IStateInt lastIdx;
 
     /**
      * <b>First fail</b> variable selector.
      * @param model reference to the model (does not define the variable scope)
      */
-    public AntiFirstFail(Model model){
+    public AntiFirstFail(Model model) {
         lastIdx = model.getEnvironment().makeInt(0);
     }
 
     @Override
     public IntVar getVariable(IntVar[] variables) {
-        int large_idx = -1;
-        int large_dsize = Integer.MIN_VALUE;
-        boolean got = false;
-        for (int idx = lastIdx.get(); idx < variables.length; idx++) {
-            int dsize = variables[idx].getDomainSize();
-
-            if (!got && !variables[idx].isInstantiated()) {
-                //got is just to call 'set' at most once
-                lastIdx.set(idx);
-                got = true;
-            }
-
-            if (dsize > 1 && dsize > large_dsize) {
-                large_dsize = dsize;
-                large_idx = idx;
-            }
-        }
-        return large_idx > -1 ? variables[large_idx] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double evaluate(IntVar variable) {
-        return -variable.getDomainSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

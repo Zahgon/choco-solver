@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,7 +14,6 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.RealVar;
 import org.chocosolver.solver.variables.Variable;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.function.Function;
@@ -26,85 +25,25 @@ import java.util.function.Function;
  */
 public final class ObjectiveFactory {
 
-
     private ObjectiveFactory() {
         super();
     }
 
-    /**
-     * Define a manager for satisfaction problems.
-     *
-     * @return a singleton object
-     */
     public static IObjectiveManager<Variable> SAT() {
-        return SATManager.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Define the variable to optimize (maximize or minimize)
-     * By default, the manager uses {@link IObjectiveManager#setStrictDynamicCut()} to avoid exploring worse solutions.
-     *
-     * @param objective variable to optimize
-     * @param policy    {{@link ResolutionPolicy#MINIMIZE}/{@link ResolutionPolicy#MAXIMIZE}
-     * @return the objective manager
-     * @throws IllegalArgumentException if the policy is {@link ResolutionPolicy#SATISFACTION}.
-     */
     public static IObjectiveManager<IntVar> makeObjectiveManager(IntVar objective, ResolutionPolicy policy) {
-        IObjectiveManager<IntVar> objman;
-        switch (policy) {
-            case MINIMIZE:
-                objman = new MinIntObjManager(objective);
-                break;
-            case MAXIMIZE:
-                objman = new MaxIntObjManager(objective);
-                break;
-            default:
-                throw new IllegalArgumentException("cant build integer objective manager :" + policy);
-        }
-        objman.setStrictDynamicCut();
-        return objman;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Define the variable to optimize (maximize or minimize)
-     * By default, the manager uses {@link IObjectiveManager#setStrictDynamicCut()} to avoid exploring worse solutions.
-     *
-     * @param objective variable to optimize
-     * @param policy    {{@link ResolutionPolicy#MINIMIZE}/{@link ResolutionPolicy#MAXIMIZE}
-     * @return the objective manager
-     * @throws IllegalArgumentException if the policy is {@link ResolutionPolicy#SATISFACTION}.
-     */
     public static IObjectiveManager<RealVar> makeObjectiveManager(RealVar objective, ResolutionPolicy policy, double precision) {
-        IObjectiveManager<RealVar> objman;
-        switch (policy) {
-            case MINIMIZE:
-                objman = new MinRealObjManager(objective, precision);
-                break;
-            case MAXIMIZE:
-                objman = new MaxRealObjManager(objective, precision);
-                break;
-            default:
-                throw new IllegalArgumentException("cant build real objective manager :" + policy);
-        }
-        objman.setStrictDynamicCut();
-        return objman;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param object to copy
-     * @return copy built by a copy constructor if one exists, otherwise the parameter.
-     */
     @SuppressWarnings("unchecked")
     public static <V> V copy(V object) {
-        try {
-            Class c = object.getClass();
-            // Use the "copy constructor":
-            Constructor ct = c.getConstructor(c);
-            return (V) ct.newInstance(object);
-        } catch (NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-            // fails silently
-        }
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
 
@@ -114,13 +53,15 @@ public final class ObjectiveFactory {
 final class SATManager implements IObjectiveManager<Variable> {
 
     private static final long serialVersionUID = 2115489336441115889L;
+
     private final static SATManager INSTANCE = new SATManager();
 
     public static SATManager getInstance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private SATManager() {}
+    private SATManager() {
+    }
 
     /**
      * readResolve method to preserve singleton property
@@ -133,78 +74,76 @@ final class SATManager implements IObjectiveManager<Variable> {
 
     @Override
     public ResolutionPolicy getPolicy() {
-        return ResolutionPolicy.SATISFACTION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOptimization() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getBestLB() {
-        throw new UnsupportedOperationException("There is no objective bounds in satisfaction problems");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getBestUB() {
-        throw new UnsupportedOperationException("There is no objective bounds in satisfaction problems");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBestLB(Number lb) {
-        throw new UnsupportedOperationException("There is no objective bounds in satisfaction problems");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBestUB(Number ub) {
-        throw new UnsupportedOperationException("There is no objective bounds in satisfaction problems");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getBestSolutionValue() {
-        throw new UnsupportedOperationException("There is no objective variable in satisfaction problems");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Variable getObjective() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBestSolution(Number n) {
-        throw new UnsupportedOperationException("not a mono-objective optimization problem");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBestSolution() {
-        // nothing to do
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setWalkingDynamicCut() {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setStrictDynamicCut() {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCutComputer(Function<Number, Number> cutComputer) {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void postDynamicCut() throws ContradictionException {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "SAT";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

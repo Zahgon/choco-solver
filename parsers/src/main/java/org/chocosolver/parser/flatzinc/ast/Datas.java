@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,11 +24,9 @@ import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.SetVar;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import static org.chocosolver.parser.RegParser.PRINT_LOG;
 
 /**
@@ -42,27 +40,35 @@ public class Datas {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private final THashMap<String, Object> map;
+
     private final List<String> output_names;
+
     private final List<Declaration.DType> output_types;
+
     private final List<Variable> output_vars;
+
     private final List<String> output_arrays_names;
+
     private final List<Declaration.DType> output_arrays_types;
+
     private final List<Variable[]> output_arrays_vars;
 
     private boolean printAll;
+
     private boolean printStat;
+
     private int nbSolution;
+
     private StringBuilder stringBuilder = new StringBuilder();
 
     private Model model;
+
     private Solution solution;
 
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     public Datas() {
         this.map = new THashMap<>();
         output_vars = new ArrayList<>();
@@ -83,75 +89,32 @@ public class Datas {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     public void register(String name, Object o) {
-        map.put(name, o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object get(String id) {
-        return map.get(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void declareOutput(String name, Variable variable, Declaration type) {
-        output_names.add(name);
-        output_vars.add(variable);
-        output_types.add(type.typeOf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void declareOutput(String name, Variable[] variables, List<Expression> indices, Declaration type) {
-        EArray array = (EArray) indices.get(0);
-        // print the size of the type of array
-        stringBuilder.append(name).append(" = array").append(array.what.size()).append("d(");
-
-        // print the size
-        build(stringBuilder, array.getWhat_i(0));
-        for (int i = 1; i < array.what.size(); i++) {
-            stringBuilder.append(',');
-            build(stringBuilder, array.getWhat_i(i));
-        }
-        // prepare to print the values
-        if (variables.length > 0) {
-            stringBuilder.append(",[%s]);");
-        } else {
-            stringBuilder.append(",[]);");
-        }
-        stringBuilder.append("\n");
-
-        output_arrays_names.add(stringBuilder.toString());
-        output_arrays_vars.add(variables.clone());
-        output_arrays_types.add(((DArray) type).getWhat().typeOf);
-        stringBuilder.setLength(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String value(Variable var, Declaration.DType type) {
-        switch (type) {
-            case BOOL:
-                return solution.getIntVal((BoolVar) var) == 1 ? "true" : "false";
-            case INT:
-            case INT2:
-            case INTN:
-                return Integer.toString(solution.getIntVal((IntVar) var));
-            case SET:
-                StringBuilder st = new StringBuilder();
-                st.append('{');
-                for (int i : solution.getSetVal((SetVar) var)) {
-                    st.append(i).append(',');
-                }
-                if (st.length() > 1) st.deleteCharAt(st.length() - 1);
-                st.append('}');
-                return st.toString();
-            default:
-                Exit.log();
-        }
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int[] build(StringBuilder st, Expression exp) {
-        switch (exp.getTypeOf()) {
+        switch(exp.getTypeOf()) {
             case INT:
                 int idx = exp.intValue();
                 st.append(idx);
-                return new int[]{idx};
+                return new int[] { idx };
             case SET_B:
                 ESetBounds esb = (ESetBounds) exp;
                 st.append(esb.toString());
@@ -165,10 +128,10 @@ public class Datas {
         }
     }
 
-    private void printSolution(){
+    private void printSolution() {
         for (int i = 0; i < output_names.size(); i++) {
-            if(PRINT_LOG)System.out.printf("%s = %s;\n", output_names.get(i), value(output_vars.get(i), output_types.get(i)));
-
+            if (PRINT_LOG)
+                System.out.printf("%s = %s;\n", output_names.get(i), value(output_vars.get(i), output_types.get(i)));
         }
         for (int i = 0; i < output_arrays_names.size(); i++) {
             String name = output_arrays_names.get(i);
@@ -179,56 +142,36 @@ public class Datas {
                 for (int j = 1; j < ivars.length; j++) {
                     stringBuilder.append(", ").append(value(ivars[j], type));
                 }
-                if(PRINT_LOG)System.out.printf(name, stringBuilder.toString());
+                if (PRINT_LOG)
+                    System.out.printf(name, stringBuilder.toString());
                 stringBuilder.setLength(0);
             } else {
-                if(PRINT_LOG)System.out.print(name);
+                if (PRINT_LOG)
+                    System.out.print(name);
             }
         }
         if (printStat) {
             // TODO used to use the toOneShortLineString that has been removed
-            if(PRINT_LOG)System.out.printf("%% %s \n", model.getSolver().getMeasures().toOneLineString());
+            if (PRINT_LOG)
+                System.out.printf("%% %s \n", model.getSolver().getMeasures().toOneLineString());
         }
-        if(PRINT_LOG)System.out.print("----------\n");
+        if (PRINT_LOG)
+            System.out.print("----------\n");
     }
 
     public void onSolution() {
-        nbSolution++;
-        if(solution == null){
-            solution = new Solution(model, allOutPutVars());
-        }
-        solution.record();
-        printSolution();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Variable[] allOutPutVars() {
         ArrayList<Variable> vars = new ArrayList<>(output_vars);
-        for(Variable[] vs:output_arrays_vars){
+        for (Variable[] vs : output_arrays_vars) {
             Collections.addAll(vars, vs);
         }
         return vars.toArray(new Variable[0]);
     }
 
     public void doFinalOutPut(boolean complete) {
-        Solver solver = model.getSolver();
-        // TODO there used to be "isComplete" (e.g. in case LNS stops)
-//        boolean complete = solver.getSearchState() == SearchState.TERMINATED;
-        if(nbSolution>0){
-            if(complete && (printAll || solver.getObjectiveManager().isOptimization())) {
-                if(PRINT_LOG)System.out.print("==========\n");
-            }
-        }else{
-            if(complete){
-                if(PRINT_LOG)System.out.print("=====UNSATISFIABLE=====\n");
-            }else{
-                if(PRINT_LOG)System.out.print("=====UNKNOWN=====\n");
-            }
-        }
-        if (printStat) {
-            // TODO used to use the toOneShortLineString that has been removed
-            if(PRINT_LOG)System.out.printf("%% %s \n", solver.getMeasures().toOneLineString());
-            if(PRINT_LOG)System.out.print("%% ");
-            if(PRINT_LOG)solver.printShortFeatures();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

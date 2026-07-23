@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,26 +28,22 @@ public class Ordering extends AbstractProblem {
 
     IntVar[] vars;
 
-
     @Override
     public void buildModel() {
-        model = new Model();
-        vars = model.intVarArray("v", n, 1, n, true);
-        for (int i = 0; i < n - 1; i++) {
-            model.arithm(vars[i], "<", vars[i + 1]).post();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new Ordering().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.util.objects;
-
 
 import java.util.Arrays;
 
@@ -48,7 +47,6 @@ public class IntMap {
      */
     private int size;
 
-
     public IntMap() {
         this(DEFAULT_CAPACITY, -1);
     }
@@ -64,7 +62,7 @@ public class IntMap {
     }
 
     private void ensureCapacity(int minCapacity) {
-        if (minCapacity - elements.length > 0){
+        if (minCapacity - elements.length > 0) {
             int oldCapacity = elements.length;
             int newCapacity = oldCapacity + (oldCapacity >> 1);
             if (newCapacity - minCapacity < 0)
@@ -77,114 +75,35 @@ public class IntMap {
         }
     }
 
-    /**
-     * Returns the number of elements in this map.
-     *
-     * @return the number of elements in this map.
-     */
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns <tt>true</tt> if this map contains no elements.
-     *
-     * @return <tt>true</tt> if this map contains no elements.
-     */
     public boolean isEmpty() {
-        return size == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Associates the specified value with the specified key in this map.
-     * If the map previously contained a mapping for the key, the old
-     * value is replaced.
-     *
-     * @param key   key with which the specified value is to be associated
-     * @param value value to be associated with the specified key
-     */
     public void put(int key, int value) {
-        ensureCapacity(key + 1);
-        if (elements[key] == FREE) {
-            size++;
-        }
-        if (value == FREE) {
-            size--;
-        }
-        elements[key] = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts the specified value associated with the specified key in this map.
-     * If the map previously contained a mapping for the key, the old
-     * value is adjusted, otherwise, the value is put.
-     *
-     * @param key   key with which the specified value is to be associated
-     * @param value value to be associated with the specified key
-     * @param inc increment to add to the value associated with the key
-     */
     public void putOrAdjust(int key, int value, int inc) {
-        ensureCapacity(key + 1);
-        if (elements[key] == FREE) {
-            size++;
-            elements[key] = value;
-        } else {
-            elements[key] += inc;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value to which the specified key is mapped,
-     * or {@code -1} if this map contains no mapping for the key.
-     * <p>
-     * <p>More formally, if this map contains a mapping from a key
-     * {@code k} to a value {@code v} such that {@code (key==-1 ? k==-1 :
-     * key == k)}, then this method returns {@code v}; otherwise
-     * it returns {@code -1}.  (There can be at most one such mapping.)
-     * <p>
-     * <p>A return value of {@code #FREE} <i>necessarily</i>
-     * indicate that the map contains no mapping for the key.
-     *
-     * @see #put(int, int)
-     */
     public int get(int key) {
-        if (key <= 0 || key >= elements.length) {
-            return FREE;
-        }
-        return elements[key];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns <tt>true</tt> if this map contains a mapping for the
-     * specified key.
-     *
-     * @param key The key whose presence in this map is to be tested
-     * @return <tt>true</tt> if this map contains a mapping for the specified
-     * key.
-     */
     public boolean containsKey(int key) {
-        return get(key) != FREE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove the value to which the specified key is mapped.
-     *
-     * @param key   key with which the specified value is to be cleared
-     */
     public void clear(int key) {
-        if (key >= 0 && key < elements.length) {
-            elements[key] = FREE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Removes all of the mappings from this map.
-     * The map will be empty after this call returns.
-     */
     public void clear() {
-        Arrays.fill(elements, FREE);
-        size = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

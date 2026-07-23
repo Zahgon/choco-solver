@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -37,18 +37,22 @@ public class LearnSignedClauses<E extends ExplanationForSignedClause> implements
      * The model that is watched in order to learn signed clauses from failure
      */
     private final Solver mSolver;
+
     /**
      * Maintains the number of solutions found, required for {@link #record(Solver)}.
      */
     private long nbsol = 0;
+
     /**
      * The last explanation computed.
      */
     private E lastExplanation;
+
     /**
      * The nogood store
      */
     private final ClauseStore ngstore;
+
     /**
      * Maximum cardinality to add nogoods to the store
      */
@@ -61,53 +65,42 @@ public class LearnSignedClauses<E extends ExplanationForSignedClause> implements
      */
     public LearnSignedClauses(Solver solver) {
         this.mSolver = solver;
-        solver.getModel().getClauseBuilder(); // mandatory to store initial domains
+        // mandatory to store initial domains
+        solver.getModel().getClauseBuilder();
         this.ngstore = mSolver.getModel().getClauseConstraint().getClauseStore();
         this.max_card = mSolver.getModel().getSettings().getMaxLearntClauseCardinality();
     }
 
     public void setExplanation(E explanation) {
-        lastExplanation = explanation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public E getExplanation() {
-        return (E) lastExplanation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean record(Solver solver) {
-        if (nbsol == solver.getSolutionCount()) {
-            onFailure();
-        } else {
-            nbsol++;
-            onSolution();
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forget(Solver solver) {
-        addLearntConstraint();
-        ngstore.forget();
-        lastExplanation.recycle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onFailure() {
         ContradictionException cex = mSolver.getContradictionException();
-        assert
-            (cex.v != null) || (cex.c != null) :
-            this.getClass().getName() + ".onContradiction incoherent state";
+        assert (cex.v != null) || (cex.c != null) : this.getClass().getName() + ".onContradiction incoherent state";
         lastExplanation.learnSignedClause(cex);
-
         int upto = mSolver.getDecisionPath().size() - lastExplanation.getAssertingLevel();
-
         DecisionPath path = mSolver.getDecisionPath();
         // find first refutable decision in decision path
         int i = path.size() - 1;
         IntDecision dec = null;
         // skip refuted bottom decisions
-        while (i > 1 && !(dec = (IntDecision) path.getDecision(i)).hasNext()
-            && dec.getArity() > 1) { /*i == 0 means ROOT */
+        while (i > 1 && !(dec = (IntDecision) path.getDecision(i)).hasNext() && dec.getArity() > 1) {
+            /*i == 0 means ROOT */
             i--;
         }
         if (dec != null && dec.getPosition() - lastExplanation.getAssertingLevel() > 0) {
@@ -118,31 +111,11 @@ public class LearnSignedClauses<E extends ExplanationForSignedClause> implements
     }
 
     protected void onSolution() {
-        /*if (!mSolver.getObjectiveManager().isOptimization()) {
-            // extract the decision path to build the nogood
-            lastExplanation.learnSolution(mSolver.getDecisionPath());
-            mSolver.setJumpTo(-1);
-        }*/
-        if (mSolver.getObjectiveManager().isOptimization()) {
-            // specific case: we found a solution, now a cut is updated.
-            // posting the cut will fail
-            try {
-                mSolver.getObjectiveManager().postDynamicCut();
-                throw new UnsupportedOperationException(
-                    "LearnSignedClauses: posting cut does not fail as expected.");
-            } catch (ContradictionException e) {
-                onFailure();
-            }
-        } else {
-            // extract the decision path to build the nogood
-            lastExplanation.learnSolution(mSolver.getDecisionPath());
-            mSolver.setJumpTo(-1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addLearntConstraint() {
-        if (lastExplanation != null && lastExplanation.getCardinality() > 0
-            && lastExplanation.getCardinality() <= max_card) {
+        if (lastExplanation != null && lastExplanation.getCardinality() > 0 && lastExplanation.getCardinality() <= max_card) {
             lastExplanation.extractConstraint(mSolver.getModel(), ngstore);
         }
     }

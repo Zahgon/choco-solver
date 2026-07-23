@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,10 +28,11 @@ import org.chocosolver.util.tools.ArrayUtils;
  * @author Charles Prud'homme
  * @since 5 juil. 2010
  */
-@SuppressWarnings({"UnusedDeclaration"})
+@SuppressWarnings({ "UnusedDeclaration" })
 public class StrategiesSequencer extends AbstractStrategy<Variable> {
 
     private AbstractStrategy[] strategies;
+
     private IStateInt index;
 
     private static Variable[] make(AbstractStrategy... strategies) {
@@ -48,42 +49,25 @@ public class StrategiesSequencer extends AbstractStrategy<Variable> {
         this.strategies = strategies;
     }
 
-	public StrategiesSequencer(AbstractStrategy... strategies) {
-		super(make(strategies));
-		index = null;
-		this.strategies = strategies;
-	}
+    public StrategiesSequencer(AbstractStrategy... strategies) {
+        super(make(strategies));
+        index = null;
+        this.strategies = strategies;
+    }
 
     @Override
     public boolean init() {
-        boolean ok = true;
-        for (int i = 0; i < strategies.length; i++) {
-            ok &= strategies[i].init();
-        }
-        return ok;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        for (int i = 0; i < strategies.length; i++) {
-            strategies[i].remove();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<Variable> computeDecision(Variable variable) {
-        if (variable == null || variable.isInstantiated()) {
-            return null;
-        }
-        int idx = (index==null)?0:index.get();
-        Decision decision = null;
-        while (decision == null && idx < strategies.length) {
-            if (contains(strategies[idx].vars, variable)) {
-                decision = strategies[idx].computeDecision(variable);
-            }
-            idx++;
-        }
-        return decision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean contains(Variable[] vars, Variable variable) {
@@ -95,33 +79,13 @@ public class StrategiesSequencer extends AbstractStrategy<Variable> {
         return false;
     }
 
-    /**
-     * {@inheritDoc}
-     * Iterates over the declared sub-strategies and gets the overall current decision.
-     */
     @Override
     public Decision getDecision() {
-        int idx = (index==null)?0:index.get();
-        Decision decision = strategies[idx].getDecision();
-        while (decision == null && idx < strategies.length - 1) {
-            decision = strategies[++idx].getDecision();
-        }
-		if(index!=null){
-			index.set(idx);
-		}
-        return decision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     * This is based on the <code>print()</code> method of every sub-strategies.
-     */
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder("Sequence of:\n");
-        for (int i = 0; i < strategies.length; i++) {
-            st.append("\t").append(strategies[i].toString()).append("\n");
-        }
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

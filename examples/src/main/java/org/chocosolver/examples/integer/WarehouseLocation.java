@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,9 +23,7 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
 import org.kohsuke.args4j.Option;
-
 import java.util.Arrays;
-
 import static org.chocosolver.util.tools.ArrayUtils.append;
 
 /**
@@ -48,85 +46,36 @@ public class WarehouseLocation extends AbstractProblem {
     Data data = Data.small;
 
     int W, S, C;
+
     int[] K;
+
     int[][] P;
 
     IntVar[] supplier;
+
     BoolVar[] open;
+
     IntVar[] cost;
+
     IntVar tot_cost;
 
-
     public void setUp() {
-        int k = 0;
-        W = data.data[k++];
-        S = data.data[k++];
-        C = data.data[k++];
-        K = new int[W];
-        for (int i = 0; i < W; i++) {
-            K[i] = data.data[k++];
-        }
-        P = new int[S][W];
-        for (int j = 0; j < S; j++) {
-            for (int i = 0; i < W; i++) {
-                P[j][i] = data.data[k++];
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void buildModel() {
-        model = new Model();
-        setUp();
-        supplier = model.intVarArray("sup", S, 1, W, false);
-        open = model.boolVarArray("o", W);
-        cost = model.intVarArray("cPs", S, 1, 96, true);
-        tot_cost = model.intVar("C", 0, 99999, true);
-
-        for (int s = 0; s < S; s++) {
-            // A warehouse is open, if it supplies to a store
-            model.element(model.intVar(1), open, supplier[s], 1).post();
-            // Compute C for each warehouse
-            model.element(cost[s], P[s], supplier[s], 1).post();
-        }
-        for (int w = 0; w < W; w++) {
-            IntVar occ = model.intVar("occur_" + w, 0, K[w], true);
-            model.count(w + 1, supplier, occ).post();
-            occ.ge(open[w]).post();
-//            occ.le(open[w].mul(100)).post();
-        }
-        int[] coeffs = new int[W + S];
-        Arrays.fill(coeffs, 0, W, C);
-        Arrays.fill(coeffs, W, W + S, 1);
-        model.scalar(ArrayUtils.append(open, cost), coeffs, "=", tot_cost).post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        Solver solver = model.getSolver();
-        solver.setSearch(Search.intVarSearch(
-                new VariableSelectorWithTies<>(
-                        new FirstFail(model),
-                        new Smallest()),
-                new IntDomainMiddle(false),
-                append(supplier, cost, open)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        Solver solver = model.getSolver();
-//        solver.setCBJLearning(false, false);
-        solver.plugMonitor((IMonitorSolution) () -> prettyPrint());
-        solver.showShortStatistics();
-        solver.getObjectiveManager().<Integer>setCutComputer(obj -> obj);
-        solver.findOptimalSolution(tot_cost, false);
-//        model.setObjective(ResolutionPolicy.MINIMIZE, tot_cost);
-//        while (solver.solve()) {
-//             do something on solution
-//        }
-
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void prettyOut() {
@@ -134,7 +83,6 @@ public class WarehouseLocation extends AbstractProblem {
         if (model.getSolver().isFeasible() == ESat.TRUE) {
             prettyPrint();
         }
-
     }
 
     private void prettyPrint() {
@@ -156,73 +104,35 @@ public class WarehouseLocation extends AbstractProblem {
     }
 
     public static void main(String[] args) {
-        new WarehouseLocation().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     ////////////////////////////////////////// DATA ////////////////////////////////////////////////////////////////////
     enum Data {
-        small(new int[]{
-                5, 10, 30, //W = 5, S = 10, C = 30
-                1, 4, 2, 1, 3, // K
-                // P
-                20, 24, 11, 25, 30,
-                28, 27, 82, 83, 74,
-                74, 97, 71, 96, 70,
-                2, 55, 73, 69, 61,
-                46, 96, 59, 83, 4,
-                42, 22, 29, 67, 59,
-                1, 5, 73, 59, 56,
-                10, 73, 13, 43, 96,
-                93, 35, 63, 85, 46,
-                47, 65, 55, 71, 95
-        }),
-        med(new int[]{
-                7, 14, 30,
-                1, 4, 2, 1, 3, 3, 1,
-                // P
-                20, 24, 11, 25, 30, 15, 23,
-                28, 27, 82, 83, 74, 24, 11,
-                74, 97, 71, 96, 70, 82, 27,
-                2, 55, 73, 69, 61, 10, 96,
-                46, 96, 59, 83, 4, 36, 58,
-                42, 22, 29, 67, 59, 64, 23,
-                1, 5, 73, 59, 56, 48, 13,
-                10, 73, 13, 43, 96, 1, 82,
-                93, 35, 63, 85, 46, 99, 17,
-                47, 65, 55, 71, 95, 25, 35,
-                67, 59, 42, 22, 2, 46, 96,
-                56, 1, 5, 73, 5, 42, 22,
-                43, 96, 10, 73, 1, 1, 5,
-                85, 46, 93, 35, 6, 10, 73,
 
-        }),
-        large(new int[]{
-                10, 20, 30,
-                1, 4, 2, 1, 3, 1, 4, 2, 1, 3, // K
-                // P
-                20, 24, 11, 25, 30, 20, 24, 11, 25, 30,
-                28, 27, 82, 83, 74, 28, 27, 82, 83, 74,
-                74, 97, 71, 96, 70, 74, 97, 71, 96, 70,
-                2, 55, 73, 69, 61, 2, 55, 73, 69, 61,
-                46, 96, 59, 83, 4, 46, 96, 59, 83, 4,
-                42, 22, 29, 67, 59, 42, 22, 29, 67, 59,
-                1, 5, 73, 59, 56, 1, 5, 73, 59, 56,
-                10, 73, 13, 43, 96, 10, 73, 13, 43, 96,
-                93, 35, 63, 85, 46, 93, 35, 63, 85, 46,
-                47, 65, 55, 71, 95, 47, 65, 55, 71, 95,
-                20, 24, 11, 25, 30, 20, 24, 11, 25, 30,
-                28, 27, 82, 83, 74, 28, 27, 82, 83, 74,
-                74, 97, 71, 96, 70, 74, 97, 71, 96, 70,
-                2, 55, 73, 69, 61, 2, 55, 73, 69, 61,
-                46, 96, 59, 83, 4, 46, 96, 59, 83, 4,
-                42, 22, 29, 67, 59, 42, 22, 29, 67, 59,
-                1, 5, 73, 59, 56, 1, 5, 73, 59, 56,
-                10, 73, 13, 43, 96, 10, 73, 13, 43, 96,
-                93, 35, 63, 85, 46, 93, 35, 63, 85, 46,
-                47, 65, 55, 71, 95, 47, 65, 55, 71, 95
+        small(new int[] { //W = 5, S = 10, C = 30
+        5, //W = 5, S = 10, C = 30
+        10, //W = 5, S = 10, C = 30
+        30, // K
+        1, // K
+        4, // K
+        2, // K
+        1, // K
+        3, // P
+        20, 24, 11, 25, 30, 28, 27, 82, 83, 74, 74, 97, 71, 96, 70, 2, 55, 73, 69, 61, 46, 96, 59, 83, 4, 42, 22, 29, 67, 59, 1, 5, 73, 59, 56, 10, 73, 13, 43, 96, 93, 35, 63, 85, 46, 47, 65, 55, 71, 95 }), med(new int[] { 7, 14, 30, 1, 4, 2, 1, 3, 3, 1, // P
+        20, 24, 11, 25, 30, 15, 23, 28, 27, 82, 83, 74, 24, 11, 74, 97, 71, 96, 70, 82, 27, 2, 55, 73, 69, 61, 10, 96, 46, 96, 59, 83, 4, 36, 58, 42, 22, 29, 67, 59, 64, 23, 1, 5, 73, 59, 56, 48, 13, 10, 73, 13, 43, 96, 1, 82, 93, 35, 63, 85, 46, 99, 17, 47, 65, 55, 71, 95, 25, 35, 67, 59, 42, 22, 2, 46, 96, 56, 1, 5, 73, 5, 42, 22, 43, 96, 10, 73, 1, 1, 5, 85, 46, 93, 35, 6, 10, 73 }), large(new int[] { 10, 20, 30, // K
+        1, // K
+        4, // K
+        2, // K
+        1, // K
+        3, // K
+        1, // K
+        4, // K
+        2, // K
+        1, // K
+        3, // P
+        20, 24, 11, 25, 30, 20, 24, 11, 25, 30, 28, 27, 82, 83, 74, 28, 27, 82, 83, 74, 74, 97, 71, 96, 70, 74, 97, 71, 96, 70, 2, 55, 73, 69, 61, 2, 55, 73, 69, 61, 46, 96, 59, 83, 4, 46, 96, 59, 83, 4, 42, 22, 29, 67, 59, 42, 22, 29, 67, 59, 1, 5, 73, 59, 56, 1, 5, 73, 59, 56, 10, 73, 13, 43, 96, 10, 73, 13, 43, 96, 93, 35, 63, 85, 46, 93, 35, 63, 85, 46, 47, 65, 55, 71, 95, 47, 65, 55, 71, 95, 20, 24, 11, 25, 30, 20, 24, 11, 25, 30, 28, 27, 82, 83, 74, 28, 27, 82, 83, 74, 74, 97, 71, 96, 70, 74, 97, 71, 96, 70, 2, 55, 73, 69, 61, 2, 55, 73, 69, 61, 46, 96, 59, 83, 4, 46, 96, 59, 83, 4, 42, 22, 29, 67, 59, 42, 22, 29, 67, 59, 1, 5, 73, 59, 56, 1, 5, 73, 59, 56, 10, 73, 13, 43, 96, 10, 73, 13, 43, 96, 93, 35, 63, 85, 46, 93, 35, 63, 85, 46, 47, 65, 55, 71, 95, 47, 65, 55, 71, 95 });
 
-        });
         final int[] data;
 
         Data(int[] data) {
@@ -230,8 +140,7 @@ public class WarehouseLocation extends AbstractProblem {
         }
 
         public int get(int i) {
-            return data[i];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

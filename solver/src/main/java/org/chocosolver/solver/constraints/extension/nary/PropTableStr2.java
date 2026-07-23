@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,7 +22,6 @@ import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.objects.setDataStructures.ISet;
 import org.chocosolver.util.objects.setDataStructures.SetFactory;
 import org.chocosolver.util.objects.setDataStructures.SetType;
-
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.Map.Entry;
@@ -39,23 +38,27 @@ public class PropTableStr2 extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int[][] table;
-    private str2_var str2vars[];
+
+    private str2_var[] str2vars;
+
     private ISet tuples;
+
     private ArrayList<str2_var> Ssup;
+
     private ArrayList<str2_var> Sval;
+
     private boolean firstProp = true;
-	private Tuples tuplesObject;
+
+    private Tuples tuplesObject;
 
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     public PropTableStr2(IntVar[] vars_, Tuples tuplesObject) {
         super(vars_, PropagatorPriority.LINEAR, false);
         this.table = tuplesObject.toMatrix();
-		this.tuplesObject = tuplesObject;
+        this.tuplesObject = tuplesObject;
         int size = 0;
         if (table.length > 0) {
             size = table[0].length;
@@ -64,7 +67,7 @@ public class PropTableStr2 extends Propagator<IntVar> {
         for (int i = 0; i < size; i++) {
             str2vars[i] = new str2_var(model.getEnvironment(), vars_[i], i, table);
         }
-        tuples = SetFactory.makeStoredSet(SetType.BIPARTITESET,0,model);
+        tuples = SetFactory.makeStoredSet(SetType.BIPARTITESET, 0, model);
         Ssup = new ArrayList<>();
         Sval = new ArrayList<>();
     }
@@ -72,49 +75,24 @@ public class PropTableStr2 extends Propagator<IntVar> {
     //***********************************************************************************
     // PROP METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (firstProp) {
-            firstProp = false;
-            model.getEnvironment().save(() -> firstProp = true);
-            initialPropagate();
-        }
-        Filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-		if(firstProp){ // data structure not ready
-			return tuplesObject.check(vars);
-		}else {
-			boolean hasSupport = false;
-			for (int tuple : tuples) {
-				if (is_tuple_supported(tuple)) {
-					hasSupport = true;
-				}
-			}
-			if (hasSupport) {
-				if (isCompletelyInstantiated()) {
-					return ESat.TRUE;
-				} else {
-					return ESat.UNDEFINED;
-				}
-			} else {
-				return ESat.FALSE;
-			}
-		}
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "STR2 table constraint with " + table[0].length + "vars and " + table.length + "tuples";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // DEDICATED METHODS
     //***********************************************************************************
-
     private boolean is_tuple_supported(int tuple_index) {
         for (str2_var v : Sval) {
             if (!v.var.contains(table[tuple_index][v.indice])) {
@@ -138,7 +116,7 @@ public class PropTableStr2 extends Propagator<IntVar> {
         for (int t = 0; t < table.length; t++) {
             tuples.add(t);
         }
-        if(tuples.isEmpty()){
+        if (tuples.isEmpty()) {
             this.fails();
         }
     }
@@ -182,22 +160,27 @@ public class PropTableStr2 extends Propagator<IntVar> {
     private class str2_var {
 
         private IntVar var;
+
         /**
          * original var
          */
         private int indice;
+
         /**
          * index in the table
          */
         private IStateInt last_size;
+
         /**
          * Numerical reversible of the last size
          */
         private BitSet GAC_Val;
+
         /**
          * at each step, it will say if the value is GAC
          */
         private int nb_consistant;
+
         /**
          * count the number of consistant value
          */
@@ -206,7 +189,6 @@ public class PropTableStr2 extends Propagator<IntVar> {
         /**
          * contains all the value of the variable
          */
-
         private str2_var(IEnvironment env, IntVar var_, int indice_, int[][] table) {
             var = var_;
             last_size = env.makeInt(0);

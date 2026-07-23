@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,13 +18,11 @@ import org.chocosolver.solver.search.limits.FailCounter;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.ESat;
 import org.kohsuke.args4j.Option;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
-
 import static java.util.Arrays.sort;
 import static org.chocosolver.solver.search.strategy.Search.domOverWDegSearch;
 
@@ -47,7 +45,9 @@ import static org.chocosolver.solver.search.strategy.Search.domOverWDegSearch;
 public class RLFAP extends AbstractProblem {
 
     private static String DOM = "dom.txt";
+
     private static String VAR = "var.txt";
+
     private static String CTR = "ctr.txt";
 
     @Option(name = "-d", aliases = "--directory", usage = "RLFAP instance directory (see http://www.inra.fr/mia/T/schiex/Export/FullRLFAP.tgz).", required = true)
@@ -57,103 +57,32 @@ public class RLFAP extends AbstractProblem {
     boolean opt = false;
 
     int[][] _dom, _ctr;
+
     int[][] _var;
 
     IntVar[] vars;
-    IntVar[] cards;
-    IntVar nb0;
-    int[] freqs;
-    int[] rank;
 
+    IntVar[] cards;
+
+    IntVar nb0;
+
+    int[] freqs;
+
+    int[] rank;
 
     @Override
     public void buildModel() {
-        model = new Model();
-        _dom = readDOM(dir + File.separator + DOM);
-        _var = readVAR(dir + File.separator + VAR);
-        _ctr = readCTR(dir + File.separator + CTR);
-
-        TIntHashSet values = new TIntHashSet();
-
-        vars = new IntVar[_var.length];
-
-        vars = new IntVar[_var[_var.length - 1][0]];
-        int n = vars.length;
-        int prev = 0;
-        for (int i = 0; i < _var.length; i++) {
-            int vidx = _var[i][0] - 1;
-            if (vidx > prev) {
-                for (; prev < vidx; ) {
-                    vars[prev++] = model.intVar(0);
-                }
-            }
-            int didx = _var[i][1];
-            if (_var[i].length > 2) {
-                vars[vidx] = model.intVar(_var[i][2]);
-            } else {
-                vars[vidx] = model.intVar("v_" + vidx, _dom[didx]);
-                values.addAll(_dom[didx]);
-            }
-            prev = vidx + 1;
-        }
-        int[][] graph = new int[n][n];
-
-        for (int i = 0; i < _ctr.length; i++) {
-            int[] ci = _ctr[i];
-            model.distance(vars[ci[0] - 1], vars[ci[1] - 1], (ci[2] == 0 ? "=" : ">"), ci[3]).post();
-
-            // MARK BOTH SPOTS IN "PRECEDENCE" GRAPH
-            graph[ci[0] - 1][ci[1] - 1] = 1;
-            graph[ci[1] - 1][ci[0] - 1] = 1;
-
-        }
-        if (opt) {
-            cards = model.intVarArray("c", values.size(), 0, vars.length, true);
-            freqs = values.toArray();
-            sort(freqs);
-            for (int i = 0; i < freqs.length; i++) {
-                model.count(freqs[i], vars, cards[i]).post();
-            }
-            nb0 = model.intVar("nb0", 0, freqs.length, true);
-            model.count(0, cards, nb0).post();
-        }
-        // RANKING VARIABLES PER LAYER OF DISTINCT SPOT
-        rank = new int[n];
-        boolean[] treated = new boolean[n];
-        int i = 0;
-        Deque<Integer> toTreat = new ArrayDeque<>();
-        toTreat.push(i);
-        rank[i] = 0;
-        while (!toTreat.isEmpty()) {
-            i = toTreat.pop();
-            treated[i] = true;
-            for (int j = 0; j < n; j++) {
-                if (graph[i][j] == 1) {
-                    rank[j] = Math.max(rank[i] + 1, rank[j]);
-                    if (!treated[j] && !toTreat.contains(j)) {
-                        toTreat.push(j);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(domOverWDegSearch(vars));
-        model.getSolver().setLubyRestart(2, new FailCounter(model, 2), 25000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().limitNode(10000);
-        if (opt) {
-            model.setObjective(true, nb0);
-        }
-        while(model.getSolver().solve()){
-            System.out.println(nb0);
-            prettyOut();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void prettyOut() {
@@ -180,101 +109,19 @@ public class RLFAP extends AbstractProblem {
     }
 
     public static void main(String[] args) {
-        new RLFAP().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /////////////////////
-
     protected int[][] readDOM(String filename) {
-        FileReader f;
-        String line;
-        TIntHashSet values = new TIntHashSet();
-        try {
-            f = new FileReader(filename);
-            BufferedReader r = new BufferedReader(f);
-            List<int[]> domains = new ArrayList<>();
-            while ((line = r.readLine()) != null) {
-                Scanner sc = new Scanner(line);
-                sc.nextInt();
-                while (sc.hasNextInt()) {
-                    values.add(sc.nextInt());
-                }
-                domains.add(values.toArray());
-                values.clear();
-            }
-            int[][] data = new int[domains.size()][];
-            for (int i = 0; i < domains.size(); i++) {
-                data[i] = domains.get(i);
-                Arrays.sort(data[i]);
-            }
-            f.close();
-            return data;
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected int[][] readVAR(String filename) {
-        FileReader f;
-        String line;
-        TIntList values = new TIntArrayList();
-        try {
-            f = new FileReader(filename);
-            BufferedReader r = new BufferedReader(f);
-            List<int[]> ints = new ArrayList<>();
-            while ((line = r.readLine()) != null) {
-                Scanner sc = new Scanner(line);
-                while (sc.hasNextInt()) {
-                    values.add(sc.nextInt());
-                }
-                ints.add(values.toArray());
-                values.clear();
-            }
-            int[][] data = new int[ints.size()][];
-            for (int i = 0; i < ints.size(); i++) {
-                data[i] = ints.get(i);
-            }
-            f.close();
-            return data;
-        } catch (IOException
-                e) {
-            e.printStackTrace();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     protected int[][] readCTR(String filename) {
-        FileReader f;
-        String line;
-        TIntList values = new TIntArrayList();
-        try {
-            f = new FileReader(filename);
-            BufferedReader r = new BufferedReader(f);
-            List<int[]> ints = new ArrayList<>();
-            while ((line = r.readLine()) != null) {
-                Scanner sc = new Scanner(line);
-                values.add(sc.nextInt());
-                values.add(sc.nextInt());
-                sc.next();
-                values.add(sc.next().equals("=") ? 0 : 1);
-                values.add(sc.nextInt());
-                ints.add(values.toArray());
-                values.clear();
-            }
-            int[][] data = new int[ints.size()][];
-            for (int i = 0; i < ints.size(); i++) {
-                data[i] = ints.get(i);
-            }
-            f.close();
-            return data;
-        } catch (IOException
-                e) {
-            e.printStackTrace();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

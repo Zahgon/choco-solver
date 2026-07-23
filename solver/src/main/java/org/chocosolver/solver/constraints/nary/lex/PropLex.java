@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,7 +18,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.Arrays;
 
 /**
@@ -32,20 +31,26 @@ import java.util.Arrays;
  */
 public class PropLex extends Propagator<IntVar> {
 
-    private final int n;            // size of both vectors
-    private final IStateInt alpha;  // size of both vectors
-    private final IStateInt beta;
-    private boolean entailed;
-    private final IntVar[] x;
-    private final IntVar[] y;
-    private final boolean strict;
+    // size of both vectors
+    private final int n;
 
+    // size of both vectors
+    private final IStateInt alpha;
+
+    private final IStateInt beta;
+
+    private boolean entailed;
+
+    private final IntVar[] x;
+
+    private final IntVar[] y;
+
+    private final boolean strict;
 
     public PropLex(IntVar[] X, IntVar[] Y, boolean strict) {
         super(ArrayUtils.append(X, Y), PropagatorPriority.LINEAR, true);
         this.x = Arrays.copyOfRange(vars, 0, X.length);
         this.y = Arrays.copyOfRange(vars, X.length, vars.length);
-
         this.strict = strict;
         this.n = X.length;
         IEnvironment environment = model.getEnvironment();
@@ -56,46 +61,20 @@ public class PropLex extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            initialize();
-        } else {
-            gacLexLeq(alpha.get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int vIdx, int mask) throws ContradictionException {
-        entailed = false;
-        if (vIdx < n) {
-            gacLexLeq(vIdx);
-        } else {
-            gacLexLeq(vIdx - n);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            for (int i = 0; i < x.length; i++) {
-                int xi = vars[i].getValue();
-                int yi = vars[i + n].getValue();
-                if (xi < yi) {
-                    return ESat.TRUE;
-                } else if (xi > yi) {
-                    return ESat.FALSE;
-                }//else xi == yi
-            }
-            if (strict) {
-                return ESat.FALSE;
-            } else {
-                return ESat.TRUE;
-            }
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /////////////////////
-
     private boolean groundEq(IntVar x1, IntVar y1) {
         return x1.isInstantiated() && y1.isInstantiated() && x1.getValue() == y1.getValue();
     }
@@ -183,7 +162,6 @@ public class PropLex extends Propagator<IntVar> {
                 }
                 i++;
             }
-
             if (!strict && i == n) {
                 b = Integer.MAX_VALUE;
             }
@@ -230,7 +208,8 @@ public class PropLex extends Propagator<IntVar> {
             }
         }
         //Part D
-        if (a < i /*&& i < b*/) {
+        if (a < i) /*&& i < b*/
+        {
             if ((i == (b - 1) && x[i].getLB() == y[i].getUB()) || x[i].getLB() > y[i].getUB()) {
                 updateBeta(i - 1);
             }
@@ -239,24 +218,6 @@ public class PropLex extends Propagator<IntVar> {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("LEX <");
-        int i = 0;
-        for (; i < Math.min(this.x.length - 1, 2); i++) {
-            sb.append(this.x[i]).append(", ");
-        }
-        if (i == 2 && this.x.length - 1 > 2) sb.append("..., ");
-        sb.append(this.x[x.length - 1]);
-        sb.append(">, <");
-        i = 0;
-        for (; i < Math.min(this.y.length - 1, 2); i++) {
-            sb.append(this.y[i]).append(", ");
-        }
-        if (i == 2 && this.y.length - 1 > 2) sb.append("..., ");
-        sb.append(this.y[y.length - 1]);
-        sb.append(">");
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

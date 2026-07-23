@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,15 +20,19 @@ import org.chocosolver.solver.search.loop.TimeStampedObject;
  * and execute a <code>Procedure</code> for each value stored.
  */
 public final class IntervalDelta extends TimeStampedObject implements IIntervalDelta {
+
     private static final int SIZE = 32;
 
     private int[] from;
+
     private int[] to;
+
     private ICause[] causes;
+
     private int last;
 
     public IntervalDelta(IEnvironment environment) {
-		super(environment);
+        super(environment);
         from = new int[SIZE];
         to = new int[SIZE];
         causes = new ICause[SIZE];
@@ -48,40 +52,33 @@ public final class IntervalDelta extends TimeStampedObject implements IIntervalD
         }
     }
 
-	@Override
+    @Override
     public void lazyClear() {
-        if (needReset()) {
-			last = 0;
-			resetStamp();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int lb, int ub, ICause cause) {
-		lazyClear();
-        ensureCapacity();
-        causes[last] = cause;
-        from[last] = lb;
-        to[last++] = ub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLB(int idx) {
-        return from[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getUB(int idx) {
-        return to[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICause getCause(int idx) {
-        return causes[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return last;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,122 +26,73 @@ import org.chocosolver.util.ESat;
  */
 public abstract class AbstractPropDistanceXYZ extends Propagator<IntVar> {
 
-	public final static int X = 0;
-	public final static int Y = 1;
-	public final static int Z = 2;
+    public final static int X = 0;
 
-	/**
-	 * Enforces |X - Y| op Z
-	 *
-	 * @param vars variable
-	 */
-	public AbstractPropDistanceXYZ(final IntVar[] vars) {
-		super(vars, PropagatorPriority.TERNARY, true);
-	}
+    public final static int Y = 1;
 
-	@Override
-	public int getPropagationConditions(int vIdx) {
-		return IntEventType.boundAndInst();
-	}
+    public final static int Z = 2;
 
-	public final void propagate() throws ContradictionException {
-		boolean change;
-		do {
-			change = filterFromXYtoZ();
-			change |= filterFromYZToX();
-			change |= filterFromXZToY();
-		} while (change);
-	}
+    /**
+     * Enforces |X - Y| op Z
+     *
+     * @param vars variable
+     */
+    public AbstractPropDistanceXYZ(final IntVar[] vars) {
+        super(vars, PropagatorPriority.TERNARY, true);
+    }
 
-	@Override
-	public void propagate(int evtmask) throws ContradictionException {
-		propagate();
-	}
+    @Override
+    public int getPropagationConditions(int vIdx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-		propagate();
-	}
+    public final void propagate() throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected abstract boolean filterFromYZToX() throws ContradictionException;
+    @Override
+    public void propagate(int evtmask) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public void propagate(int idxVarInProp, int mask) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected abstract boolean filterFromXZToY() throws ContradictionException;
+    protected abstract boolean filterFromYZToX() throws ContradictionException;
 
+    protected abstract boolean filterFromXZToY() throws ContradictionException;
 
-	protected abstract boolean filterFromXYtoZ() throws ContradictionException;
+    protected abstract boolean filterFromXYtoZ() throws ContradictionException;
 
+    public boolean filterFromXYtoLBZ(final int delta) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Update lower bound of Z if X != Y
-	 * @return <code>true</code> if the domain of Z has changed
-	 * @throws ContradictionException
-	 */
-	public boolean filterFromXYtoLBZ(final int delta) throws ContradictionException {
-		// x < y ?
-		final int dYX = vars[Y].getLB() - vars[X].getUB();
-		if (dYX > 0) { 
-			return vars[2].updateLowerBound(dYX + delta, this);
-		}
-		// x > y ?
-		final int dXY = vars[X].getLB() - vars[Y].getUB();
-		return dXY > 0 && vars[Z].updateLowerBound(dXY + delta, this);
-	}
+    public boolean filterFromXYtoUBZ(final int delta) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * update upper bound of Z as max(|Y.sup - X.inf|, |Y.inf - X.sup|) - delta
-	 * @return <code>true</code> if the domain of Z has changed
-	 * @throws ContradictionException
-	 */
-	public boolean filterFromXYtoUBZ(final int delta) throws ContradictionException {
-		final int a = Math.abs(vars[Y].getUB() - vars[X].getLB());
-		final int b = Math.abs(vars[X].getUB() - vars[Y].getLB());
-		return vars[Z].updateUpperBound( ( (a > b) ? a : b) - delta , this);
-	}
+    public boolean filterLowerFromIZToJ(final int i, final int j, final int delta) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * update bounds of X (resp. Y) from Z and Y (resp. X) based on | X - Y| <(=) Z
-	 * @throws ContradictionException
-	 */
-	public boolean filterLowerFromIZToJ(final int i, final int j, final int delta) throws ContradictionException {
-		final int lI = vars[i].getLB();
-		final int uI = vars[i].getUB();
-		final int uZ = vars[Z].getUB();
-		final int lb = lI - uZ + delta;
-		final int ub = uI + uZ - delta;
-		return vars[j].updateBounds(lb, ub, this);
-	}
+    public boolean filterGreaterFromIZToJ(final int i, final int j, final int delta) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * update bounds of X (resp. Y) from Z and Y (resp. X) based on | X - Y| >(=) Z
-	 * @throws ContradictionException
-	 */
-	public boolean filterGreaterFromIZToJ(final int i, final int j, final int delta) throws ContradictionException {
-		final int lI = vars[i].getLB();
-		final int uI = vars[i].getUB();
-		final int lZ = vars[Z].getLB();
-		final int lbv = uI - lZ + delta;
-		final int ubv = lI + lZ - delta;
-		return vars[j].removeInterval(lbv, ubv, this);
-	}
+    protected abstract boolean isEntailed(final int distance, final int value);
 
-	protected abstract boolean isEntailed(final int distance, final int value);
-	
-	protected abstract String getOperator();
+    protected abstract String getOperator();
 
-	@Override
-	public ESat isEntailed() {
-		if (isCompletelyInstantiated()) {
-			final int distance = Math.abs(vars[X].getValue() - vars[Y].getValue());
-			final int z = vars[Z].getValue();
-			return ESat.eval(isEntailed(distance, z));
-		}
-		return ESat.UNDEFINED;
-	}
+    @Override
+    public ESat isEntailed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "|" + vars[X] + " - " + vars[Y] + "| " + getOperator() + " " + vars[Z];
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

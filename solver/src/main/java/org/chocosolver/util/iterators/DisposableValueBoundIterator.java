@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,6 +20,7 @@ import org.chocosolver.solver.variables.IntVar;
 public class DisposableValueBoundIterator extends DisposableValueIterator {
 
     private int value;
+
     private int bound;
 
     private IntVar var;
@@ -30,35 +31,31 @@ public class DisposableValueBoundIterator extends DisposableValueIterator {
 
     @Override
     public void bottomUpInit() {
-        super.bottomUpInit();
-        value = var.getLB();
-        bound = var.getUB();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void topDownInit() {
-        super.topDownInit();
-        value = var.getUB();
-        bound = var.getLB();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNext() {
-        return value <= bound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasPrevious() {
-        return value >= bound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int next() {
-        return value++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previous() {
-        return value--;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

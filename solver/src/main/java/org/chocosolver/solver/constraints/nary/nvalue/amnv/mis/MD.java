@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.constraints.nary.nvalue.amnv.mis;
 
 import org.chocosolver.util.objects.graphs.UndirectedGraph;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
-
 import java.util.BitSet;
 
 /**
@@ -20,92 +19,62 @@ import java.util.BitSet;
  * @since 01/01/2014
  * @author Jean-Guillaume Fages
  */
-public class MD implements F{
+public class MD implements F {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    protected UndirectedGraph graph;
 
-	protected UndirectedGraph graph;
-	protected int n;
-	protected BitSet out, inMIS;
-	protected int[] nbNeighbours, fifo;
+    protected int n;
 
-	//***********************************************************************************
-	// CONSTRUCTORS
-	//***********************************************************************************
+    protected BitSet out, inMIS;
 
-	/**
-	 * Creates an instance of the Min Degree heuristic to compute independent sets on graph
-	 * @param graph the graph
-	 */
-	public MD(UndirectedGraph graph){
-		this.graph = graph;
-		n = graph.getNbMaxNodes();
-		out = new BitSet(n);
-		inMIS = new BitSet(n);
-		nbNeighbours = new int[n];
-		fifo = new int[n];
-	}
+    protected int[] nbNeighbours, fifo;
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    //***********************************************************************************
+    // CONSTRUCTORS
+    //***********************************************************************************
+    /**
+     * Creates an instance of the Min Degree heuristic to compute independent sets on graph
+     * @param graph the graph
+     */
+    public MD(UndirectedGraph graph) {
+        this.graph = graph;
+        n = graph.getNbMaxNodes();
+        out = new BitSet(n);
+        inMIS = new BitSet(n);
+        nbNeighbours = new int[n];
+        fifo = new int[n];
+    }
 
-	@Override
-	public void prepare() {}
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public void prepare() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void computeMIS() {
-		out.clear();
-		inMIS.clear();
-		for (int i = 0; i < n; i++) {
-			nbNeighbours[i] = graph.getNeighOf(i).size();
-		}
-		int idx = out.nextClearBit(0);
-		while (idx < n) {
-			for (int i = out.nextClearBit(idx + 1); i < n; i = out.nextClearBit(i + 1)) {
-				if (nbNeighbours[i] < nbNeighbours[idx]) {
-					idx = i;
-				}
-			}
-			addToMIS(idx);
-			idx = out.nextClearBit(0);
-		}
-	}
+    @Override
+    public void computeMIS() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected void addToMIS(int node) {
-		inMIS.set(node);
-		out.set(node);
-		int sizeFifo=0;
-		ISetIterator nei = graph.getNeighOf(node).iterator();
-		while (nei.hasNext()) {
-			int j = nei.nextInt();
-			if (!out.get(j)) {
-				out.set(j);
-				fifo[sizeFifo++] = j;
-			}
-		}
-		for (int i=0; i<sizeFifo; i++) {
-			nei = graph.getNeighOf(fifo[i]).iterator();
-			while (nei.hasNext()) {
-				nbNeighbours[nei.nextInt()]--;
-			}
-		}
-	}
+    protected void addToMIS(int node) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//***********************************************************************************
-	// ACCESSORS
-	//***********************************************************************************
+    //***********************************************************************************
+    // ACCESSORS
+    //***********************************************************************************
+    @Override
+    public BitSet getMIS() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public BitSet getMIS(){
-		return inMIS;
-	}
-
-	@Override
-	public boolean hasNextMIS(){
-		return false;
-	}
-
+    @Override
+    public boolean hasNextMIS() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

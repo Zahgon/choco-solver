@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,23 +22,23 @@ import org.chocosolver.util.procedure.IntProcedure;
 import org.chocosolver.util.tools.ArrayUtils;
 
 /**
- *
  * @author jimmy
  */
 public class PropIntersectionFilterSets extends Propagator<SetVar> {
 
     private final int k;
+
     private final ISetDeltaMonitor[] sdm;
+
     private final IntProcedure onSetAddToKer, onIntersectionRemoveFromEnv;
 
     public PropIntersectionFilterSets(SetVar[] sets, SetVar intersection) {
-        super(ArrayUtils.append(sets, new SetVar[]{intersection}), PropagatorPriority.QUADRATIC, true);
+        super(ArrayUtils.append(sets, new SetVar[] { intersection }), PropagatorPriority.QUADRATIC, true);
         if (sets.length == 0) {
             throw new IllegalArgumentException("The intersection of zero sets is undefined.");
         }
         if (sets.length == 1) {
-            throw new IllegalArgumentException("This propagator does not work for a single set, "
-                    + "use new PropAllEqual(new SetVar[]{sets[0], intersection}) instead.");
+            throw new IllegalArgumentException("This propagator does not work for a single set, " + "use new PropAllEqual(new SetVar[]{sets[0], intersection}) instead.");
         }
         k = sets.length;
         sdm = new ISetDeltaMonitor[k + 1];
@@ -63,11 +63,7 @@ public class PropIntersectionFilterSets extends Propagator<SetVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx < k) {
-            return SetEventType.ADD_TO_KER.getMask();
-        } else {
-            return SetEventType.REMOVE_FROM_ENVELOPE.getMask();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SetVar findSetThatDoesNotContainJInLB(int j) {
@@ -81,24 +77,7 @@ public class PropIntersectionFilterSets extends Propagator<SetVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        SetVar intersection = vars[k];
-        // Maps elements in sets to the number of occurences of those elements.
-        TIntIntHashMap count = new TIntIntHashMap();
-        for (int i = 0; i < k; i++) {
-            ISetIterator iter = vars[i].getLB().iterator();
-            while (iter.hasNext()) {
-                int j = iter.nextInt();
-                if (!intersection.getUB().contains(j) &&
-                    count.adjustOrPutValue(j, 1, 1) >= k - 1) {
-                    // intersection does not contain j but k - 1 sets contains
-                    // j, hence the last set must not contain j.
-                    findSetThatDoesNotContainJInLB(j).remove(j, this);
-                }
-            }
-        }
-        for (int i = 0; i <= k; i++) {
-            sdm[i].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SetVar findUniqueSetThatDoesNotContainJInLB(int j) {
@@ -116,18 +95,11 @@ public class PropIntersectionFilterSets extends Propagator<SetVar> {
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        sdm[idxVarInProp].freeze();
-        if (idxVarInProp < k) {
-            sdm[idxVarInProp].forEach(onSetAddToKer, SetEventType.ADD_TO_KER);
-        } else {
-            sdm[idxVarInProp].forEach(onIntersectionRemoveFromEnv, SetEventType.REMOVE_FROM_ENVELOPE);
-        }
-        sdm[idxVarInProp].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        // Let PropIntersection do the work.
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

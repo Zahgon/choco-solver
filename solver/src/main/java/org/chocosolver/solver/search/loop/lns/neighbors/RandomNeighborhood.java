@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.solver.search.loop.lns.neighbors;
 import org.chocosolver.solver.Solution;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.BitSet;
 import java.util.Random;
 
@@ -29,26 +28,32 @@ public class RandomNeighborhood extends IntNeighbor {
      * Number of variables to consider in this neighbor
      */
     protected final int n;
+
     /**
      * For randomness
      */
     private Random rd;
+
     /**
      * Size of the fragment
      */
     private double nbFixedVariables = 0d;
+
     /**
      * Number of times this neighbor is called
      */
     private int nbCall;
+
     /**
      * Next time the level should be increased
      */
     protected int limit;
+
     /**
      * Relaxing factor
      */
     protected final int level;
+
     /**
      * Indicate which variables are selected to be part of the fragment
      */
@@ -70,32 +75,17 @@ public class RandomNeighborhood extends IntNeighbor {
 
     @Override
     public void recordSolution() {
-        super.recordSolution();
-        nbFixedVariables = 2. * n / 3. + 1;
-        nbCall = 0;
-        limit = 200; //geo.getNextCutoff(nbCall);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void loadFromSolution(Solution solution) {
-        super.loadFromSolution(solution);
-        nbFixedVariables = 2. * n / 3. + 1;
-        nbCall = 0;
-        limit = 200; //geo.getNextCutoff(nbCall);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void fixSomeVariables() throws ContradictionException {
-        nbCall++;
-        restrictLess();
-        fragment.set(0, n); // all variables are frozen
-        for (int i = 0; i < nbFixedVariables - 1 && fragment.cardinality() > 0; i++) {
-            int id = selectVariable();
-            if (variables[id].contains(values[id])) {  // to deal with objective variable and related
-                freeze(id);
-            }
-            fragment.clear(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,9 +102,6 @@ public class RandomNeighborhood extends IntNeighbor {
 
     @Override
     public void restrictLess() {
-        if (nbCall > limit) {
-            limit = nbCall + level;
-            nbFixedVariables = rd.nextDouble() * n;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

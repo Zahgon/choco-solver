@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.util.iterators;
 
 import java.util.NoSuchElementException;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.Iterator;
 
 /**
@@ -33,59 +32,52 @@ import java.util.Iterator;
  */
 public class IntVarValueIterator implements Iterator<Integer> {
 
-	/**
-	 * Variable to iterate on
-	 */
-	private IntVar var;
+    /**
+     * Variable to iterate on
+     */
+    private IntVar var;
+
     /**
      * current returned value
      */
-	private int value;
+    private int value;
+
     /**
      * upper bound of {@link #var}
      */
-	private int ub;
+    private int ub;
 
-	/**
-	 * Creates an object to iterate over an IntVar values using
-	 * <code>
-	 *     for(int value:var){
-	 *         ...
-	 *     }
-	 * </code>
-	 * that is equivalent to
-	 * <code>
-	 *     int ub = var.getUB();
-	 *     for(int value = var.getLB(); values <= ub; value = var.nextValue(value)){
-	 *         ...
-	 *     }
-	 * </code>
-	 * @param v an integer variables
-	 */
-	public IntVarValueIterator(IntVar v){
-		this.var = v;
-	}
+    /**
+     * Creates an object to iterate over an IntVar values using
+     * <code>
+     *     for(int value:var){
+     *         ...
+     *     }
+     * </code>
+     * that is equivalent to
+     * <code>
+     *     int ub = var.getUB();
+     *     for(int value = var.getLB(); values <= ub; value = var.nextValue(value)){
+     *         ...
+     *     }
+     * </code>
+     * @param v an integer variables
+     */
+    public IntVarValueIterator(IntVar v) {
+        this.var = v;
+    }
 
-	/**
-	 * Reset iteration (to avoid creating a new IntVarValueIterator() for every iteration)
-	 * Stores the current upper bound
-	 */
-	public void reset(){
-		value = var.getLB()-1;
-		ub = var.getUB();
-	}
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean hasNext() {
-		return var.nextValue(value) <= ub;
-	}
+    @Override
+    public boolean hasNext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Integer next() {
-		value = var.nextValue(value);
-		if(value > ub) {
-			throw new NoSuchElementException("IntVarValueIterator for IntVar "+var+" has no more element");
-		}
-		return value;
-	}
+    @Override
+    public Integer next() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

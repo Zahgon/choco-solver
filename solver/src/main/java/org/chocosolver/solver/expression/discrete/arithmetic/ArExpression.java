@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,12 +15,10 @@ import org.chocosolver.solver.expression.discrete.relational.NaReExpression;
 import org.chocosolver.solver.expression.discrete.relational.ReExpression;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.MathUtils;
-
 import java.util.HashSet;
 import java.util.Map;
 
 /**
- *
  * arithmetic expression
  * <p>
  * Project: choco-solver.
@@ -34,247 +32,256 @@ public interface ArExpression {
      * List of available operator for arithmetic expression
      */
     enum Operator {
+
         /**
          * negation operator
          */
         NEG {
+
             @Override
             int eval(int i1) {
-                return -i1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * absolute operator
          */
         ABS {
+
             @Override
             int eval(int i1) {
-                return Math.abs(i1);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * addition operator
          */
         ADD {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return MathUtils.safeAdd(i1, i2);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * subtraction operator
          */
         SUB {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return MathUtils.safeSubstract(i1, i2);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * multiplication operator
          */
         MUL {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return MathUtils.safeMultiply(i1, i2);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * division operator
          */
         DIV {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                if(i2 == 0){
-                    if(i1>0) {
-                        return Integer.MAX_VALUE;
-                    }else{
-                        return Integer.MIN_VALUE;
-                    }
-                }else {
-                    return i1 / i2;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * modulo operator
          */
         MOD {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                if(i2 == 0){
-                    if(i1>0) {
-                        return Integer.MAX_VALUE;
-                    }else{
-                        return Integer.MIN_VALUE;
-                    }
-                }else {
-                    return i1 % i2;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * square operator
          */
         SQR {
+
             @Override
             int eval(int i1) {
-                return MathUtils.safeMultiply(i1, i1);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * power operator
          */
         POW {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return MathUtils.pow(i1, i2);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * min operator
          */
         MIN {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return Math.min(i1, i2);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return Integer.MAX_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * max operator
          */
         MAX {
+
             @Override
             int eval(int i1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return Math.max(i1, i2);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return Integer.MIN_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        NOP{
+        }
+        ,
+        NOP {
+
             @Override
             int eval(int i1) {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int eval(int i1, int i2) {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             int identity() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         abstract int eval(int i1);
 
@@ -301,351 +308,176 @@ public interface ArExpression {
      */
     IntVar intVar();
 
-    /**
-     * @return <tt>true</tt> if this expression is a leaf, ie a variable, <tt>false</tt> otherwise
-     */
-    default boolean isExpressionLeaf(){
-        return false;
+    default boolean isExpressionLeaf() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extract the variables from this expression
-     * @param variables set of variables
-     */
     default void extractVar(HashSet<IntVar> variables) {
-        if (this.isExpressionLeaf()) {
-            variables.add((IntVar) this);
-        } else {
-            for (ArExpression e : getExpressionChild()) {
-                e.extractVar(variables);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param values int values to evaluate
-     * @param map mapping between variables of the topmost expression and position in <i>values</i>
-     * @return an evaluation of this expression with a tuple
-     */
     @SuppressWarnings("SuspiciousMethodCalls")
-    default int ieval(int[] values, Map<IntVar, Integer> map){
-        assert this instanceof IntVar;
-        return values[map.get(this)];
+    default int ieval(int[] values, Map<IntVar, Integer> map) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the child of this expression, or null if thid
-     */
-    default int getNoChild(){
-        return 0;
+    default int getNoChild() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the child of this expression, or null if thid
-     */
-    default ArExpression[] getExpressionChild(){
-        return NO_CHILD;
+    default ArExpression[] getExpressionChild() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "-x" where this is "x"
-     */
     default ArExpression neg() {
-        return new UnArExpression(ArExpression.Operator.NEG, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "|x|" where this is "x"
-     */
     default ArExpression abs() {
-        return new UnArExpression(ArExpression.Operator.ABS, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x + y" where this is "x"
-     */
     default ArExpression add(int y) {
-        return new BiArExpression(ArExpression.Operator.ADD, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x + y" where this is "x"
-     */
     default ArExpression add(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.ADD, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y some expressions
-     * @return return the expression "x + y_1 + y_2 + ..." where this is "x"
-     */
     default ArExpression add(ArExpression... y) {
-        return new NaArExpression(ArExpression.Operator.ADD, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x - y" where this is "x"
-     */
     default ArExpression sub(int y) {
-        return new BiArExpression(ArExpression.Operator.SUB, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x - y" where this is "x"
-     */
     default ArExpression sub(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.SUB, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * @param y an int
-     * @return return the expression "x * y" where this is "x"
-     */
     default ArExpression mul(int y) {
-        return new BiArExpression(ArExpression.Operator.MUL, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x * y" where this is "x"
-     */
     default ArExpression mul(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.MUL, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y some expressions
-     * @return return the expression "x * y_1 * y_2 * ..." where this is "x"
-     */
     default ArExpression mul(ArExpression... y) {
-        return new NaArExpression(ArExpression.Operator.MUL, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x / y" where this is "x"
-     */
     default ArExpression div(int y) {
-        return new BiArExpression(ArExpression.Operator.DIV, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x / y" where this is "x"
-     */
     default ArExpression div(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.DIV, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x % y" where this is "x"
-     */
     default ArExpression mod(int y) {
-        return new BiArExpression(ArExpression.Operator.MOD, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x % y" where this is "x"
-     */
     default ArExpression mod(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.MOD, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "x^2" where this is "x"
-     */
     default ArExpression sqr() {
-        return new UnArExpression(ArExpression.Operator.SQR, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x + y" where this is "x"
-     */
     default ArExpression pow(int y) {
-        return new BiArExpression(ArExpression.Operator.POW, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x + y" where this is "x"
-     */
     default ArExpression pow(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.POW, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "min(x, y)" where this is "x"
-     */
     default ArExpression min(int y) {
-        return new BiArExpression(ArExpression.Operator.MIN, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "min(x, y)" where this is "x"
-     */
     default ArExpression min(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.MIN, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y some expressions
-     * @return return the expression "min(x, y_1, y_2, ...)" where this is "x"
-     */
     default ArExpression min(ArExpression... y) {
-        return new NaArExpression(ArExpression.Operator.MIN, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "max(x, y)" where this is "x"
-     */
     default ArExpression max(int y) {
-        return new BiArExpression(ArExpression.Operator.MAX, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "max(x, y)" where this is "x"
-     */
     default ArExpression max(ArExpression y) {
-        return new BiArExpression(ArExpression.Operator.MAX, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y some expressions
-     * @return return the expression "max(x, y_1, y_2, ...)" where this is "x"
-     */
     default ArExpression max(ArExpression... y) {
-        return new NaArExpression(ArExpression.Operator.MAX, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "|x - y|" where this is "x"
-     */
     default ArExpression dist(int y) {
-        return this.sub(y).abs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "|x - y|" where this is "x"
-     */
     default ArExpression dist(ArExpression y) {
-        return this.sub(y).abs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x < y" where this is "x"
-     */
     default ReExpression lt(int y) {
-        return new BiReExpression(ReExpression.Operator.LT, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x < y" where this is "x"
-     */
     default ReExpression lt(ArExpression y) {
-        return new BiReExpression(ReExpression.Operator.LT, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x <= y" where this is "x"
-     */
     default ReExpression le(int y) {
-        return new BiReExpression(ReExpression.Operator.LE, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x <= y" where this is "x"
-     */
     default ReExpression le(ArExpression y) {
-        return new BiReExpression(ReExpression.Operator.LE, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an ibt
-     * @return return the expression "x > y" where this is "x"
-     */
     default ReExpression gt(int y) {
-        return new BiReExpression(ReExpression.Operator.GT, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x > y" where this is "x"
-     */
     default ReExpression gt(ArExpression y) {
-        return new BiReExpression(ReExpression.Operator.GT, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x >= y" where this is "x"
-     */
     default ReExpression ge(int y) {
-        return new BiReExpression(ReExpression.Operator.GE, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x >= y" where this is "x"
-     */
     default ReExpression ge(ArExpression y) {
-        return new BiReExpression(ReExpression.Operator.GE, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x =/= y" where this is "x"
-     */
     default ReExpression ne(int y) {
-        return new BiReExpression(ReExpression.Operator.NE, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x =/= y" where this is "x"
-     */
     default ReExpression ne(ArExpression y) {
-        return new BiReExpression(ReExpression.Operator.NE, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an int
-     * @return return the expression "x = y" where this is "x"
-     */
     default ReExpression eq(int y) {
-        return new BiReExpression(ReExpression.Operator.EQ, this, this.getModel().intVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x = y" where this is "x"
-     */
     default ReExpression eq(ArExpression y) {
-        return new BiReExpression(ReExpression.Operator.EQ, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param ys some expressions
-     * @return return the expression "x = y_1 = y_2 = ..." where this is "x"
-     */
     default ReExpression eq(ArExpression... ys) {
-        return new NaReExpression(ReExpression.Operator.EQ, this, ys);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

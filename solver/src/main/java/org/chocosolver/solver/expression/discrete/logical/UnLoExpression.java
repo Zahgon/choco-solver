@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,7 +15,6 @@ import org.chocosolver.solver.exception.SolverException;
 import org.chocosolver.solver.expression.discrete.relational.ReExpression;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.HashSet;
 import java.util.Map;
 
@@ -33,6 +32,7 @@ public class UnLoExpression extends LoExpression {
      * The first expression this expression relies on
      */
     private ReExpression e;
+
     /**
      * Builds a n-ary expression
      *
@@ -46,45 +46,31 @@ public class UnLoExpression extends LoExpression {
 
     @Override
     public Model getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar boolVar() {
-        if (me == null) {
-            BoolVar b = e.boolVar();
-            if (op == Operator.NOT) {
-                me = model.boolNotView(b);
-            } else {
-                throw new UnsupportedOperationException(
-                    "Unary logical expressions does not support " + op.name());
-            }
-        }
-        return me;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void extractVar(HashSet<IntVar> variables) {
-        e.extractVar(variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Constraint decompose() {
-        BoolVar v1 = e.boolVar();
-        Model model = v1.getModel();
-        if (op == Operator.NOT) {
-            return model.arithm(v1, "<", 1);
-        }
-        throw new SolverException("Unexpected case");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean beval(int[] values, Map<IntVar, Integer> map) {
-        return op.eval(e.beval(values, map), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return op.name() + "(" + e.toString()+ ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

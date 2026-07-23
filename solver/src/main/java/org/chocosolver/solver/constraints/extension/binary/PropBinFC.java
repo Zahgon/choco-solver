@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -38,27 +38,22 @@ public class PropBinFC extends PropBinCSP {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.instantiation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (v0.isInstantiated())
-            onInstantiation0();
-        if (v1.isInstantiated())
-            onInstantiation1();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (idxVarInProp == 0) onInstantiation0();
-        else onInstantiation1();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     private void onInstantiation0() throws ContradictionException {
         int value = v0.getValue();
         DisposableValueIterator values = v1.getValueIterator(true);

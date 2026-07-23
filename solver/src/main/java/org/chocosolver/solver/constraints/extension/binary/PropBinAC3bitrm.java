@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,19 +26,23 @@ import org.chocosolver.util.iterators.DisposableValueIterator;
 public class PropBinAC3bitrm extends PropBinCSP {
 
     private int offset0;
+
     private int offset1;
 
-    private int minS0;    //value with minimum number of supports for v0
-    private int minS1;    //value with minimum number of supports for v1
+    //value with minimum number of supports for v0
+    private int minS0;
+
+    //value with minimum number of supports for v1
+    private int minS1;
 
     private int initDomSize0;
+
     private int initDomSize1;
 
     public PropBinAC3bitrm(IntVar x, IntVar y, Tuples tuples) {
         this(x, y, new CouplesBitSetTable(tuples, x, y));
         offset0 = v0.getLB();
         offset1 = v1.getLB();
-
         initDomSize0 = v0.getUB() - offset0 + 1;
         initDomSize1 = v1.getUB() - offset1 + 1;
         assert v0.hasEnumeratedDomain() && v1.hasEnumeratedDomain() : "PropBinAC3bitrm may produce incorrect filtering with bounded variables";
@@ -48,59 +52,23 @@ public class PropBinAC3bitrm extends PropBinCSP {
         super(x, y, table);
         offset0 = v0.getLB();
         offset1 = v1.getLB();
-
         initDomSize0 = v0.getUB() - offset0 + 1;
         initDomSize1 = v1.getUB() - offset1 + 1;
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            fastInitNbSupports();
-            DisposableValueIterator itv0 = v0.getValueIterator(true);
-            try {
-                while (itv0.hasNext()) {
-                    int val0 = itv0.next();
-                    if (((CouplesBitSetTable) relation).checkUnsupportedValue(0, val0, v1)) {
-                        v0.removeValue(val0, this);
-                    }
-                }
-            } finally {
-                itv0.dispose();
-            }
-            itv0 = v1.getValueIterator(true);
-            try {
-                while (itv0.hasNext()) {
-                    int val1 = itv0.next();
-                    if (((CouplesBitSetTable) relation).checkUnsupportedValue(1, val1, v0)) {
-                        v1.removeValue(val1, this);
-                    }
-                }
-            } finally {
-                itv0.dispose();
-            }
-        }
-        reviseV0();
-        reviseV1();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (IntEventType.isInstantiate(mask)) {
-            onInstantiationOf(idxVarInProp);
-        } else if (idxVarInProp == 0) {
-            reviseV1();
-        } else {
-            reviseV0();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
     private void fastInitNbSupports() {
         int[] initS1 = new int[initDomSize1];
         minS0 = Integer.MAX_VALUE;
@@ -117,15 +85,16 @@ public class PropBinAC3bitrm extends PropBinCSP {
                     initS1[val1 - offset1]++;
                 }
             }
-            if (initS0 < minS0) minS0 = initS0;
+            if (initS0 < minS0)
+                minS0 = initS0;
             itv1.dispose();
         }
         itv0.dispose();
         for (int i = 0; i < initS1.length; i++) {
-            if (initS1[i] < minS1) minS1 = initS1[i];
+            if (initS1[i] < minS1)
+                minS1 = initS1[i];
         }
     }
-
 
     /**
      * updates the support for all values in the domain of v1, and remove unsupported values for v1
@@ -167,7 +136,6 @@ public class PropBinAC3bitrm extends PropBinCSP {
         }
     }
 
-
     private void onInstantiationOf(int idx) throws ContradictionException {
         if (idx == 0) {
             int value = v0.getValue();
@@ -197,5 +165,4 @@ public class PropBinAC3bitrm extends PropBinCSP {
             }
         }
     }
-
 }

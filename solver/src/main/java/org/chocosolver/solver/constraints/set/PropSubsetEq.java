@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -36,14 +35,13 @@ public class PropSubsetEq extends Propagator<SetVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private ISetDeltaMonitor[] sdm;
+
     private IntProcedure elementForced, elementRemoved;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Ensures that X subseteq Y
      *
@@ -51,7 +49,7 @@ public class PropSubsetEq extends Propagator<SetVar> {
      * @param Y a set variable
      */
     public PropSubsetEq(SetVar X, SetVar Y) {
-        super(new SetVar[]{X, Y}, PropagatorPriority.LINEAR, true);
+        super(new SetVar[] { X, Y }, PropagatorPriority.LINEAR, true);
         // delta monitors
         sdm = new ISetDeltaMonitor[2];
         for (int i = 0; i < 2; i++) {
@@ -64,56 +62,23 @@ public class PropSubsetEq extends Propagator<SetVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx == 0)
-            return SetEventType.ADD_TO_KER.getMask();
-        else
-            return SetEventType.REMOVE_FROM_ENVELOPE.getMask();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        ISetIterator iter = vars[0].getLB().iterator();
-        while (iter.hasNext()){
-            vars[1].force(iter.nextInt(), this);
-        }
-        iter = vars[0].getUB().iterator();
-        while (iter.hasNext()){
-            int j = iter.nextInt();
-            if (!vars[1].getUB().contains(j))
-                vars[0].remove(j, this);
-        }
-        sdm[0].unfreeze();
-        sdm[1].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int i, int mask) throws ContradictionException {
-        sdm[i].freeze();
-        if (i == 0)
-            sdm[i].forEach(elementForced, SetEventType.ADD_TO_KER);
-        else
-            sdm[i].forEach(elementRemoved, SetEventType.REMOVE_FROM_ENVELOPE);
-        sdm[i].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        ISetIterator iter = vars[0].getLB().iterator();
-        while (iter.hasNext()){
-            if (!vars[1].getUB().contains(iter.nextInt())) {
-                return ESat.FALSE;
-            }
-        }
-        iter = vars[0].getUB().iterator();
-        while (iter.hasNext()){
-            if (!vars[1].getLB().contains(iter.nextInt())) {
-                return ESat.UNDEFINED;
-            }
-        }
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

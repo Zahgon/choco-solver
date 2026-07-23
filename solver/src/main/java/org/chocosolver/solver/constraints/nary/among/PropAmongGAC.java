@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,7 +23,6 @@ import org.chocosolver.util.objects.setDataStructures.ISet;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetFactory;
 import org.chocosolver.util.objects.setDataStructures.SetType;
-
 import java.util.Arrays;
 
 /**
@@ -42,17 +41,24 @@ public class PropAmongGAC extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
+    // number of decision variables (excludes the cardinality variable)
+    private final int nb_vars;
 
-    private final int nb_vars;        // number of decision variables (excludes the cardinality variable)
-    private final int[] values;        // value set (array)
-    private TIntHashSet setValues;    // value set (set)
-    private ISet poss;                // variable set possibly assigned to a value in the value set
-    private IStateInt nbSure;        // number of variables that are assigned to such value for sure
+    // value set (array)
+    private final int[] values;
+
+    // value set (set)
+    private TIntHashSet setValues;
+
+    // variable set possibly assigned to a value in the value set
+    private ISet poss;
+
+    // number of variables that are assigned to such value for sure
+    private IStateInt nbSure;
 
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     /**
      * Creates a propagator for Among:
      * Counts the number of decision variables which take a value in the input value set
@@ -67,66 +73,26 @@ public class PropAmongGAC extends Propagator<IntVar> {
         this.setValues = new TIntHashSet(values);
         this.values = setValues.toArray();
         Arrays.sort(this.values);
-		poss = SetFactory.makeStoredSet(SetType.BIPARTITESET, 0, model);
-		nbSure = environment.makeInt(0);
+        poss = SetFactory.makeStoredSet(SetType.BIPARTITESET, 0, model);
+        nbSure = environment.makeInt(0);
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int idx) {
-        if (idx == nb_vars) {
-            return IntEventType.boundAndInst();
-        }
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            poss.clear();
-            int nbMandForSure = 0;
-            for (int i = 0; i < nb_vars; i++) {
-                IntVar var = vars[i];
-                int nb = 0;
-                for (int j : values) {
-                    if (var.contains(j)) {
-                        nb++;
-                    }
-                }
-                if (nb == var.getDomainSize()) {
-                    nbMandForSure++;
-                } else if (nb > 0) {
-                    poss.add(i);
-                }
-            }
-            nbSure.set(nbMandForSure);
-        }
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int vidx, int evtmask) throws ContradictionException {
-        if (vidx != nb_vars && poss.contains(vidx)) {
-            IntVar var = vars[vidx];
-            int nb = 0;
-            for (int j : values) {
-                if (var.contains(j)) {
-                    nb++;
-                }
-            }
-            if (nb == var.getDomainSize()) {
-                nbSure.add(1);
-                poss.remove(vidx);
-                vars[nb_vars].updateLowerBound(nbSure.get(), this);
-            } else if (nb == 0) {
-                poss.remove(vidx);
-                vars[nb_vars].updateUpperBound(poss.size() + nbSure.get(), this);
-            }
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void filter() throws ContradictionException {
@@ -219,53 +185,11 @@ public class PropAmongGAC extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        int min = 0;
-        int max = 0;
-        int nbInst = vars[nb_vars].isInstantiated() ? 1 : 0;
-        for (int i = 0; i < nb_vars; i++) {
-            IntVar var = vars[i];
-            if (var.isInstantiated()) {
-                nbInst++;
-                if (setValues.contains(var.getValue())) {
-                    min++;
-                    max++;
-                }
-            } else {
-                int nb = 0;
-                for (int j : values) {
-                    if (var.contains(j)) {
-                        nb++;
-                    }
-                }
-                if (nb == var.getDomainSize()) {
-                    min++;
-                    max++;
-                } else if (nb > 0) {
-                    max++;
-                }
-            }
-        }
-        if (min > vars[nb_vars].getUB() || max < vars[nb_vars].getLB()) {
-            return ESat.FALSE;
-        }
-        if (nbInst == nb_vars + 1) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("AMONG(");
-        sb.append("[");
-        for (int i = 0; i < nb_vars; i++) {
-            if (i > 0) sb.append(",");
-            sb.append(vars[i].toString());
-        }
-        sb.append("],{");
-        sb.append(Arrays.toString(values));
-        sb.append("},");
-        sb.append(vars[nb_vars].toString()).append(")");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,7 +15,6 @@ import org.chocosolver.solver.constraints.PropagatorPriority;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.Variable;
 import org.chocosolver.util.ESat;
-
 import java.util.Arrays;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
@@ -46,37 +45,29 @@ public class PropConditional extends Propagator<Variable> {
      * @param checker      Check a specific condition anytime a variable in scope is modified.
      * @param constraints  Provide constraints to be added temporarily to the model.
      */
-    public PropConditional(Variable[] vars2observe,
-                           Function<Variable[], Boolean> checker,
-                           Supplier<Constraint[]> constraints) {
+    public PropConditional(Variable[] vars2observe, Function<Variable[], Boolean> checker, Supplier<Constraint[]> constraints) {
         super(vars2observe, PropagatorPriority.VERY_SLOW, false);
         this.checker = checker;
         this.constraints = constraints;
     }
 
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (checker.apply(this.vars)) {
-            setPassive();
-            model.postTemp(constraints.get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns {@code true} when all variables are instantiated.
      */
-    public static final Function<Variable[], Boolean> ALL_INSTANTIATED =
-            (vars) -> Arrays.stream(vars).allMatch(Variable::isInstantiated);
+    public static final Function<Variable[], Boolean> ALL_INSTANTIATED = (vars) -> Arrays.stream(vars).allMatch(Variable::isInstantiated);
+
     /**
      * Returns {@code true} when at least one variable is instantiated.
      */
-    public static final Function<Variable[], Boolean> ONE_INSTANTIATED =
-            (vars) -> Arrays.stream(vars).anyMatch(Variable::isInstantiated);
+    public static final Function<Variable[], Boolean> ONE_INSTANTIATED = (vars) -> Arrays.stream(vars).anyMatch(Variable::isInstantiated);
 }

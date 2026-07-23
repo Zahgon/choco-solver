@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,52 +26,64 @@ public abstract class LoExpression implements ReExpression {
      * List of available operator for relational expression
      */
     public enum Operator {
+
         /**
          * less than
          */
         AND {
+
             @Override
             boolean eval(boolean b1, boolean b2) {
-                return b1 && b2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        ,
         /**
          * less than or equal to
          */
         OR {
+
             @Override
             boolean eval(boolean b1, boolean b2) {
-                return b1 || b2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        XOR{
+        }
+        ,
+        XOR {
+
             @Override
             boolean eval(boolean b1, boolean b2) {
-                return b1 != b2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        IFF{
+        }
+        ,
+        IFF {
+
             @Override
             boolean eval(boolean b1, boolean b2) {
-                return b1 == b2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        IMP{
+        }
+        ,
+        IMP {
+
             @Override
             boolean eval(boolean b1, boolean b2) {
-                return !b1 || b2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        NOT{
+        }
+        ,
+        NOT {
+
             @Override
             boolean eval(boolean b1, boolean b2) {
-                return !b1 || !b2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         abstract boolean eval(boolean b1, boolean b2);
     }
-
 
     /**
      * The model in which the expression is declared

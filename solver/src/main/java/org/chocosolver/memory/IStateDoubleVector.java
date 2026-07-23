@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -9,12 +9,10 @@
  */
 package org.chocosolver.memory;
 
-
-
 /**
  * Describes an search vector with states (describing some history of the data structure).
  */
-public abstract class IStateDoubleVector  {
+public abstract class IStateDoubleVector {
 
     /**
      * Minimal capacity of a vector
@@ -31,18 +29,15 @@ public abstract class IStateDoubleVector  {
      */
     protected IStateInt size;
 
-
     /**
      * The current environment.
      */
     protected final IEnvironment environment;
 
-
     protected IStateDoubleVector(IEnvironment env, int initialSize, double initialValue) {
         int initialCapacity = MIN_CAPACITY;
         if (initialCapacity < initialSize)
             initialCapacity = initialSize;
-
         this.environment = env;
         this.elementData = new double[initialCapacity];
         for (int i = 0; i < initialSize; i++) {
@@ -54,39 +49,24 @@ public abstract class IStateDoubleVector  {
     protected IStateDoubleVector(IEnvironment env, double[] entries) {
         int initialCapacity = MIN_CAPACITY;
         int initialSize = entries.length;
-
         if (initialCapacity < initialSize)
             initialCapacity = initialSize;
-
         this.environment = env;
         this.elementData = new double[initialCapacity];
         System.arraycopy(entries, 0, this.elementData, 0, initialSize);
         this.size = env.makeInt(initialSize);
     }
 
-    /**
-     * Returns the <code>index</code>th element of the vector.
-     */
     public final double get(int index) {
-        if (rangeCheck(index)) {
-            return elementData[index];
-        }
-        throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * return the indexth element of the vector without an bound check.
-     *
-     * @param index index
-     * @return the element
-     */
     public final double quickGet(int index) {
-        assert rangeCheck(index);
-        return elementData[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean rangeCheck(int index) {
-        return index < size.get() && index >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,5 +77,4 @@ public abstract class IStateDoubleVector  {
      * @return the old value
      */
     public abstract double quickSet(int index, double val);
-
 }

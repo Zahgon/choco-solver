@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -65,8 +65,7 @@ public class PropLargeGAC3rmPositive extends PropLargeCSP<IterTuplesTable> {
         // check if all tuples are within the range
         // of the domain and if so set up a faster validity checker
         // that avoids checking original bounds first
-        loop:
-        for (int i = 0; i < tt.length; i++) {
+        loop: for (int i = 0; i < tt.length; i++) {
             for (int j = 0; j < tt[i].length; j++) {
                 int lb = vars[j].getLB();
                 int ub = vars[j].getUB();
@@ -78,8 +77,8 @@ public class PropLargeGAC3rmPositive extends PropLargeCSP<IterTuplesTable> {
         }
         if (fastBooleanValidCheckAllowed) {
             valcheck = new FastBooleanValidityChecker(arity, vars);
-        } else valcheck = new ValidityChecker(arity, vars);
-
+        } else
+            valcheck = new ValidityChecker(arity, vars);
         vrms = new IntIterableBitSet();
     }
 
@@ -89,20 +88,17 @@ public class PropLargeGAC3rmPositive extends PropLargeCSP<IterTuplesTable> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        initSupports();
-        for (int indexVar = 0; indexVar < arity; indexVar++)
-            reviseVar(indexVar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int vIdx, int mask) throws ContradictionException {
-        filter(vIdx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * initialize the residual supports of each pair to their
      * first allowed tuple
@@ -168,7 +164,6 @@ public class PropLargeGAC3rmPositive extends PropLargeCSP<IterTuplesTable> {
         }
         vars[indexVar].removeValues(vrms, this);
     }
-
 
     /**
      * seek a new support for the pair variable-value : (indexVar, nva)

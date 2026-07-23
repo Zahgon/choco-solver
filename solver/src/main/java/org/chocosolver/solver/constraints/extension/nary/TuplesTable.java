@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.solver.constraints.extension.nary;
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.exception.SolverException;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.BitSet;
 
 /**
@@ -27,6 +26,7 @@ public class TuplesTable extends LargeRelation {
      * the number of dimensions of the considered tuples
      */
     private final int n;
+
     /**
      * The consistency matrix
      */
@@ -55,7 +55,6 @@ public class TuplesTable extends LargeRelation {
         lowerbounds = new int[n];
         upperbounds = new int[n];
         feasible = tuples.isFeasible();
-
         int totalSize = 1;
         blocks = new int[n];
         for (int i = 0; i < n; i++) {
@@ -78,18 +77,11 @@ public class TuplesTable extends LargeRelation {
     }
 
     public boolean checkTuple(int[] tuple) {
-        int address = 0;
-        for (int i = (n - 1); i >= 0; i--) {
-            if ((tuple[i] < lowerbounds[i]) || (tuple[i] > upperbounds[i])) {
-                return false;
-            }
-            address += (tuple[i] - lowerbounds[i]) * blocks[i];
-        }
-        return table.get(address);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConsistent(int[] tuple) {
-        return checkTuple(tuple) == feasible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setTuple(int[] tuple) {
@@ -102,17 +94,6 @@ public class TuplesTable extends LargeRelation {
 
     @Override
     public Tuples convert() {
-        Tuples tuples = new Tuples(feasible);
-        int[] tt = new int[upperbounds.length];
-        for(int add = table.nextSetBit(0); add > -1; add = table.nextSetBit(add + 1)){
-            int address = add;
-            for (int i = (n - 1); i >= 0; i--) {
-                int t = address / blocks[i];
-                tt[i] = t + lowerbounds[i];
-                address -= (t * blocks[i]);
-            }
-            tuples.add(tt);
-        }
-        return tuples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

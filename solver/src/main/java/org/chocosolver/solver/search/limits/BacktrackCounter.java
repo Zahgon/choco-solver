@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -33,6 +33,6 @@ public final class BacktrackCounter extends ACounter {
 
     @Override
     public long currentValue() {
-        return measures.getBackTrackCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

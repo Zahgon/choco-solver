@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,7 +15,6 @@ import org.chocosolver.solver.search.loop.monitors.IMonitorContradiction;
 import org.chocosolver.solver.search.loop.monitors.IMonitorRestart;
 import org.chocosolver.solver.search.loop.monitors.IMonitorSolution;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.function.Predicate;
 
 /**
@@ -31,15 +30,16 @@ public class AntiLastConflict<V extends Variable> implements IMonitorRestart, IM
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     /**
      * The target solver
      */
     protected Model model;
+
     /**
      * Set to <tt>true</tt> when this strategy is active
      */
     protected boolean active;
+
     /**
      * Variables related to decision in conflicts
      */
@@ -48,7 +48,6 @@ public class AntiLastConflict<V extends Variable> implements IMonitorRestart, IM
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates a last conflict heuristic
      * @param model the solver to attach this to
@@ -64,34 +63,30 @@ public class AntiLastConflict<V extends Variable> implements IMonitorRestart, IM
     //***********************************************************************************
     // Monitor
     //***********************************************************************************
-
     @Override
     public void onContradiction(ContradictionException cex) {
-        //noinspection unchecked
-        V curDecVar = (V) model.getSolver().getDecisionPath().getLastDecision().getDecisionVariable();
-        conflictingVariable = curDecVar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeRestart() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterRestart() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onSolution() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    //***********************************************************************************
 
     //***********************************************************************************
-
-
+    //***********************************************************************************
     @Override
     public boolean test(V v) {
-        return v != conflictingVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

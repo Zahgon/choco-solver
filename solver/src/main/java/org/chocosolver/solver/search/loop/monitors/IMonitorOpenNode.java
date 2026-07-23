@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,18 +18,11 @@ package org.chocosolver.solver.search.loop.monitors;
  */
 public interface IMonitorOpenNode extends ISearchMonitor {
 
-    /**
-     * Actions to execute before opening a node
-     */
-    default void beforeOpenNode(){
-        // nothing to do by default
+    default void beforeOpenNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Actions to execute after opening a node
-     */
-    default void afterOpenNode(){
-        // nothing to do by default
+    default void afterOpenNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

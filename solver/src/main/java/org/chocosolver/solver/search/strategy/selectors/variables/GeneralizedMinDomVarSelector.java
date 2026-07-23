@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,49 +29,21 @@ public class GeneralizedMinDomVarSelector implements VariableSelector {
      * Chooses the non-instantiated variable with the smallest domain
      * <b>First fail</b> generalization to all variable kinds.
      */
-    public GeneralizedMinDomVarSelector(){
+    public GeneralizedMinDomVarSelector() {
         this(true);
     }
 
-	/**
+    /**
      * Chooses the non-instantiated variable with the smallest domain
      * <b>First fail</b> generalization to all variable kinds.
      * @param leastFree chooses the most Free variable if set to false
      */
-    public GeneralizedMinDomVarSelector(boolean leastFree){
+    public GeneralizedMinDomVarSelector(boolean leastFree) {
         this.least = leastFree;
     }
 
     @Override
     public Variable getVariable(Variable[] variables) {
-        int small_dsize = Integer.MAX_VALUE;
-        Variable nextVar = null;
-        for (Variable v:variables) {
-            if(!v.isInstantiated()) {
-                int kind = (v.getTypeAndKind() & Variable.KIND);
-                int dsize;
-                if (kind == Variable.INT || kind == Variable.BOOL) {
-                    dsize = ((IntVar) v).getDomainSize();
-                } else if (kind == Variable.REAL) {
-                    RealVar rv = (RealVar) v;
-                    dsize = 2 + (int) ((rv.getUB() - rv.getLB())/rv.getPrecision());
-                } else if (kind == Variable.SET) {
-                    SetVar sv = (SetVar) v;
-                    dsize = 1 + (sv.getUB().size() - sv.getLB().size());
-                } else {
-                    throw new UnsupportedOperationException("unrocognised variable kind");
-                }
-                if (nextVar == null) {
-                    nextVar = v;
-                    small_dsize = dsize;
-                }else if(dsize > 1 && dsize < Integer.MAX_VALUE){
-                    if (dsize < small_dsize == least) {
-                        small_dsize = dsize;
-                        nextVar = v;
-                    }
-                }
-            }
-        }
-        return nextVar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,7 +20,6 @@ import org.chocosolver.solver.search.strategy.Search;
 import org.chocosolver.solver.search.strategy.selectors.variables.FirstFail;
 import org.chocosolver.solver.variables.IntVar;
 import org.kohsuke.args4j.Option;
-
 import java.nio.file.Paths;
 import java.util.List;
 
@@ -53,7 +52,6 @@ public class MPS extends RegParser {
     @Option(name = "-split", usage = "Split any contraints of cardinality greater than this value (default: 100).")
     int split = 100;
 
-
     /**
      * Needed to print the last solution found
      */
@@ -66,97 +64,43 @@ public class MPS extends RegParser {
 
     @Override
     public char getCommentChar() {
-        return 'c';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings createDefaultSettings() {
-        return new MPSSettings();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Thread actionOnKill() {
-        return new Thread(() -> {
-            if (userinterruption) {
-                finalOutPut(getModel().getSolver());
-                System.out.printf("%c Unexpected resolution interruption!", getCommentChar());
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void createSolver() {
-        listeners.forEach(ParserListener::beforeSolverCreation);
-        assert nb_cores > 0;
-        if (nb_cores > 1) {
-            System.out.printf("%c %s solvers in parallel\n", getCommentChar(), nb_cores);
-        } else {
-            System.out.printf("%c simple solver\n", getCommentChar());
-        }
-        String iname = Paths.get(instance).getFileName().toString();
-        parsers = new MPSParser[nb_cores];
-        for (int i = 0; i < nb_cores; i++) {
-            Model threadModel = new Model(iname + "_" + (i + 1), defaultSettings);
-            threadModel.setPrecision(precision);
-            portfolio.addModel(threadModel);
-            parsers[i] = new MPSParser();
-        }
-        listeners.forEach(ParserListener::afterSolverCreation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void buildModel() {
-        listeners.forEach(ParserListener::beforeParsingFile);
-        List<Model> models = portfolio.getModels();
-        for (int i = 0; i < models.size(); i++) {
-            try {
-                parse(models.get(i), parsers[i], i);
-            } catch (Exception e) {
-                System.out.printf("s UNSUPPORTED\n");
-                System.out.printf("%c %s\n", getCommentChar(), e.getMessage());
-                e.printStackTrace();
-                throw new RuntimeException("UNSUPPORTED");
-            }
-        }
-        listeners.forEach(ParserListener::afterParsingFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parse(Model target, MPSParser parser, int i) throws Exception {
-        parser.model(target, instance, maximize, ninf, pinf, ibex, noeq);
-        if (i == 0) {
-            Solver solver = target.getSolver();
-            if (target.getNbRealVar() == 0) {
-                target.getSolver().setSearch(
-                        Search.intVarSearch(new FirstFail(target),
-                                /*new org.chocosolver.parser.mps.IntDomainBest()*/
-                                new org.chocosolver.solver.search.strategy.selectors.values.IntDomainBest(),
-//                                new IntDomainMin(),
-                                target.retrieveIntVars(true))
-                );
-            } else {
-                solver.setSearch(Search.defaultSearch(target));
-                solver.setLubyRestart(500, new FailCounter(target, 0), 5000);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void solve() {
-        listeners.forEach(ParserListener::beforeSolving);
-        if (portfolio.getModels().size() == 1) {
-            singleThread();
-        } else {
-            manyThread();
-        }
-        listeners.forEach(ParserListener::afterSolving);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void singleThread() {
         Model model = portfolio.getModels().get(0);
         boolean enumerate = model.getResolutionPolicy() != ResolutionPolicy.SATISFACTION || all;
         Solver solver = model.getSolver();
-//        solver.showDashboard();
+        //        solver.showDashboard();
         if (stat) {
             solver.getOut().print("c ");
             solver.printShortFeatures();
@@ -190,7 +134,6 @@ public class MPS extends RegParser {
         Runtime.getRuntime().removeShutdownHook(statOnKill);
         finalOutPut(getModel().getSolver());
     }
-
 
     private void onSolution(Solver solver, MPSParser parser) {
         if (solver.getObjectiveManager().isOptimization()) {

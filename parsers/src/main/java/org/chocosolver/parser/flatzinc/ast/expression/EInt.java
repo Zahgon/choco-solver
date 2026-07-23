@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,8 +11,6 @@ package org.chocosolver.parser.flatzinc.ast.expression;
 
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
-
-
 
 /*
 * User : CPRUDHOM
@@ -27,6 +25,7 @@ public final class EInt extends Expression {
     public final int value;
 
     private static EInt[] cache;
+
     final static int low = -128;
 
     // high value may be configured by property
@@ -35,26 +34,19 @@ public final class EInt extends Expression {
     static {
         cache = new EInt[(high - low) + 1];
         int j = low;
-        for (int k = 0; k < cache.length; k++)
-            cache[k] = new EInt(j++);
+        for (int k = 0; k < cache.length; k++) cache[k] = new EInt(j++);
     }
 
-
-//    public EInt(String sign, String svalue) {
-//        super(EType.INT);
-//        value = Integer.parseInt((sign.equals("-")?sign:"") + svalue);
-//    }
-
+    //    public EInt(String sign, String svalue) {
+    //        super(EType.INT);
+    //        value = Integer.parseInt((sign.equals("-")?sign:"") + svalue);
+    //    }
     public static EInt make(String svalue) {
-        int value = Integer.parseInt(svalue);
-        return make(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static EInt make(int value) {
-        if (value >= -128 && value <= high)
-            return cache[value + 128];
-        else
-            return new EInt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EInt(int value) {
@@ -64,32 +56,31 @@ public final class EInt extends Expression {
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int intValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] toIntArray() {
-        return new int[]{intValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[][] toIntMatrix() {
-        return new int[][]{{intValue()}};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public IntVar intVarValue(Model model) {
-        return model.intVar(intValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar[] toIntVarArray(Model solver) {
-        return new IntVar[]{intVarValue(solver)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,7 +17,6 @@ import org.chocosolver.solver.variables.Variable;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -34,25 +33,29 @@ public class ReificationConstraint extends Constraint {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     // boolean variable of the reification
     // required visibility to allow exportation
     protected final BoolVar bool;
+
     // constraint to apply if bool = true
-    @SuppressWarnings("WeakerAccess") // required visibility to allow exportation
+    // required visibility to allow exportation
+    @SuppressWarnings("WeakerAccess")
     protected final Constraint trueCons;
+
     // constraint to apply if bool = false
-    @SuppressWarnings("WeakerAccess") // required visibility to allow exportation
+    // required visibility to allow exportation
+    @SuppressWarnings("WeakerAccess")
     protected final Constraint falseCons;
+
     // indices of propagators
     private int[] indices;
+
     // reification propagator;
     private final PropReif propReif;
 
     //***********************************************************************************
     // CONSTRUCTION
     //***********************************************************************************
-
     protected ReificationConstraint(BoolVar bVar, Constraint consIfBoolTrue, Constraint consIfBoolFalse) {
         super(ConstraintsName.REIFICATIONCONSTRAINT, createProps(bVar, consIfBoolTrue, consIfBoolFalse));
         this.propReif = (PropReif) propagators[0];
@@ -78,13 +81,9 @@ public class ReificationConstraint extends Constraint {
         Set<Variable> setOfVars = new HashSet<>();
         prepareConstraint(bVar, trueCons, setOfVars);
         prepareConstraint(bVar, falseCons, setOfVars);
-        Variable[] allVars = ArrayUtils.append(new Variable[]{bVar}, setOfVars.toArray(
-            new Variable[0]));
+        Variable[] allVars = ArrayUtils.append(new Variable[] { bVar }, setOfVars.toArray(new Variable[0]));
         PropReif reifProp = new PropReif(allVars, trueCons, falseCons);
-        return ArrayUtils.append(new Propagator[]{reifProp},
-                trueCons.getPropagators().clone(),
-                falseCons.getPropagators().clone()
-        );
+        return ArrayUtils.append(new Propagator[] { reifProp }, trueCons.getPropagators().clone(), falseCons.getPropagators().clone());
     }
 
     private static void prepareConstraint(BoolVar bVar, Constraint c, Set<Variable> setOfVars) {
@@ -100,26 +99,17 @@ public class ReificationConstraint extends Constraint {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     public void activate(int idx) throws ContradictionException {
-        Model model = propagators[0].getModel();
-        assert bool.isInstantiatedTo(1 - idx);
-        for (int p = indices[idx]; p < indices[idx + 1]; p++) {
-            assert (propagators[p].isReifiedAndSilent());
-            propagators[p].setReifiedTrue();
-            propagators[p].propagate(PropagatorEventType.FULL_PROPAGATION.getMask());
-            model.getSolver().getEngine().onPropagatorExecution(propagators[p]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isSatisfied() {
-        return propReif.isEntailed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return bool.toString() + "=>" + trueCons.toString() + ", !" + bool.toString() + "=>" + falseCons.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

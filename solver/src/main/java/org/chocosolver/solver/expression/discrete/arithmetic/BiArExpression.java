@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.solver.Model;
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.VariableUtils;
-
 import java.util.Map;
 
 /**
@@ -45,6 +44,7 @@ public class BiArExpression implements ArExpression {
      * The first expression this expression relies on
      */
     private ArExpression e1;
+
     /**
      * The second expression this expression relies on
      */
@@ -66,94 +66,35 @@ public class BiArExpression implements ArExpression {
 
     @Override
     public Model getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public Operator getOp() {
-        return op;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar intVar() {
-        if (me == null) {
-            IntVar v1 = e1.intVar();
-            IntVar v2 = e2.intVar();
-            int[] bounds;
-            switch (op) {
-                case ADD:
-                    bounds = VariableUtils.boundsForAddition(v1, v2);
-                    me = model.intVar(model.generateName("sum_exp_"), bounds[0], bounds[1]);
-                    model.arithm(v1, "+", v2, "=", me).post();
-                    break;
-                case SUB:
-                    bounds = VariableUtils.boundsForSubstraction(v1, v2);
-                    me = model.intVar(model.generateName("sub_exp_"), bounds[0], bounds[1]);
-                    model.arithm(v1, "-", v2, "=", me).post();
-                    break;
-                case MUL:
-                    bounds = VariableUtils.boundsForMultiplication(v1, v2);
-                    me = model.intVar(model.generateName("mul_exp_"), bounds[0], bounds[1]);
-                    model.times(v1, v2, me).post();
-                    break;
-                case DIV:
-                    bounds = VariableUtils.boundsForDivision(v1, v2);
-                    me = model.intVar(model.generateName("div_exp_"), bounds[0], bounds[1]);
-                    model.div(v1, v2, me).post();
-                    break;
-                case MOD:
-                    bounds = VariableUtils.boundsForModulo(v1, v2);
-                    me = model.intVar(model.generateName("mod_exp_"), bounds[0], bounds[1]);
-                    model.mod(v1, v2, me).post();
-                    break;
-                case POW: // todo as intension constraint
-                    bounds = VariableUtils.boundsForPow(v1, v2);
-                    me = model.intVar(model.generateName("pow_exp_"), bounds[0], bounds[1]);
-                    Tuples tuples = new Tuples(true);
-                    for(int val1 : v1){
-                        for(int val2 : v2){
-                            int res = (int)Math.pow(val1, val2);
-                            if(me.contains(res)) {
-                                tuples.add(val1, val2, res);
-                            }
-                        }
-                    }
-                    model.table(new IntVar[]{v1, v2, me}, tuples).post();
-                    break;
-                case MIN:
-                    bounds = VariableUtils.boundsForMinimum(v1, v2);
-                    me = model.intVar(model.generateName("min_exp_"), bounds[0], bounds[1]);
-                    model.min(me, v1, v2).post();
-                    break;
-                case MAX:
-                    bounds = VariableUtils.boundsForMaximum(v1, v2);
-                    me = model.intVar(model.generateName("max_exp_"), bounds[0], bounds[1]);
-                    model.max(me, v1, v2).post();
-                    break;
-                default:
-                    throw new UnsupportedOperationException("Binary arithmetic expressions does not support " + op.name());
-            }
-        }
-        return me;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int ieval(int[] values, Map<IntVar, Integer> map) {
-        return op.eval(e1.ieval(values, map), e2.ieval(values, map));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNoChild() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ArExpression[] getExpressionChild() {
-        return new ArExpression[]{e1, e2};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return op.name() + "(" + e1.toString() + "," + e2.toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

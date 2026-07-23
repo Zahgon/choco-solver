@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import gnu.trove.list.array.TIntArrayList;
 import org.chocosolver.solver.Solution;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.SetVar;
-
 import java.util.Random;
 
 /**
@@ -27,7 +26,9 @@ import java.util.Random;
 public class SetRandomNeighbor implements INeighbor {
 
     protected final SetVar var;
+
     protected final TIntArrayList value;
+
     protected final Random rd = new Random(0);
 
     public SetRandomNeighbor(SetVar variable) {
@@ -37,29 +38,16 @@ public class SetRandomNeighbor implements INeighbor {
 
     @Override
     public void recordSolution() {
-        value.clear();
-        for (int i:var.getLB()) {
-            value.add(i);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void fixSomeVariables() throws ContradictionException {
-        for(int k=0; k<value.size(); k++){
-            if(rd.nextBoolean())var.force(value.get(k), this);
-        }
-        for (int i:var.getLB()) {
-            if(!var.getLB().contains(i) && rd.nextBoolean()){
-                var.remove(i, this);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void loadFromSolution(Solution solution) {
-        value.clear();
-        for(int i:solution.getSetVal(var)){
-            value.add(i);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

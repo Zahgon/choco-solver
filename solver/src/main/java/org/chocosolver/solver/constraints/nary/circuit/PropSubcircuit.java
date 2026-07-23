@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 03/10/11
  * Time: 19:56
  */
-
 package org.chocosolver.solver.constraints.nary.circuit;
 
 import gnu.trove.list.array.TIntArrayList;
@@ -26,7 +25,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.BitSet;
 
 /**
@@ -39,18 +37,20 @@ public class PropSubcircuit extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
-    private int offset; // lower bound
+
+    // lower bound
+    private int offset;
+
     private IntVar length;
+
     private IStateInt[] origin, end, size;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public PropSubcircuit(IntVar[] variables, int offset, IntVar length) {
-        super(ArrayUtils.append(variables, new IntVar[]{length}), PropagatorPriority.UNARY, true);
+        super(ArrayUtils.append(variables, new IntVar[] { length }), PropagatorPriority.UNARY, true);
         n = variables.length;
         this.offset = offset;
         this.length = length;
@@ -68,34 +68,14 @@ public class PropSubcircuit extends Propagator<IntVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
-
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        for (int i = 0; i < n; i++) {
-            origin[i].set(i);
-            end[i].set(i);
-            size[i].set(1);
-        }
-        TIntArrayList fixedVar = new TIntArrayList();
-        for (int i = 0; i < n; i++) {
-            vars[i].updateBounds(offset, n - 1 + offset, this);
-            if (vars[i].isInstantiated() && i + offset != vars[i].getValue()) {
-                fixedVar.add(i);
-            }
-        }
-        for (int i = 0; i < fixedVar.size(); i++) {
-            varInstantiated(fixedVar.get(i), vars[fixedVar.get(i)].getValue() - offset);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        int next = vars[idxVarInProp].getValue();
-        if (idxVarInProp != next - offset) {
-            varInstantiated(idxVarInProp, next - offset);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,13 +89,17 @@ public class PropSubcircuit extends Propagator<IntVar> {
         if (isPassive()) {
             return;
         }
-        int last = end[val].get();  // last in [0, n-1]
-        int start = origin[var].get(); // start in [0, n-1]
+        // last in [0, n-1]
+        int last = end[val].get();
+        // start in [0, n-1]
+        int start = origin[var].get();
         if (origin[val].get() != val) {
-            fails(); // TODO: could be more precise, for explanation purpose
+            // TODO: could be more precise, for explanation purpose
+            fails();
         }
         if (end[var].get() != var) {
-            fails(); // TODO: could be more precise, for explanation purpose
+            // TODO: could be more precise, for explanation purpose
+            fails();
         }
         if (val == start) {
             length.instantiateTo(size[start].get(), this);
@@ -146,48 +130,11 @@ public class PropSubcircuit extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if(vIdx < n) {
-            return IntEventType.instantiation();
-        }else{
-            return IntEventType.VOID.getMask();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated() && length.isInstantiated()) {
-            int ct = 0;
-            int first = -1;
-            BitSet visited = new BitSet(n);
-            for (int i = 0; i < n; i++) {
-                if (vars[i].getValue() == i + offset) {
-                    visited.set(i);
-                    ct++;
-                } else if (first == -1) {
-                    first = i;
-                }
-            }
-            if (length.getValue() + ct != n) {
-                return ESat.FALSE;
-            }
-            if (ct == n) {
-                return ESat.TRUE;
-            }
-            int x = first;
-            do {
-                if (visited.get(x)) {
-                    return ESat.FALSE;
-                }
-                visited.set(x);
-                x = vars[x].getValue() - offset;
-            } while (x != first);
-            if (visited.cardinality() != n) {
-                return ESat.FALSE;
-            }
-            return ESat.TRUE;
-        } else {
-            return ESat.UNDEFINED;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

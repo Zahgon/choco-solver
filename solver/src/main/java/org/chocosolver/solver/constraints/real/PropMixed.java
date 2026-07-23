@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -27,26 +27,22 @@ import org.chocosolver.util.ESat;
 public class PropMixed extends Propagator<Variable> {
 
     RealVar x;
+
     IntVar y;
 
     public PropMixed(RealVar x, IntVar y) {
-        super(new Variable[]{x, y}, PropagatorPriority.BINARY, false);
+        super(new Variable[] { x, y }, PropagatorPriority.BINARY, false);
         this.x = x;
         this.y = y;
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        y.updateLowerBound((int) Math.ceil(x.getLB()), this);
-        y.updateUpperBound((int) Math.floor(x.getUB()), this);
-        x.intersect(y.getLB(), y.getUB(), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if(isCompletelyInstantiated()) {
-            return ESat.eval(y.getLB() <= x.getUB() && x.getLB() <= y.getUB());
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

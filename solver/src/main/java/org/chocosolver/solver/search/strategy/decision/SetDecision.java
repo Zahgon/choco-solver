@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,14 +23,17 @@ import org.chocosolver.util.PoolManager;
 public class SetDecision extends Decision<SetVar> {
 
     private static final long serialVersionUID = -7798444054596001059L;
+
     /**
      * The decision value
      */
     private int value;
+
     /**
      * The assignment operator
      */
     private DecisionOperator<SetVar> operator;
+
     /**
      * Decision pool manager, to recycle decisions
      */
@@ -48,51 +51,35 @@ public class SetDecision extends Decision<SetVar> {
 
     @Override
     public Integer getDecisionValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void apply() throws ContradictionException {
-        if (branch == 1) {
-            operator.apply(var, value, this);
-        } else if (branch == 2) {
-            operator.unapply(var, value, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Instantiate this decision with the parameters
-     *
-     * @param v     a variable
-     * @param value a value
-     */
     public void set(SetVar v, int value, DecisionOperator<SetVar> operator) {
-        super.set(v);
-        this.var = v;
-        this.value = value;
-        this.operator = operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public void reverse() {
-        this.operator = operator.opposite();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void free() {
-        poolManager.returnE(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the current decision operator
-     */
     public DecisionOperator<SetVar> getDecOp() {
-        return operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s%s %s %s", (branch < 2 ? "" : "!"), var.getName(), operator.toString(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

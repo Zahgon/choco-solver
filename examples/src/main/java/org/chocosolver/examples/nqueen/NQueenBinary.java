@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,10 +11,8 @@ package org.chocosolver.examples.nqueen;
 
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.constraints.Constraint;
-
 import java.util.HashSet;
 import java.util.stream.IntStream;
-
 import static org.chocosolver.solver.search.strategy.Search.inputOrderLBSearch;
 
 /**
@@ -29,32 +27,20 @@ public class NQueenBinary extends AbstractNQueen {
 
     @Override
     public void buildModel() {
-        model = new Model("NQueen");
-        vars = model.intVarArray("Q", n, 1, n);
-        IntStream.range(0, n-1).forEach(i ->
-                IntStream.range(i+1, n).forEach(j ->{
-                    model.arithm(vars[i], "!=", vars[j]).post();
-                    model.arithm(vars[i], "!=", vars[j], "-", j - i).post();
-                    model.arithm(vars[i], "!=", vars[j], "+", j - i).post();
-                })
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     @Override
     public void configureSearch() {
-    	model.getSolver().setSearch(inputOrderLBSearch(vars));
-        // model.getSolver().showSolutions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().findAllSolutions();
-        model.getSolver().printShortStatistics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new NQueenBinary().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

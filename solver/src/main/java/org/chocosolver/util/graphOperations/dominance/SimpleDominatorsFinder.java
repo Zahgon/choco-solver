@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,7 +21,6 @@ public class SimpleDominatorsFinder extends AbstractLengauerTarjanDominatorsFind
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Object that finds dominators of the given flow graph g(s)
      * It uses the simple LT algorithm which runs in O(m.log(n))
@@ -33,34 +32,15 @@ public class SimpleDominatorsFinder extends AbstractLengauerTarjanDominatorsFind
     //***********************************************************************************
     // link-eval
     //***********************************************************************************
-
     protected void link(int v, int w) {
-        ancestor[w] = v;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected int eval(int v) {
-        if (ancestor[v] == -1) {
-            return v;
-        } else {
-            compress(v);
-            return label[v];
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void compress(int v) {
-        int k = v;
-        list.clear();
-        while (ancestor[ancestor[k]] != -1) {
-            list.add(k);
-            k = ancestor[k];
-        }
-        for (k = list.size() - 1; k >= 0; k--) {
-            v = list.get(k);
-            if (semi[label[ancestor[v]]] < semi[label[v]]) {
-                label[v] = label[ancestor[v]];
-            }
-            ancestor[v] = ancestor[ancestor[v]];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,17 +24,19 @@ public class DirectedGraph implements IGraph {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private ISet[] successors;
+
     private ISet[] predecessors;
+
     private ISet nodes;
+
     private int n;
+
     private SetType type;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates an empty graph.
      * Allocates memory for n nodes (but they should then be added explicitly,
@@ -43,7 +45,7 @@ public class DirectedGraph implements IGraph {
      * @param n        maximum number of nodes
      * @param type     data structure to use for representing node successors and predecessors
      * @param allNodes true iff all nodes must always remain present in the graph.
-	 *                 i.e. The node set is fixed to [0,n-1] and will never change
+     *                 i.e. The node set is fixed to [0,n-1] and will never change
      */
     public DirectedGraph(int n, SetType type, boolean allNodes) {
         this.type = type;
@@ -55,7 +57,7 @@ public class DirectedGraph implements IGraph {
             successors[i] = SetFactory.makeSet(type, 0);
         }
         if (allNodes) {
-            this.nodes = SetFactory.makeConstantSet(0,n-1);
+            this.nodes = SetFactory.makeConstantSet(0, n - 1);
         } else {
             this.nodes = SetFactory.makeBitSet(0);
         }
@@ -81,7 +83,7 @@ public class DirectedGraph implements IGraph {
             successors[i] = SetFactory.makeStoredSet(type, 0, model);
         }
         if (allNodes) {
-            this.nodes = SetFactory.makeConstantSet(0,n-1);
+            this.nodes = SetFactory.makeConstantSet(0, n - 1);
         } else {
             this.nodes = SetFactory.makeStoredSet(SetType.BITSET, 0, model);
         }
@@ -90,145 +92,72 @@ public class DirectedGraph implements IGraph {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("nodes : \n").append(nodes).append("\n");
-        sb.append("successors : \n");
-        for (int i : nodes) {
-            sb.append(i).append(" -> {");
-            for (int j : successors[i]) {
-                sb.append(j).append(" ");
-            }
-            sb.append("}\n");
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNbMaxNodes() {
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ISet getNodes() {
-        return nodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SetType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addNode(int x) {
-        return !nodes.contains(x) && nodes.add(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeNode(int x) {
-        if (nodes.remove(x)) {
-            ISetIterator iter = successors[x].iterator();
-            while (iter.hasNext()) {
-                predecessors[iter.nextInt()].remove(x);
-            }
-            successors[x].clear();
-            iter = predecessors[x].iterator();
-            while (iter.hasNext()) {
-                successors[iter.nextInt()].remove(x);
-            }
-            predecessors[x].clear();
-            return true;
-        }
-        assert (predecessors[x].size() == 0) : "incoherent directed graph";
-        assert (successors[x].size() == 0) : "incoherent directed graph";
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * remove arc (from,to) from the graph
-     *
-     * @param from a node index
-     * @param to   a node index
-     * @return true iff arc (from,to) was in the graph
-     */
     public boolean removeArc(int from, int to) {
-        if (successors[from].contains(to)) {
-            assert (predecessors[to].contains(from)) : "incoherent directed graph";
-            return successors[from].remove(to) | predecessors[to].remove(from);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Test whether arc (from,to) exists or not in the graph
-     *
-     * @param from a node index
-     * @param to   a node index
-     * @return true iff arc (from,to) exists in the graph
-     */
     public boolean arcExists(int from, int to) {
-        if (successors[from].contains(to)) {
-            assert (predecessors[to].contains(from)) : "incoherent directed graph";
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isArcOrEdge(int from, int to) {
-        return arcExists(from, to);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDirected() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * add arc (from,to) to the graph
-     *
-     * @param from a node index
-     * @param to   a node index
-     * @return true iff arc (from,to) was not already in the graph
-     */
     public boolean addArc(int from, int to) {
-        addNode(from);
-        addNode(to);
-        if (!successors[from].contains(to)) {
-            assert (!predecessors[to].contains(from)) : "incoherent directed graph";
-            return successors[from].add(to) & predecessors[to].add(from);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get successors of node x
-     *
-     * @param x node index
-     * @return successors of x
-     */
     public ISet getSuccOf(int x) {
-        return successors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ISet getSuccOrNeighOf(int x) {
-        return successors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get predecessors of node x
-     *
-     * @param x node index
-     * @return predecessors of x
-     */
     public ISet getPredOf(int x) {
-        return predecessors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ISet getPredOrNeighOf(int x) {
-        return predecessors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

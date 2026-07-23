@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -77,78 +77,15 @@ public class PropElement extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-		index.updateBounds(offset, values.length - 1 + offset, this);
-		fidx.clear();
-		pVals.clear();
-		int iub = index.getUB();
-		for (int i = index.getLB(); i <= iub; i = index.nextValue(i)) {
-			int value = values[i - offset];
-			if (result.contains(value)){
-				pVals.add(value);
-			}else{
-				fidx.add(i);
-			}
-		}
-		result.removeAllValuesBut(pVals,this);
-		if (!fidx.isEmpty()) {
-			index.removeValues(fidx, this);
-		}
-		if (result.isInstantiated() && index.hasEnumeratedDomain() && !index.isInstantiated()) {
-			setPassive();
-		}
-	}
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public ESat isEntailed() {
-        if (index.getUB() < offset || index.getLB() >= offset + values.length) {
-            return ESat.FALSE;
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.eval(result.contains(values[index.getValue() - offset]));
-        } else if(result.isInstantiated()){
-            int val = result.getValue();
-            boolean foundVal = false;
-            boolean foundOther = false;
-            for(int i:index){
-                if(i>=offset && i<values.length + offset && values[i-offset] == val){
-                    foundVal = true;
-                    if(foundOther)break;
-                }else{
-                    foundOther = true;
-                    if(foundVal)break;
-                }
-            }
-            if(foundVal){
-                if(foundOther){
-                    return ESat.UNDEFINED;
-                }else{
-                    return ESat.TRUE;
-                }
-            }else{
-                return ESat.FALSE;
-            }
-        } else {
-            for(int i:index){
-                if(i>=offset && i<values.length + offset && result.contains(values[i-offset])){
-                    return ESat.UNDEFINED;
-                }
-            }
-            return ESat.FALSE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("element(").append(this.result).append(" = ");
-        sb.append(" <");
-        int i = 0;
-        for (; i < Math.min(this.values.length - 1, 5); i++) {
-            sb.append(this.values[i]).append(", ");
-        }
-        if (i == 5 && this.values.length - 1 > 5) sb.append("..., ");
-        sb.append(this.values[values.length - 1]);
-        sb.append("> [").append(this.index).append("])");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

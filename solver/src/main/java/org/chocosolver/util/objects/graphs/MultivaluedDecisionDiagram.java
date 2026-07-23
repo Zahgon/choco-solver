@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import gnu.trove.list.array.TIntArrayList;
 import gnu.trove.map.hash.TIntIntHashMap;
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -22,7 +21,7 @@ import java.util.Arrays;
  * <p>
  * Created by cprudhom on 30/10/14.
  */
-public class MultivaluedDecisionDiagram  {
+public class MultivaluedDecisionDiagram {
 
     /**
      * The terminal node. An extreme (likely unused) value is set
@@ -38,10 +37,12 @@ public class MultivaluedDecisionDiagram  {
      * Store the number of variables
      */
     private final int nbLayers;
+
     /**
      * Initial domain size
      */
     private final int[] sizes;
+
     /**
      * Initial domain offset
      */
@@ -58,15 +59,23 @@ public class MultivaluedDecisionDiagram  {
     private int nextFreeCell;
 
     private final boolean compactOnce;
+
     private final boolean sortTuples;
 
     // TEMPORARY DATA STRUCTURE, PREFIX WITH "_", CLEARED AFTER USAGE
-    private TIntIntHashMap _nodesToRemove; // store the nodes to remove and the size of each node
-    private ArrayList<int[]>[][] _identicalNodes; // store child nodes of a node
-    private TIntArrayList[][] _nodeId; // store node id per layer and nb of mdds
-    private int _removedCells; // define the number of cells erased by the compaction
-    private int[] _pos;
+    // store the nodes to remove and the size of each node
+    private TIntIntHashMap _nodesToRemove;
 
+    // store child nodes of a node
+    private ArrayList<int[]>[][] _identicalNodes;
+
+    // store node id per layer and nb of mdds
+    private TIntArrayList[][] _nodeId;
+
+    // define the number of cells erased by the compaction
+    private int _removedCells;
+
+    private int[] _pos;
 
     private static int[][] flattenDomain(IntVar[] VARIABLES) {
         int[][] FLATDOM = new int[VARIABLES.length][];
@@ -149,7 +158,7 @@ public class MultivaluedDecisionDiagram  {
      * @param TRANSITIONS      list of transitions
      */
     public MultivaluedDecisionDiagram(IntVar[] VARIABLES, int[][] TRANSITIONS) {
-        int[][]FLATDOM = flattenDomain(VARIABLES);
+        int[][] FLATDOM = flattenDomain(VARIABLES);
         this.nbLayers = FLATDOM.length;
         this.offsets = new int[nbLayers];
         this.sizes = new int[nbLayers];
@@ -171,66 +180,24 @@ public class MultivaluedDecisionDiagram  {
     private void init(Tuples TUPLES) {
         nextFreeCell = sizes[0];
         _pos = new int[nbLayers];
-
         _nodesToRemove = new TIntIntHashMap(16, .5f, -1, -1);
         _identicalNodes = new ArrayList[nbLayers][];
         _nodeId = new TIntArrayList[nbLayers][];
-
         // Then add tuples
         if (TUPLES.nbTuples() > 0) {
-            if (addTuples(TUPLES) && compactOnce) { // compact at the end, or not
+            if (addTuples(TUPLES) && compactOnce) {
+                // compact at the end, or not
                 compact();
             }
         }
     }
 
-    /**
-     * Add all tuples within the MDD
-     *
-     * @param TUPLES tuples to add
-     */
     public boolean addTuples(Tuples TUPLES) {
-        if (sortTuples) TUPLES.sort();
-        boolean atLeastOne = false;
-        for (int t = 0; t < TUPLES.nbTuples(); t++) {
-            atLeastOne |= addTuple(TUPLES.get(t));
-        }
-        return atLeastOne;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a tuple to the MDD
-     *
-     * @param TUPLE tuple to add
-     */
     public boolean addTuple(int[] TUPLE) {
-        for (int i = 0; i < nbLayers; i++) {
-            // if the tuple is out of declared domain
-            if(TUPLE[i] < offsets[i] || TUPLE[i] >= offsets[i] + sizes[i]){
-                return false;
-            }
-            // get the position of the value relatively to the offset of each variable
-            _pos[i] = TUPLE[i] - offsets[i];
-        }
-        int p = 0;
-        for (int i = 0; i < nbLayers; i++) {
-            p += _pos[i];
-            ensureCapacity(p + sizes[i]);
-            if (mdd[p] == EMPTY) {
-                if (i + 1 == nbLayers) { // if this is the last variable => terminal node
-                    mdd[p] = TERMINAL;
-                } else { // otherwise, create an edge to a new location, stated by nextFreeCell
-                    p = mdd[p] = nextFreeCell;
-                    nextFreeCell += sizes[i + 1];
-                }
-            } else { // if the child already exists
-                p = mdd[p];
-            }
-        }
-        if (!compactOnce) { // compact during the addition or not
-            compact();
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -239,7 +206,7 @@ public class MultivaluedDecisionDiagram  {
         _pos = new int[nbLayers];
         Arrays.sort(TRANSITIONS, (t1, t2) -> {
             int d = t1[0] - t2[0];
-            if(d == 0){
+            if (d == 0) {
                 return t1[2] - t2[2];
             }
             return d;
@@ -247,7 +214,6 @@ public class MultivaluedDecisionDiagram  {
         _nodesToRemove = new TIntIntHashMap(16, .5f, -1, -1);
         _identicalNodes = new ArrayList[nbLayers][];
         _nodeId = new TIntArrayList[nbLayers][];
-
         // Then add tuples
         // 0 is the root node
         // -1 is the target node
@@ -259,48 +225,52 @@ public class MultivaluedDecisionDiagram  {
             int f = TRANSITIONS[t][0];
             int v = TRANSITIONS[t][1];
             int d = TRANSITIONS[t][2];
-            if(f == 0){
-                if(v < offsets[f] || v >= offsets[f] + sizes[f]){
+            if (f == 0) {
+                if (v < offsets[f] || v >= offsets[f] + sizes[f]) {
                     continue;
                 }
                 int p = v - offsets[f];
                 ensureCapacity(p + sizes[f]);
                 assert mdd[p] == EMPTY;
-                if (d == -1) { // if this is the last variable => terminal node
+                if (d == -1) {
+                    // if this is the last variable => terminal node
                     mdd[p] = TERMINAL;
-                } else { // otherwise, create an edge to a new location, stated by nextFreeCell
-                    if(!node.containsKey(d)) {
+                } else {
+                    // otherwise, create an edge to a new location, stated by nextFreeCell
+                    if (!node.containsKey(d)) {
                         mdd[p] = nextFreeCell;
                         pf = f + 1;
                         node.putIfAbsent(d, f + 1);
                         posi.putIfAbsent(d, nextFreeCell);
                         nextFreeCell += sizes[f + 1];
-                    }else{
+                    } else {
                         mdd[p] = posi.get(d);
                     }
                 }
-            }else{
+            } else {
                 int _f = node.get(f);
-                if(v < offsets[_f] || v >= offsets[_f] + sizes[_f]){
+                if (v < offsets[_f] || v >= offsets[_f] + sizes[_f]) {
                     continue;
                 }
                 int p = posi.get(f) + v - offsets[_f];
-                if(pf!=_f){
-//                    detectIsomorphism(0, pf);
-//                    deleteIsomorphism();
+                if (pf != _f) {
+                    //                    detectIsomorphism(0, pf);
+                    //                    deleteIsomorphism();
                     pf = f;
                 }
                 ensureCapacity(p + sizes[_f]);
                 if (mdd[p] == EMPTY) {
-                    if (d == -1) { // if this is the last variable => terminal node
+                    if (d == -1) {
+                        // if this is the last variable => terminal node
                         mdd[p] = TERMINAL;
-                    } else { // otherwise, create an edge to a new location, stated by nextFreeCell
-                        if(!node.containsKey(d)) {
+                    } else {
+                        // otherwise, create an edge to a new location, stated by nextFreeCell
+                        if (!node.containsKey(d)) {
                             mdd[p] = nextFreeCell;
                             node.putIfAbsent(d, _f + 1);
                             posi.putIfAbsent(d, nextFreeCell);
                             nextFreeCell += sizes[_f + 1];
-                        }else{
+                        } else {
                             mdd[p] = posi.get(d);
                         }
                     }
@@ -309,7 +279,6 @@ public class MultivaluedDecisionDiagram  {
         }
         compact();
     }
-
 
     /**
      * Ensure all data structure are correctly sized.
@@ -324,15 +293,13 @@ public class MultivaluedDecisionDiagram  {
         }
     }
 
-
     /**
      * Compact the MDD by removing equivalent branches
      */
     @SuppressWarnings("unchecked")
     private void compact() {
-        long card = Arrays.stream(sizes).mapToLong(i -> (long)i)
-                .reduce((a,b) -> a * b).getAsLong();
-        if(card <= 2_000_000) {
+        long card = Arrays.stream(sizes).mapToLong(i -> (long) i).reduce((a, b) -> a * b).getAsLong();
+        if (card <= 2_000_000) {
             _nodesToRemove.clear();
             for (int i = 0; i < nbLayers; i++) {
                 _identicalNodes[i] = new ArrayList[sizes[i]];
@@ -355,14 +322,17 @@ public class MultivaluedDecisionDiagram  {
         int[] nodeChild = new int[sizes[layer]];
         int nbChild = -1;
         for (int i = 0; i < sizes[layer]; i++) {
-            switch (mdd[node + i]) {
-                case EMPTY: // nothing to be done
+            switch(mdd[node + i]) {
+                case // nothing to be done
+                EMPTY:
                     break;
-                case TERMINAL: // a terminal node
+                case // a terminal node
+                TERMINAL:
                     nbChild++;
                     nodeChild[i] = TERMINAL;
                     break;
-                default: // a non terminal node
+                default:
+                    // a non terminal node
                     nbChild++;
                     mdd[node + i] = nodeChild[i] = detectIsomorphism(mdd[node + i], layer + 1);
                     break;
@@ -379,7 +349,8 @@ public class MultivaluedDecisionDiagram  {
         } else {
             for (int j = _identicalNodes[layer][nbChild].size() - 1; j >= 0; j--) {
                 int[] currentNode = _identicalNodes[layer][nbChild].get(j);
-                boolean found = _nodeId[layer][nbChild].get(j) != node;  // deal with previously analyzed nodes
+                // deal with previously analyzed nodes
+                boolean found = _nodeId[layer][nbChild].get(j) != node;
                 known |= !found;
                 if (found && Arrays.equals(currentNode, nodeChild)) {
                     int insert = _nodesToRemove.put(node, sizes[layer]);
@@ -394,7 +365,6 @@ public class MultivaluedDecisionDiagram  {
             _nodeId[layer][nbChild].add(node);
             _identicalNodes[layer][nbChild].add(nodeChild);
         }
-
         return node;
     }
 
@@ -403,7 +373,6 @@ public class MultivaluedDecisionDiagram  {
      */
     private void deleteIsomorphism() {
         int[] compacted = new int[nextFreeCell - _removedCells];
-
         int[] nodes = new int[_nodesToRemove.size() + 1];
         int[] gains = new int[_nodesToRemove.size() + 1];
         int idx = 1;
@@ -428,7 +397,6 @@ public class MultivaluedDecisionDiagram  {
                 idx++;
             }
             System.arraycopy(mdd, nodes[idx - 1] + gain, compacted, from, compacted.length - from);
-
             for (int i = 0; i < compacted.length; i++) {
                 if (compacted[i] > EMPTY) {
                     compacted[i] -= gains[searchClosest(nodes, compacted[i])];
@@ -440,81 +408,26 @@ public class MultivaluedDecisionDiagram  {
     }
 
     protected int searchClosest(int[] a, int key) {
-        int low = 0;
-        int high = a.length - 1;
-        int mid = (low + high) >> 1;
-
-        while (low + 1 < high) {
-            if (a[mid] > key) {
-                high = mid;
-            } else {
-                low = mid;
-            }
-            mid = (low + high) >> 1;
-        }
-        if (a[high] <= key) {
-            return high;
-        } else {
-            return low;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the diagram (not a copy) of the MDD
-     */
     public int[] getDiagram() {
-        return mdd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the initial domain size of the variable in layer
-     *
-     * @param layer index of the variable
-     * @return original domain size
-     */
     public int getNodeSize(int layer) {
-        return sizes[layer];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the initial LB of the variable in layer
-     *
-     * @param layer index of the variable
-     * @return original offset
-     */
     public int getOffset(int layer) {
-        return offsets[layer];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the edge valued in the k^th cell of the diagram
-     *
-     * @param k index of the cell
-     */
     public int getEdge(int k) {
-        return mdd[k];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return true is PATH has a support in the mdd
-     *
-     * @param PATH array of value
-     * @return true if PATH is valid
-     */
     public boolean exists(int... PATH) {
-        if (PATH.length == nbLayers) {
-            int p = 0;
-            for (int i = 0; i < nbLayers; i++) {
-                p += PATH[i] - offsets[i];
-                if (p >= mdd.length || mdd[p] == EMPTY) {
-                    return false;
-                } else if (i + 1 == nbLayers) { // if this is the last variable => terminal node
-                    return mdd[p] == TERMINAL;
-                } else {
-                    p = mdd[p];
-                }
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.trace;
 
 import gnu.trove.stack.TIntStack;
 import gnu.trove.stack.array.TIntArrayStack;
-
 import org.chocosolver.solver.Solver;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.search.loop.monitors.IMonitorContradiction;
@@ -24,7 +23,6 @@ import org.chocosolver.solver.search.strategy.decision.DecisionPath;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.Variable;
 import org.chocosolver.util.iterators.DisposableRangeIterator;
-
 import java.io.Closeable;
 import java.io.IOException;
 
@@ -35,37 +33,43 @@ import java.io.IOException;
  * @author Charles Prud'homme
  * @since 3.3.2
  */
-public abstract class SearchViz implements IMonitorDownBranch, IMonitorUpBranch,
-        IMonitorSolution, IMonitorContradiction, IMonitorRestart, Closeable {
+public abstract class SearchViz implements IMonitorDownBranch, IMonitorUpBranch, IMonitorSolution, IMonitorContradiction, IMonitorRestart, Closeable {
 
     /**
      * Reference to the model
      */
     protected Solver mSolver;
+
     /**
      * Stacks of 'Parent Id'  used when backtrack
      */
     private TIntStack pid_stack = new TIntArrayStack();
+
     /**
      * Stacks of 'Alternative' used when backtrack
      */
     private TIntStack alt_stack = new TIntArrayStack();
+
     /**
      * Stacks of current node, to deal with jumps
      */
     private TIntStack last_stack = new TIntArrayStack();
+
     /**
      * Node count: different from measures.getNodeCount() as we count failure nodes as well
      */
     private int nc = 0;
+
     /**
      * restart id
      */
     private int rid;
+
     /**
      * last node index sent
      */
     private int last;
+
     /**
      * Is connection alive
      */
@@ -80,13 +84,10 @@ public abstract class SearchViz implements IMonitorDownBranch, IMonitorUpBranch,
      * Format for solution output
      */
     private IMessage solutionMessage = new IMessage() {
+
         @Override
         public String print() {
-            StringBuilder s = new StringBuilder(32);
-            for (Variable v : mSolver.getModel().getVars()) {
-                s.append(v).append(' ');
-            }
-            return s.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -95,33 +96,10 @@ public abstract class SearchViz implements IMonitorDownBranch, IMonitorUpBranch,
      * "{ "domains": {"VarA": "1..10, 12, 14..19", "VarB": "4"} }"
      */
     private IMessage domainMessage = new IMessage() {
+
         @Override
         public String print() {
-            StringBuilder s = new StringBuilder(32);
-            s.append("{\"domains\":{");
-            for (Variable v : mSolver.getModel().getVars()) {
-                if ((v.getTypeAndKind() & Variable.INT) > 0) {
-                    s.append("\"").append(v.getName()).append("\":\"");
-                    IntVar iv = (IntVar) v;
-                    DisposableRangeIterator rit = iv.getRangeIterator(true);
-                    while (rit.hasNext()) {
-                        int from = rit.min();
-                        int to = rit.max();
-                        s.append(from);
-                        if(from < to){
-                            s.append("..").append(to);
-                        }
-                        s.append(',');
-                        rit.next();
-                    }
-                    rit.dispose();
-                }
-                s.setLength(s.length() - 1);
-                s.append("\",");
-            }
-            s.setLength(s.length() - 1);
-            s.append("}}");
-            return s.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -136,11 +114,13 @@ public abstract class SearchViz implements IMonitorDownBranch, IMonitorUpBranch,
     public SearchViz(Solver aSolver, boolean sendDomain) {
         this.mSolver = aSolver;
         this.sendDomain = sendDomain;
-        if(connected = connect(mSolver.getModel().getName())) {
+        if (connected = connect(mSolver.getModel().getName())) {
             mSolver.plugMonitor(this);
         }
-        alt_stack.push(-1); // -1 is alt for the root node
-        pid_stack.push(-1); // -1 is pid for the root node
+        // -1 is alt for the root node
+        alt_stack.push(-1);
+        // -1 is pid for the root node
+        pid_stack.push(-1);
         last_stack.push(-1);
     }
 
@@ -156,72 +136,34 @@ public abstract class SearchViz implements IMonitorDownBranch, IMonitorUpBranch,
 
     protected abstract void sendRestart(int rid);
 
-    /**
-     * Close connection to <a href="https://github.com/cp-profiler/cp-profiler">cp-profiler</a>.
-     */
     @Override
     public final void close() throws IOException {
-        disconnect();
-        mSolver.unplugMonitor(this);
-        connected = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void beforeDownBranch(boolean left) {
-        if (left) {
-            DecisionPath dp = mSolver.getDecisionPath();
-            int last = dp.size() - 1;
-            if (last > 0) {
-                String pdec;
-                pdec = pretty(dp.getDecision(last - 1));
-                Decision dec = dp.getLastDecision();
-                int ari = dec.getArity();
-                sendNode(nc, pid_stack.peek(), alt_stack.pop(), ari, rid, pdec,
-                        sendDomain? domainMessage.print():"");
-                for (int i = 0; i < ari; i++) {
-                    pid_stack.push(nc); // each child will have the same pid
-                }
-                nc++;
-                alt_stack.push(0);
-                last_stack.push(nc - 1);
-            }
-        } else {
-            nc++;
-            alt_stack.push(1);
-            last_stack.push(last);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void beforeUpBranch() {
-        last = last_stack.pop();
-        while (pid_stack.peek() != last) {
-            pid_stack.pop();
-        }
-        pid_stack.pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void onSolution() {
-        String dec = pretty(mSolver.getDecisionPath().getLastDecision());
-        sendSolution(nc, pid_stack.peek(), alt_stack.pop(), 0, rid, dec, solutionMessage.print());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void onContradiction(ContradictionException cex) {
-        String dec = pretty(mSolver.getDecisionPath().getLastDecision());
-        sendFailure(nc, pid_stack.peek(), alt_stack.pop(), 0, rid, dec, cex.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void afterRestart() {
-        sendRestart(++rid);
-        pid_stack.clear();
-        alt_stack.clear();
-        alt_stack.push(-1); // -1 is alt for the root node
-        pid_stack.push(-1); // -1 is pid for the root node
-        last_stack.push(-1);
-        nc = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String pretty(Decision dec) {

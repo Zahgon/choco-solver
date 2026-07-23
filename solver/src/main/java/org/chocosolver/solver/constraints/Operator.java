@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,9 +19,17 @@ import gnu.trove.map.hash.THashMap;
  */
 public enum Operator {
 
-    NONE(), EQ(), LT(), GT(), NQ(), LE(), GE(), PL(), MN();
+    NONE,
+    EQ,
+    LT,
+    GT,
+    NQ,
+    LE,
+    GE,
+    PL,
+    MN;
 
-	private static THashMap<String, Operator> operators = new THashMap<>();
+    private static THashMap<String, Operator> operators = new THashMap<>();
 
     static {
         operators.put("@", Operator.NONE);
@@ -35,50 +43,20 @@ public enum Operator {
         operators.put("-", Operator.MN);
     }
 
-	public static Operator get(String name) {
-        return operators.get(name);
-	}
+    public static Operator get(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		switch (this){
-			case LT:return "<";
-			case GT:return ">";
-			case LE:return "<=";
-			case GE:return ">=";
-			case NQ:return "!=";
-			case EQ:return "=";
-			case PL:return "+";
-			case MN:return "-";
-			default:throw new UnsupportedOperationException();
-		}
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Flips the direction of an inequality
-	 * @param operator op to flip
-	 */
-	public static String getFlip(String operator) {
-		switch (get(operator)){
-			case LT:return ">";
-			case GT:return "<";
-			case LE:return ">=";
-			case GE:return "<=";
-			default:return operator;
-		}
-	}
+    public static String getFlip(String operator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Operator getOpposite(Operator operator) {
-		switch (operator){
-			case LT:return GE;
-			case GT:return LE;
-			case LE:return GT;
-			case GE:return LT;
-			case NQ:return EQ;
-			case EQ:return NQ;
-			case PL:return MN;
-			case MN:return PL;
-			default:throw new UnsupportedOperationException();
-		}
-	}
+    public static Operator getOpposite(Operator operator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

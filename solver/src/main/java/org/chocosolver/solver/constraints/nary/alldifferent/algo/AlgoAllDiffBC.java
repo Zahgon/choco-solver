@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,15 +13,20 @@ import org.chocosolver.solver.constraints.Propagator;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.sort.ArraySort;
-
 import java.util.Comparator;
 import org.chocosolver.util.tools.MathUtils;
 
 public class AlgoAllDiffBC {
 
-    private int[] t; // Tree links
-    private int[] d; // Diffs between critical capacities
-    private int[] h; // Hall interval links
+    // Tree links
+    private int[] t;
+
+    // Diffs between critical capacities
+    private int[] d;
+
+    // Hall interval links
+    private int[] h;
+
     private int[] bounds;
 
     private int nbBounds;
@@ -29,6 +34,7 @@ public class AlgoAllDiffBC {
     private Interval[] intervals, minsorted, maxsorted;
 
     private Propagator aCause;
+
     private IntVar[] vars;
 
     private ArraySort<Interval> sorter;
@@ -38,55 +44,33 @@ public class AlgoAllDiffBC {
     }
 
     public void reset(IntVar[] variables) {
-        this.vars = variables;
-        int n = vars.length;
-        if (intervals == null || intervals.length < n) {
-            t = new int[2 * n + 2];
-            d = new int[2 * n + 2];
-            h = new int[2 * n + 2];
-            bounds = new int[2 * n + 2];
-            intervals = new Interval[n];
-            minsorted = new Interval[n];
-            maxsorted = new Interval[n];
-            for (int i = 0; i < n; i++) {
-                intervals[i] = new Interval();
-            }
-            sorter = new ArraySort<>(n, true, false);
-        }
-        for (int i = 0; i < n; i++) {
-            Interval interval = intervals[i];
-            interval.var = vars[i];
-            minsorted[i] = interval;
-            maxsorted[i] = interval;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //****************************************************************************************************************//
     //****************************************************************************************************************//
     //****************************************************************************************************************//
-
     private enum SORT implements Comparator<Interval> {
+
         MAX {
+
             @Override
             public final int compare(Interval o1, Interval o2) {
-                return MathUtils.safeSubstract(o1.ub, o2.ub);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        MIN {
+        }
+        , MIN {
+
             @Override
             public final int compare(Interval o1, Interval o2) {
-                return MathUtils.safeSubstract(o1.lb,o2.lb);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },;
+        }
+
     }
 
     public void filter() throws ContradictionException {
-        boolean again;
-        do {
-            sortIt();
-            again = filterLower();
-            again |= filterUpper();
-        } while (again);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void sortIt() {
@@ -164,7 +148,6 @@ public class AlgoAllDiffBC {
             int y = maxsorted[i].maxrank;
             int z = pathmax(t, x + 1);
             int j = t[z];
-
             if (--d[z] == 0) {
                 t[z] = z + 1;
                 z = pathmax(t, t[z]);
@@ -178,7 +161,8 @@ public class AlgoAllDiffBC {
                 int w = pathmax(h, h[x]);
                 if (maxsorted[i].var.updateLowerBound(bounds[w], aCause)) {
                     filter = true;
-                    maxsorted[i].lb = maxsorted[i].var.getLB();//bounds[w];
+                    //bounds[w];
+                    maxsorted[i].lb = maxsorted[i].var.getLB();
                 }
                 pathset(h, x, w, w);
             }
@@ -214,7 +198,8 @@ public class AlgoAllDiffBC {
                 int w = pathmin(h, h[x]);
                 if (minsorted[i].var.updateUpperBound(bounds[w] - 1, aCause)) {
                     filter = true;
-                    minsorted[i].ub = minsorted[i].var.getUB();//bounds[w] - 1;
+                    //bounds[w] - 1;
+                    minsorted[i].ub = minsorted[i].var.getUB();
                 }
                 pathset(h, x, w, w);
             }
@@ -226,9 +211,12 @@ public class AlgoAllDiffBC {
         return filter;
     }
 
-    private static class Interval  {
+    private static class Interval {
+
         private int minrank, maxrank;
+
         private IntVar var;
+
         private int lb, ub;
     }
 }

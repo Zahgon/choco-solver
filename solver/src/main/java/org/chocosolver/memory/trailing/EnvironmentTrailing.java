@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.memory.trailing;
-
 
 import org.chocosolver.memory.*;
 import org.chocosolver.memory.structure.IOperation;
@@ -42,13 +41,18 @@ public class EnvironmentTrailing extends AbstractEnvironment {
 
     //Contains all the {@link IStorage} trails for
     // storing different kinds of data.
-
     private IStoredIntTrail intTrail;
+
     private IStoredBoolTrail boolTrail;
+
     private IStoredLongTrail longTrail;
+
     private IStoredDoubleTrail doubleTrail;
+
     private IOperationTrail operationTrail;
+
     private StoredIntVectorTrail intVectorTrail;
+
     private StoredDoubleVectorTrail doubleVectorTrail;
 
     /**
@@ -56,240 +60,130 @@ public class EnvironmentTrailing extends AbstractEnvironment {
      * storing different kinds of data.
      */
     private IStorage[] trails = new IStorage[0];
+
     private int trailSize = 0;
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void worldPush() {
-        timestamp++;
-        //code optim.: replace loop by enumeration
-        final int wi = currentWorld + 1;
-        for (int i = 0; i < trailSize; i++) {
-            trails[i].worldPush(wi);
-        }
-        currentWorld++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void worldPop() {
-        timestamp++;
-        //code optim.: replace loop by enumeration
-        final int wi = currentWorld;
-        for (int i = trailSize - 1; i >= 0; i--) {
-            trails[i].worldPop(wi);
-        }
-        currentWorld--;
-        assert currentWorld>=0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void worldCommit() {
-        //code optim.: replace loop by enumeration;
-        if (currentWorld == 0) {
-            throw new IllegalStateException("Commit in world 0?");
-        }
-        final int wi = currentWorld;
-        for (int i = trailSize - 1; i >= 0; i--) {
-            trails[i].worldCommit(wi);
-        }
-        currentWorld--;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateInt makeInt() {
-        return makeInt(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateInt makeInt(final int initialValue) {
-        return new StoredInt(this, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateBool makeBool(final boolean initialValue) {
-        return new StoredBool(this, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateIntVector makeIntVector(final int size, final int initialValue) {
-        return new StoredIntVector(this, size, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateDoubleVector makeDoubleVector(final int size, final double initialValue) {
-        return new StoredDoubleVector(this, size, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateDouble makeFloat() {
-        return makeFloat(Double.NaN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateDouble makeFloat(final double initialValue) {
-        return new StoredDouble(this, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateLong makeLong() {
-        return makeLong(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public IStateLong makeLong(final long init) {
-        return new StoredLong(this, init);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    private void increaseTrail() {// TODO check resizing
+    private void increaseTrail() {
+        // TODO check resizing
         IStorage[] tmp = trails;
         trails = new IStorage[tmp.length + 1];
         System.arraycopy(tmp, 0, trails, 0, tmp.length);
     }
 
-    public void setIntTrail(IStoredIntTrail itrail){
-        if(intTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = intTrail = itrail;
-        }else{
-            throw new UnsupportedOperationException("A trail has already been declared.");
-        }
+    public void setIntTrail(IStoredIntTrail itrail) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IStoredIntTrail getIntTrail() {
-        if (intTrail == null) {
-            setIntTrail(new StoredIntTrail(NBUPATES, NBWORLDS, LOADFACTOR));
-        }
-        return intTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    public void setLongTrail(IStoredLongTrail ltrail){
-        if(longTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = longTrail = ltrail;
-        }else{
-            throw new UnsupportedOperationException("A trail has already been declared.");
-        }
+    public void setLongTrail(IStoredLongTrail ltrail) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IStoredLongTrail getLongTrail() {
-        if (longTrail == null) {
-            setLongTrail(new StoredLongTrail(NBUPATES, NBWORLDS, LOADFACTOR));
-        }
-        return longTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setBoolTrail(IStoredBoolTrail btrail){
-        if(boolTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = boolTrail = btrail;
-        }else{
-            throw new UnsupportedOperationException("A trail has already been declared.");
-        }
+    public void setBoolTrail(IStoredBoolTrail btrail) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IStoredBoolTrail getBoolTrail() {
-        if (boolTrail == null) {
-            setBoolTrail(new StoredBoolTrail(NBUPATES, NBWORLDS, LOADFACTOR));
-        }
-        return boolTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDoubleTrail(IStoredDoubleTrail dtrail){
-        if(doubleTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = doubleTrail = dtrail;
-        }else{
-            throw new UnsupportedOperationException("A trail has already been declared.");
-        }
+    public void setDoubleTrail(IStoredDoubleTrail dtrail) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IStoredDoubleTrail getDoubleTrail() {
-        if (doubleTrail == null) {
-            setDoubleTrail(new StoredDoubleTrail(NBUPATES, NBWORLDS, LOADFACTOR));
-        }
-        return doubleTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setOperationTrail(IOperationTrail otrail){
-        if(operationTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = operationTrail = otrail;
-        }else{
-            throw new UnsupportedOperationException("A trail has already been declared.");
-        }
+    public void setOperationTrail(IOperationTrail otrail) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IOperationTrail getOperationTrail() {
-        if (operationTrail == null) {
-            setOperationTrail(new OperationTrail(NBUPATES, NBWORLDS, LOADFACTOR));
-        }
-        return operationTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // SPECIFIC DATA STRUCTURES                                                                                       //
     // NOTE: this data structures should not be used...
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     public StoredIntVectorTrail getIntVectorTrail() {
-        if (intVectorTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = intVectorTrail = new StoredIntVectorTrail(this, NBUPATES, NBWORLDS, LOADFACTOR);
-        }
-        return intVectorTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StoredDoubleVectorTrail getDoubleVectorTrail() {
-        if (doubleVectorTrail == null) {
-            increaseTrail();
-            trails[trailSize++] = doubleVectorTrail = new StoredDoubleVectorTrail(this, NBUPATES, NBWORLDS, LOADFACTOR);
-        }
-        return doubleVectorTrail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
     public void save(IOperation oldValue) {
-        getOperationTrail().savePreviousState(oldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

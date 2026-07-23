@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,9 +23,7 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.ESat;
-
 import java.util.ArrayList;
-
 import static org.chocosolver.sat.SatSolver.*;
 
 /**
@@ -79,10 +77,11 @@ public class PropSat extends Propagator<BoolVar> {
      */
     public PropSat(Model model) {
         // this propagator initially has no variable
-        super(new BoolVar[]{model.boolVar(true)}, PropagatorPriority.VERY_SLOW, true);// adds solver.ONE to fit to the super constructor
-        this.vars = new BoolVar[0];    // erase model.ONE from the variable scope
-
-        this.indices_ = new TObjectIntHashMap<>(16,.5f, -1);
+        // adds solver.ONE to fit to the super constructor
+        super(new BoolVar[] { model.boolVar(true) }, PropagatorPriority.VERY_SLOW, true);
+        // erase model.ONE from the variable scope
+        this.vars = new BoolVar[0];
+        this.indices_ = new TObjectIntHashMap<>(16, .5f, -1);
         sat_ = new SatSolver();
         early_deductions_ = new TIntArrayList();
         sat_trail_ = model.getEnvironment().makeInt();
@@ -91,55 +90,22 @@ public class PropSat extends Propagator<BoolVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.instantiation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        initialize();
-        if (!sat_.ok_) fails();
-        sat_.cancelUntil(0);
-        storeEarlyDeductions();
-        applyEarlyDeductions();
-        for (int i = 0; i < vars.length; ++i) {
-            BoolVar var = vars[i];
-            if (var.isInstantiated()) {
-                VariableBound(i);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        VariableBound(idxVarInProp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int var, val;
-            boolean sign;
-            for (int k : sat_.implies_.keys()) {
-                sign = sign(negated(k));
-                var = var(k);
-                val = vars[var].getValue();
-                if (val == (sign ? 0 : 1)) {
-                    TIntList lits = sat_.implies_.get(k);
-                    for (int l : lits.toArray()) {
-                        sign = sign(l);
-                        var = var(l);
-                        val = vars[var].getValue();
-                        if (val == (sign ? 0 : 1)) {
-                            return ESat.FALSE;
-                        }
-                    }
-                }
-            }
-            boolean OK = clauseEntailed(sat_.clauses);
-            OK &= clauseEntailed(sat_.learnts);
-            return ESat.eval(OK);
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,77 +123,36 @@ public class PropSat extends Propagator<BoolVar> {
                 sign = sign(lit);
                 var = var(lit);
                 val = vars[var].getValue();
-                if (val == (sign ? 0 : 1)) cnt++; // if the lit is ok
-                else break;
+                if (// if the lit is ok
+                val == (sign ? 0 : 1))
+                    // if the lit is ok
+                    cnt++;
+                else
+                    break;
             }
-            if (cnt == c.size()) return false;
+            if (cnt == c.size())
+                return false;
         }
         return true;
     }
 
-    /**
-     * @return the underlying SAT solver
-     */
     public SatSolver getSatSolver() {
-        return sat_;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    /**
-     * Initializes this propagator
-     */
     public void initialize() {
-        if (!initialized) {
-            if (add_var.size() > 0) {
-                addVariable(add_var.toArray(new BoolVar[0]));
-            }
-            add_var.clear();
-            this.initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates, or returns if already existing, the literal corresponding to :
-     * <p>
-     * <code>expr</code> is <tt>true</tt>
-     * <p>
-     * The negation of the literal is managed outside.
-     *
-     * @param expr a boolean variable
-     * @return its literal
-     */
     public int makeVar(BoolVar expr) {
-        int var = indices_.get(expr);
-        if (var == -1) {
-            var = sat_.newVariable();
-            assert (vars.length + add_var.size() == var);
-            if(initialized) {
-                addVariable(expr);
-            }else {
-                add_var.add(expr);
-            }
-            indices_.put(expr, var);
-        }
-        return var;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Creates, or returns if already existing, the literal corresponding to :
-     * <p>
-     * <code>expr</code> is <tt>true</tt>
-     * <p>
-     * The negation of the literal is managed outside.
-     *
-     * @param expr a boolean variable
-     * @param sign true for even
-     * @return its literal
-     */
     public int makeLiteral(BoolVar expr, boolean sign) {
-        return SatSolver.makeLiteral(makeVar(expr), sign);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,48 +180,29 @@ public class PropSat extends Propagator<BoolVar> {
                 vars[var].instantiateTo(assigned_bool ? 1 : 0, this);
             }
             if (fail) {
-//            force failure by removing the last value
+                //            force failure by removing the last value
                 vars[index].instantiateTo(1 - vars[index].getValue(), this);
             }
-        }finally {
-            sat_.touched_variables_.resetQuick(); // issue#327
+        } finally {
+            // issue#327
+            sat_.touched_variables_.resetQuick();
         }
     }
 
-
-    public void beforeAddingClauses(){
-        if (sat_trail_.get() < sat_.trailMarker()) {
-            sat_.cancelUntil(sat_trail_.get());
-            assert (sat_trail_.get() == sat_.trailMarker());
-        }
+    public void beforeAddingClauses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void afterAddingClauses(){
-        storeEarlyDeductions();
+    public void afterAddingClauses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a clause to SAT solver
-     *
-     * @param lits clause
-     * @return <tt>false</tt> if failure is detected
-     */
     public boolean addClause(TIntList lits) {
-        boolean result = sat_.addClause(lits);
-        storeEarlyDeductions();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add learnt clause to SAT solver
-     *
-     * @param lits clause
-     */
     public void addLearnt(int... lits) {
-        sat_.learnClause(lits);
-        forcePropagationOnBacktrack(); // issue#327
-        // early deductions of learnt clause may lead to incorrect behavior on backtrack
-        // since early deduction is not backtrackable.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void storeEarlyDeductions() {
@@ -312,7 +218,7 @@ public class PropSat extends Propagator<BoolVar> {
             int lit = early_deductions_.get(i);
             int var = var(lit);
             boolean assigned_bool = sign(lit);
-//            demons_[var.value()].inhibit(solver());
+            //            demons_[var.value()].inhibit(solver());
             vars[var].instantiateTo(assigned_bool ? 1 : 0, this);
         }
     }

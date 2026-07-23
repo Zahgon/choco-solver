@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.objective;
 
 import org.chocosolver.solver.ResolutionPolicy;
-
 import java.io.Serializable;
 
 /**
@@ -25,11 +24,8 @@ public interface IBoundsManager extends Serializable {
      */
     ResolutionPolicy getPolicy();
 
-    /**
-     * @return true iff the problem is an optimization problem
-     */
     default boolean isOptimization() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,8 +59,7 @@ public interface IBoundsManager extends Serializable {
      */
     Number getBestSolutionValue();
 
-    /**
-     * Reset best bounds to the initial domain of the objective variables
-     */
-    default void resetBestBounds(){}
+    default void resetBestBounds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

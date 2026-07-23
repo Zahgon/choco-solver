@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,7 @@ public class GreedyBranching extends AbstractStrategy {
 
     private AbstractStrategy mainSearch;
 
-    public GreedyBranching(AbstractStrategy mainSearch){
+    public GreedyBranching(AbstractStrategy mainSearch) {
         //noinspection unchecked
         super(mainSearch.getVariables());
         this.mainSearch = mainSearch;
@@ -24,30 +24,21 @@ public class GreedyBranching extends AbstractStrategy {
 
     @Override
     public boolean init() {
-        return mainSearch.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        this.mainSearch.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision getDecision() {
-        Decision d = mainSearch.getDecision();
-        if (d != null) {
-            d.setRefutable(false);
-        }
-        return d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision computeDecision(Variable variable) {
-        //noinspection unchecked
-        Decision d = mainSearch.computeDecision(variable);
-        if (d != null) {
-            d.setRefutable(false);
-        }
-        return d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -36,20 +36,21 @@ public class PropAntiArborescences extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     // flow graph
     private DirectedGraph connectedGraph;
+
     // number of nodes
     private int n;
+
     // dominators finder that contains the dominator tree
     private AbstractLengauerTarjanDominatorsFinder domFinder;
+
     // offset (usually 0 but 1 with MiniZinc)
     private int offSet;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * AntiArborescences propagation (simplification from tree constraint) based on dominators
      *
@@ -72,15 +73,9 @@ public class PropAntiArborescences extends Propagator<IntVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-		if (PropagatorEventType.isFullPropagation(evtmask)) {
-			for (int i = 0; i < n; i++) {
-                vars[i].updateBounds(offSet, n - 1 + offSet, this);
-            }
-		}
-        structuralPruning();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void structuralPruning() throws ContradictionException {
@@ -91,7 +86,8 @@ public class PropAntiArborescences extends Propagator<IntVar> {
         for (int i = 0; i < n; i++) {
             int ub = vars[i].getUB();
             for (int y = vars[i].getLB(); y <= ub; y = vars[i].nextValue(y)) {
-                if (i == y) { // can be a root node
+                if (i == y) {
+                    // can be a root node
                     connectedGraph.addArc(i, n);
                 } else {
                     connectedGraph.addArc(i, y - offSet);
@@ -117,32 +113,22 @@ public class PropAntiArborescences extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        if (!isCompletelyInstantiated()) {
-            return ESat.UNDEFINED;
-        }
-        ISet tmp = SetFactory.makeBitSet(0);
-        for (int i = 0; i < n; i++) {
-            if (circuit(tmp, i)) {
-                return ESat.FALSE;
-            }
-        }
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean circuit(ISet tmp, int i) {
         tmp.clear();
         int x = i;
         tmp.add(x);
-        int y = vars[x].getValue()-offSet;
+        int y = vars[x].getValue() - offSet;
         while (x != y) {
             x = y;
             if (tmp.contains(x)) {
                 return true;
             }
             tmp.add(x);
-            y = vars[x].getValue()-offSet;
+            y = vars[x].getValue() - offSet;
         }
         return false;
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,24 +19,11 @@ public enum ESat {
 
     TRUE, FALSE, UNDEFINED;
 
-
     public static ESat eval(boolean b) {
-        if (b) {
-            return TRUE;
-        } else {
-            return FALSE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ESat not(ESat sat) {
-        switch (sat) {
-            case TRUE:
-                return FALSE;
-            case FALSE:
-                return TRUE;
-            default:
-                return sat;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

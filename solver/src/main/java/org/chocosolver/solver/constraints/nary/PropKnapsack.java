@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,19 +29,19 @@ public class PropKnapsack extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int[] weigth, energy, order;
+
     private double[] ratio;
+
     private int n;
+
     private IntVar capacity, power;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
-    public PropKnapsack(IntVar[] itemOccurence, IntVar capacity, IntVar power,
-                        int[] weight, int[] energy) {
-        super(ArrayUtils.append(itemOccurence, new IntVar[]{capacity, power}), PropagatorPriority.LINEAR, false);
+    public PropKnapsack(IntVar[] itemOccurence, IntVar capacity, IntVar power, int[] weight, int[] energy) {
+        super(ArrayUtils.append(itemOccurence, new IntVar[] { capacity, power }), PropagatorPriority.LINEAR, false);
         this.weigth = weight;
         this.energy = energy;
         this.n = itemOccurence.length;
@@ -50,74 +50,28 @@ public class PropKnapsack extends Propagator<IntVar> {
         this.order = new int[n];
         this.ratio = new double[n];
         for (int i = 0; i < n; i++) {
-            ratio[i] = weight[i] == 0?Double.MAX_VALUE : ((double) (energy[i]) / (double) (weight[i]));
+            ratio[i] = weight[i] == 0 ? Double.MAX_VALUE : ((double) (energy[i]) / (double) (weight[i]));
         }
-        this.order = ArrayUtils.array(0,n-1);
-        ArraySort sorter = new ArraySort(n,false,true);
-        sorter.sort(order, n, (i1, i2) -> Double.compare(ratio[i2],ratio[i1]));
+        this.order = ArrayUtils.array(0, n - 1);
+        ArraySort sorter = new ArraySort(n, false, true);
+        sorter.sort(order, n, (i1, i2) -> Double.compare(ratio[i2], ratio[i1]));
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        int remainingCapacity = capacity.getUB();
-		int maxPower = 0;
-        for (int i = 0; i < n; i++) {
-            remainingCapacity -= weigth[i] * vars[i].getLB();
-            maxPower += energy[i] * vars[i].getLB();
-        }
-        power.updateLowerBound(maxPower, this);
-        if (remainingCapacity < 0) {
-            power.updateUpperBound(power.getLB() - 1, this); // fails
-        } else {
-            int idx;
-            for (int i = 0; i < n; i++) {
-                assert remainingCapacity >= 0;
-                idx = order[i];
-                if (vars[idx].getUB() - vars[idx].getLB() > 0) {
-					int delta = weigth[idx] * (vars[idx].getUB() - vars[idx].getLB());
-                    if (delta <= remainingCapacity) {
-                        maxPower += energy[idx] * (vars[idx].getUB() - vars[idx].getLB());
-                        remainingCapacity -= delta;
-                        if (remainingCapacity == 0) {
-                            power.updateUpperBound(maxPower, this);
-                            return;
-                        }
-                    } else {
-                        int deltaPow = (int) Math.ceil((double)remainingCapacity * ratio[idx]);
-                        power.updateUpperBound(maxPower + deltaPow, this);
-                        return;
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        double camax = capacity.getUB();
-        double pomin = 0;
-        for (int i = 0; i < n; i++) {
-            camax -= (long)weigth[i] * vars[i].getLB(); // potential overflow
-            pomin += (long)energy[i] * vars[i].getLB(); // potential overflow
-        }
-        if (camax < 0 || pomin > power.getUB()) {
-            return ESat.FALSE;
-        }
-        if (isCompletelyInstantiated()) {
-            if (pomin == power.getValue()) {
-                return ESat.TRUE;
-            }
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

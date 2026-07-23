@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,7 +15,6 @@ import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.SetVar;
-
 
 /*
 * User : CPRUDHOM
@@ -39,108 +38,53 @@ public final class EIdentifier extends Expression {
 
     @Override
     public String toString() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int intValue() {
-        return (Integer) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] toIntArray() {
-        if (bool_arr.isInstance(object)) {
-            return bools_to_ints((boolean[]) object);
-        }
-        return (int[]) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[][] toIntMatrix() {
-        if (bool_arr.isInstance(object)) {
-            return bools_to_ints((boolean[][]) object);
-        }
-        return (int[][]) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar intVarValue(Model model) {
-        if(Integer.class.isInstance(object)){
-            return model.intVar(intValue());
-        }
-        return (IntVar) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar[] toIntVarArray(Model model) {
-        if (object.getClass().isArray()) {
-            //Can be array of int => array of IntegerConstantVariable
-            if (int_arr.isInstance(object)) {
-                int[] values = (int[]) object;
-                IntVar[] vars = new IntVar[values.length];
-                for (int i = 0; i < values.length; i++) {
-                    vars[i] = model.intVar(values[i]);
-                }
-                return vars;
-            } else if (bool_arr.isInstance(object)) {
-                int[] values = bools_to_ints((boolean[]) object);
-                IntVar[] vars = new IntVar[values.length];
-                for (int i = 0; i < values.length; i++) {
-                    vars[i] = model.intVar(values[i]);
-                }
-                return vars;
-            }
-            return (IntVar[]) object;
-        }
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean boolValue() {
-        return (Boolean) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] toBoolArray() {
-        return (boolean[]) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar boolVarValue(Model model) {
-        if (Integer.class.isInstance(object)) {
-            return ((Integer) object == 1) ? model.boolVar(true) : model.boolVar(false);
-        } else if (Boolean.class.isInstance(object)) {
-            return ((Boolean) object) ? model.boolVar(true) : model.boolVar(false);
-        }
-        return (BoolVar) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar[] toBoolVarArray(Model model) {
-        if (object.getClass().isArray()) {
-            //Can be array of int => array of IntegerConstantVariable
-            if (int_arr.isInstance(object)) {
-                int[] values = (int[]) object;
-                BoolVar[] vars = new BoolVar[values.length];
-                for (int i = 0; i < values.length; i++) {
-                    vars[i] = ((Integer) object == 1) ? model.boolVar(true) : model.boolVar(false);
-                }
-                return vars;
-            } else if (bool_arr.isInstance(object)) {
-                int[] values = bools_to_ints((boolean[]) object);
-                BoolVar[] vars = new BoolVar[values.length];
-                for (int i = 0; i < values.length; i++) {
-                    vars[i] = ((Boolean) object) ? model.boolVar(true) : model.boolVar(false);
-                }
-                return vars;
-            }
-            return (BoolVar[]) object;
-        }
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private static int[] bools_to_ints(boolean[] bar) {
         final int[] values = new int[bar.length];
@@ -154,7 +98,7 @@ public final class EIdentifier extends Expression {
         final int[][] values = new int[bar.length][];
         for (int i = 0; i < bar.length; i++) {
             values[i] = new int[bar[i].length];
-            for(int j = 0; j < bar[i].length; j++){
+            for (int j = 0; j < bar[i].length; j++) {
                 values[i][j] = bar[i][j] ? 1 : 0;
             }
         }
@@ -163,15 +107,11 @@ public final class EIdentifier extends Expression {
 
     @Override
     public SetVar setVarValue(Model solver) {
-        return (SetVar) object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SetVar[] toSetVarArray(Model solver) {
-        if (object.getClass().isArray()) {
-            return (SetVar[]) object;
-        }
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

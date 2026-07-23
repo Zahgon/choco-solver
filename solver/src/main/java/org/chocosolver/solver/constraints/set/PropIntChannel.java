@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -41,19 +40,23 @@ public class PropIntChannel extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int nInts, nSets, idx;
+
     private SetVar[] sets;
+
     private IntVar[] ints;
+
     private int offSet1, offSet2;
+
     private ISetDeltaMonitor[] sdm;
+
     private IIntDeltaMonitor[] idm;
+
     private IntProcedure elementForced, elementRemoved, valRem;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Channeling between set variables and integer variables
      * x in sets[y-offSet1] <=> ints[x-offSet2] = y
@@ -85,88 +88,18 @@ public class PropIntChannel extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        for (int i = 0; i < nInts; i++) {
-            ints[i].updateBounds(offSet1, nSets - 1 + offSet1, this);
-        }
-        for (int i = 0; i < nInts; i++) {
-            int ub = ints[i].getUB();
-            for (int j = ints[i].getLB(); j <= ub; j = ints[i].nextValue(j)) {
-                if (!sets[j - offSet1].getUB().contains(i + offSet2)) {
-                    ints[i].removeValue(j, this);
-                }
-            }
-            if (ints[i].isInstantiated()) {
-                sets[ints[i].getValue() - offSet1].force(i + offSet2, this);
-            }
-        }
-        for (int i = 0; i < nSets; i++) {
-            ISetIterator iter = sets[i].getUB().iterator();
-            while (iter.hasNext()){
-                int j = iter.nextInt();
-                if (j < offSet2 || j > nInts - 1 + offSet2 || !ints[j - offSet2].contains(i + offSet1)) {
-                    sets[i].remove(j, this);
-                }
-            }
-            iter = sets[i].getLB().iterator();
-            while (iter.hasNext()){
-                ints[iter.nextInt() - offSet2].instantiateTo(i + offSet1, this);
-            }
-        }
-        for (int i = 0; i < nSets; i++) {
-            sdm[i].unfreeze();
-        }
-        for (int i = 0; i < nInts; i++) {
-            idm[i].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        idx = idxVarInProp;
-        if (idx < nSets) {
-            idx += offSet1;
-            sdm[idxVarInProp].freeze();
-            sdm[idxVarInProp].forEach(elementForced, SetEventType.ADD_TO_KER);
-            sdm[idxVarInProp].forEach(elementRemoved, SetEventType.REMOVE_FROM_ENVELOPE);
-            sdm[idxVarInProp].unfreeze();
-        } else {
-            idx -= nSets;
-            if (ints[idx].isInstantiated()) {
-                sets[ints[idx].getValue() - offSet1].force(idx + offSet2, this);
-            }
-            idx += offSet2;
-            idm[idxVarInProp - nSets].freeze();
-            idm[idxVarInProp - nSets].forEachRemVal(valRem);
-            idm[idxVarInProp - nSets].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        for (int i = 0; i < nInts; i++) {
-            if (ints[i].isInstantiated()) {
-                int val = ints[i].getValue();
-                if (val < offSet1 || val >= nSets + offSet1 || !sets[val - offSet1].getUB().contains(i + offSet2)) {
-                    return ESat.FALSE;
-                }
-            }
-        }
-        for (int i = 0; i < nSets; i++) {
-            ISetIterator iter = sets[i].getLB().iterator();
-            while (iter.hasNext()){
-                int j = iter.nextInt();
-                if (j < offSet2 || j >= nInts + offSet2 || !ints[j - offSet2].contains(i + offSet1)) {
-                    return ESat.FALSE;
-                }
-            }
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

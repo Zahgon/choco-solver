@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.search.strategy.selectors.values;
 
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.Random;
 
 /**
@@ -25,23 +24,14 @@ import java.util.Random;
  */
 public class IntDomainRandom implements IntValueSelector {
 
-	private final Random rand;
+    private final Random rand;
 
     public IntDomainRandom(long seed) {
         this.rand = new Random(seed);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public int selectValue(IntVar var) {
-		int i = rand.nextInt(var.getDomainSize());
-		int value = var.getLB();
-		while (i > 0) {
-			value = var.nextValue(value);
-			i--;
-		}
-		return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

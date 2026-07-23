@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,26 +23,19 @@ import org.chocosolver.util.ESat;
  */
 public class SatConstraint extends Constraint {
 
-	private final PropSat miniSat;
+    private final PropSat miniSat;
 
-	public SatConstraint(Model model) {
-		super(ConstraintsName.SATCONSTRAINT,new PropSat(model));
-		miniSat = (PropSat) propagators[0];
-	}
+    public SatConstraint(Model model) {
+        super(ConstraintsName.SATCONSTRAINT, new PropSat(model));
+        miniSat = (PropSat) propagators[0];
+    }
 
-	@Override
-	public ESat isSatisfied() {
-		ESat so = ESat.UNDEFINED;
-		for (int i = 0; i < propagators.length; i++) {
-			so = propagators[i].isEntailed();
-			if (!so.equals(ESat.TRUE)) {
-				return so;
-			}
-		}
-		return so;
-	}
+    @Override
+    public ESat isSatisfied() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public PropSat getPropSat() {
-		return miniSat;
-	}
+    public PropSat getPropSat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

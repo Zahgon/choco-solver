@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,14 +32,21 @@ import org.chocosolver.util.tools.ArrayUtils;
 public class PropClauseChanneling extends Propagator<IntVar> {
 
     private IntVar iv;
+
     private boolean bounded;
+
     private IIntDeltaMonitor dm;
-    private BoolVar[] eqs, lqs; // EQ bool vars and LQ bool vars
-    private IStateInt LB, UB; // keep trace of lb and ub of iv to ease propagation
+
+    // EQ bool vars and LQ bool vars
+    private BoolVar[] eqs, lqs;
+
+    // keep trace of lb and ub of iv to ease propagation
+    private IStateInt LB, UB;
+
     private int OFFSET, LENGTH;
 
     public PropClauseChanneling(IntVar iv, BoolVar[] eb, BoolVar[] lb) {
-        super(ArrayUtils.append(new IntVar[]{iv}, eb, lb), PropagatorPriority.LINEAR, true);
+        super(ArrayUtils.append(new IntVar[] { iv }, eb, lb), PropagatorPriority.LINEAR, true);
         this.iv = iv;
         this.bounded = !iv.hasEnumeratedDomain();
         this.eqs = eb;
@@ -56,149 +63,12 @@ public class PropClauseChanneling extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (iv.isInstantiated()) {
-            int value = iv.getValue() - OFFSET;
-            eqs[value].instantiateTo(1, this);
-            lqs[value].instantiateTo(1, this);
-        }
-
-        // values below current iv lb
-        int lb = iv.getLB() - OFFSET;
-        int ub = iv.getUB() - OFFSET;
-        for (int i = 0; i < lb; i++) {
-            eqs[i].instantiateTo(0, this);
-            lqs[i].instantiateTo(0, this);
-        }
-        // values above current iv ub
-        for (int i = ub + 1; i < LENGTH; i++) {
-            eqs[i].instantiateTo(0, this);
-            lqs[i].instantiateTo(1, this);
-        }
-        // first, update only eqs and iv
-        while (lb < LENGTH && eqs[lb].isInstantiated()) {
-            if (eqs[lb].isInstantiatedTo(0)) {
-                iv.removeValue(lb + OFFSET, this);
-            } else {
-                iv.instantiateTo(lb + OFFSET, this);
-            }
-            lb++;
-        }
-        while (ub > -1 && eqs[ub].isInstantiated()) {
-            if (eqs[ub].isInstantiatedTo(0)) {
-                iv.removeValue(ub + OFFSET, this);
-            } else {
-                iv.instantiateTo(ub + OFFSET, this);
-            }
-            ub--;
-        }
-        if (!bounded) {
-            for (int i = lb + 1; i < ub; i++) {
-                if (!iv.contains(i + OFFSET)) {
-                    eqs[i].instantiateTo(0, this);
-                } else if (eqs[i].isInstantiated()) {
-                    if (eqs[i].isInstantiatedTo(0)) {
-                        iv.removeValue(i + OFFSET, this);
-                    } else {
-                        iv.instantiateTo(i + OFFSET, this);
-                    }
-                }
-            }
-        }
-
-        // now iv and eqs are synchronized
-        // then, second pass to update lqs
-        while (lb < LENGTH && !iv.contains(lb + OFFSET)) {
-            lqs[lb++].instantiateTo(0, this);
-        }
-        while (ub > -1 && !iv.contains(ub + OFFSET)) {
-            lqs[ub--].instantiateTo(1, this);
-        }
-        if (ub > -1) lqs[ub].instantiateTo(1, this); // current UB needs to be instantiated to true
-
-        LB.set(lb);
-        UB.set(ub);
-
-        // finally delta monitor
-        dm.unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int vidx, int mask) throws ContradictionException {
-        if (vidx == 0) { //iv has been modified
-            dm.freeze();
-            if (IntEventType.isInstantiate(mask)) {
-                _inst(iv.getValue() - OFFSET);
-            } else {
-                int lb = LB.get();
-                int ub = UB.get();
-                if (IntEventType.isInclow(mask)) {
-                    _ulb(iv.getLB() - OFFSET, lb);
-                }
-                if (IntEventType.isDecupp(mask)) {
-                    _uub(iv.getUB() - OFFSET, ub);
-                }
-                // then deal with removed values
-                dm.forEachRemVal((IntProcedure) value -> {
-                    value -= OFFSET;
-                    if (value > lb && value < ub) {
-                        eqs[value].instantiateTo(0, this);
-                    }
-                });
-            }
-            dm.unfreeze();
-        } else {
-            vidx--; // idx in eqs or lqs
-            int act = 0;
-            if (vidx < LENGTH) { // then EQ bool var
-                if (eqs[vidx].getValue() != 1) {
-                    if (vidx == LB.get()) {
-                        act = 1;
-                    } else if (vidx == UB.get()) {
-                        act = 2;
-                        vidx--;
-                    } else {
-                        act = 3;
-                    }
-                }
-            } else { // then LQ bool var
-                vidx -= LENGTH;
-                if (lqs[vidx].getValue() == 1) {
-                    act = 2;
-                } else {
-                    act = 1;
-                }
-            }
-            switch (act) {
-                case 0: // instantiation
-                    iv.instantiateTo(vidx + OFFSET, this);
-                    _inst(vidx);
-                    break;
-                case 1: // update lower bound
-                    iv.updateLowerBound(vidx + OFFSET + 1, this);
-                    if (iv.isInstantiated()) {
-                        _inst(iv.getValue() - OFFSET);
-                    } else {
-                        _ulb(iv.getLB() - OFFSET, LB.get());
-                    }
-                    break;
-                case 2: // update upper bound
-                    iv.updateUpperBound(vidx + OFFSET, this);
-                    if (iv.isInstantiated()) {
-                        _inst(iv.getValue() - OFFSET);
-                    } else {
-                        _uub(iv.getUB() - OFFSET, UB.get());
-                    }
-                    break;
-                case 3: // value removal
-                    iv.removeValue(vidx + OFFSET, this);
-                    if (iv.isInstantiated()) {
-                        _inst(iv.getValue() - OFFSET);
-                    } else {
-                        _rem(vidx);
-                    }
-                    break;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +83,6 @@ public class PropClauseChanneling extends Propagator<IntVar> {
         lqs[value].instantiateTo(1, this);
         _uub(value, UB.get());
     }
-
 
     /**
      * Actions to apply on lower bound int var modification
@@ -283,26 +152,8 @@ public class PropClauseChanneling extends Propagator<IntVar> {
         }
     }
 
-
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int value = iv.getValue() - OFFSET;
-            // for all values below the current lower bound
-            for (int k = 0; k < value; k++) {
-                if (eqs[k].isInstantiatedTo(1) || lqs[k].isInstantiatedTo(1)) {
-                    return ESat.FALSE;
-                }
-            }
-            if (eqs[value].isInstantiatedTo(0) || lqs[value].isInstantiatedTo(0)) return ESat.FALSE;
-            for (int k = value + 1; k < LENGTH; k++) {
-                if (eqs[k].isInstantiatedTo(1) || lqs[k].isInstantiatedTo(0)) {
-                    return ESat.FALSE;
-                }
-            }
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

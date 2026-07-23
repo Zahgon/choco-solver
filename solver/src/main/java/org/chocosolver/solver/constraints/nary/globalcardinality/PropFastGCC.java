@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -34,18 +34,21 @@ public class PropFastGCC extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n, n2;
+
     private int[] values;
+
     private ISet[] possibles, mandatories;
+
     private ISet valueToCompute;
+
     private TIntIntHashMap map;
+
     private TIntArrayList boundVar;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Propagator for Global Cardinality Constraint (GCC) for integer variables
      * Basic filter: no particular consistency but fast and with a correct checker
@@ -82,56 +85,16 @@ public class PropFastGCC extends Propagator<IntVar> {
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        valueToCompute.clear();
-        for (int i = 0; i < n2; i++) {
-            mandatories[i].clear();
-            possibles[i].clear();
-            valueToCompute.add(i);
-        }
-        for (int i = 0; i < n; i++) {
-            IntVar v = vars[i];
-            int ub = v.getUB();
-            if (v.isInstantiated()) {
-                if (map.containsKey(v.getValue())) {
-                    int j = map.get(v.getValue());
-                    mandatories[j].add(i);
-                }
-            } else {
-                for (int k = v.getLB(); k <= ub; k = v.nextValue(k)) {
-                    if (map.containsKey(k)) {
-                        int j = map.get(k);
-                        possibles[j].add(i);
-                    }
-                }
-            }
-        }
-        while (filter()) {
-            ISetIterator valIt = valueToCompute.iterator();
-            while (valIt.hasNext()){
-                int i = valIt.nextInt();
-                ISetIterator varIt = possibles[i].iterator();
-                while (varIt.hasNext()){
-                    int var = varIt.nextInt();
-                    if (!vars[var].contains(values[i])) {
-                        possibles[i].remove(var);
-                    } else if (vars[var].isInstantiated()) {
-                        possibles[i].remove(var);
-                        mandatories[i].add(var);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean filter() throws ContradictionException {
         boolean again = false;
         for (int i : valueToCompute) {
             again |= vars[n + i].updateLowerBound(mandatories[i].size(), this);
-            again |= vars[n + i]
-                .updateUpperBound(mandatories[i].size() + possibles[i].size(), this);
+            again |= vars[n + i].updateUpperBound(mandatories[i].size() + possibles[i].size(), this);
             if (vars[n + i].isInstantiated()) {
                 if (possibles[i].size() + mandatories[i].size() == vars[n + i].getLB()) {
                     ISetIterator possIt = possibles[i].iterator();
@@ -141,14 +104,16 @@ public class PropFastGCC extends Propagator<IntVar> {
                         again |= vars[j].instantiateTo(values[i], this);
                     }
                     possibles[i].clear();
-                    valueToCompute.remove(i);//value[i] restriction entailed
+                    //value[i] restriction entailed
+                    valueToCompute.remove(i);
                 } else if (mandatories[i].size() == vars[n + i].getUB()) {
                     ISetIterator possIt = possibles[i].iterator();
                     while (possIt.hasNext()) {
                         again |= vars[possIt.nextInt()].removeValue(values[i], this);
                     }
                     possibles[i].clear();
-                    valueToCompute.remove(i);//value[i] restriction entailed
+                    //value[i] restriction entailed
+                    valueToCompute.remove(i);
                 }
             }
         }
@@ -201,7 +166,8 @@ public class PropFastGCC extends Propagator<IntVar> {
                 if (map.containsKey(val)) {
                     int index = map.get(val);
                     if ((!possibles[index].contains(var) && !mandatories[index].contains(var))) {
-                        fails(); // TODO: could be more precise, for explanation purpose
+                        // TODO: could be more precise, for explanation purpose
+                        fails();
                     }
                 }
             }
@@ -212,65 +178,18 @@ public class PropFastGCC extends Propagator<IntVar> {
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx >= n) {// cardinality variables
-            return IntEventType.boundAndInst();
-        }
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        int[] min = new int[n2];
-        int[] max = new int[n2];
-        int j, k, ub;
-        IntVar v;
-        for (int i = 0; i < n; i++) {
-            v = vars[i];
-            ub = v.getUB();
-            if (v.isInstantiated()) {
-                if (map.containsKey(v.getValue())) {
-                    j = map.get(v.getValue());
-                    min[j]++;
-                    max[j]++;
-                }
-            } else {
-                for (k = v.getLB(); k <= ub; k = v.nextValue(k)) {
-                    if (map.containsKey(k)) {
-                        j = map.get(k);
-                        max[j]++;
-                    }
-                }
-            }
-        }
-        for (int i = 0; i < n2; i++) {
-            if (vars[n + i].getLB() > max[i] || vars[n + i].getUB() < min[i]) {
-                return ESat.FALSE;
-            }
-        }
-        for (int i = 0; i < n2; i++) {
-            if (!(vars[n + i].isInstantiated() && max[i] == min[i])) {
-                return ESat.UNDEFINED;
-            }
-        }
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder();
-        st.append("PropFastGCC_(");
-        int i = 0;
-        for (; i < Math.min(4, vars.length); i++) {
-            st.append(vars[i].getName()).append(", ");
-        }
-        if (i < vars.length - 2) {
-            st.append("...,");
-        }
-        st.append(vars[vars.length - 1].getName()).append(")");
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,26 +19,15 @@ import org.chocosolver.solver.variables.IntVar;
  * @author Charles Prud'homme
  * @since 2 juil. 2010
  */
-public class Largest implements VariableSelector<IntVar>,VariableEvaluator<IntVar>{
-
+public class Largest implements VariableSelector<IntVar>, VariableEvaluator<IntVar> {
 
     @Override
     public IntVar getVariable(IntVar[] variables) {
-        int large_idx = -1;
-        int large_value = Integer.MIN_VALUE;
-        for (int idx = 0; idx < variables.length; idx++) {
-            int dsize = variables[idx].getDomainSize();
-            int upper = variables[idx].getUB();
-            if (dsize > 1 && upper > large_value) {
-                large_value = upper;
-                large_idx = idx;
-            }
-        }
-        return large_idx > -1 ? variables[large_idx] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double evaluate(IntVar variable) {
-        return -variable.getUB();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

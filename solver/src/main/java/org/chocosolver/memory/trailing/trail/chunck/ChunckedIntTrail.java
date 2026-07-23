@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.memory.trailing.trail.chunck;
-
 
 import org.chocosolver.memory.trailing.StoredInt;
 import org.chocosolver.memory.trailing.trail.IStoredIntTrail;
@@ -44,16 +43,7 @@ public class ChunckedIntTrail extends ChunckedTrail<IntWorld> implements IStored
 
     @Override
     public void worldPush(int worldIndex) {
-        if (worlds[worldIndex] == null) {
-            current = new IntWorld(ws, loadfactor);
-            worlds[worldIndex] = current;
-        } else {
-            current = worlds[worldIndex];
-            current.clear();
-        }
-        if (worldIndex == worlds.length - 1) {
-            resizeWorlds();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void resizeWorlds() {
@@ -65,15 +55,11 @@ public class ChunckedIntTrail extends ChunckedTrail<IntWorld> implements IStored
 
     @Override
     public void savePreviousState(StoredInt v, int oldValue, int oldStamp) {
-        current.savePreviousState(v, oldValue, oldStamp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void buildFakeHistory(StoredInt v, int initValue, int olderStamp) {
-        // rewrite older states
-        for (int w = olderStamp; w > 0; w--) {
-            IntWorld cur = worlds[w];
-            cur.savePreviousState(v, initValue, w - 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

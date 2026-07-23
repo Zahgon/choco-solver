@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -30,33 +30,36 @@ import org.chocosolver.solver.variables.IntVar;
  * @since 25/02/2020.
  */
 @SuppressWarnings("rawtypes")
-public class ConflictHistorySearch
-    extends AbstractCriterionBasedStrategy
-    implements IMonitorContradiction, IMonitorRestart {
+public class ConflictHistorySearch extends AbstractCriterionBasedStrategy implements IMonitorContradiction, IMonitorRestart {
 
     /**
      * Decreasing step for {@link #a}.
      */
     private static final double STEP = 10e-6;
+
     private static final double D = 10e-4;
+
     private static final double DECAY = .995;
+
     /**
      * Score of each propagator.
      */
     private final TObjectDoubleMap<Propagator> q = new TObjectDoubleHashMap<>(10, 0.5f, 0.0);
+
     /**
      * Step-size, 0 < a < 1.
      */
     private double a = .4d;
+
     /**
      * The number of conflicts which have occurred since the beginning of the search.
      */
     private int conflicts = 0;
+
     /**
      * Last {@link #conflicts} value where a propagator led to a failure.
      */
     private final TObjectIntMap<Propagator> conflict = new TObjectIntHashMap<>(10, 0.5f, 0);
-
 
     public ConflictHistorySearch(IntVar[] vars, long seed, IntValueSelector valueSelector) {
         super(vars, seed, valueSelector);
@@ -65,58 +68,26 @@ public class ConflictHistorySearch
 
     @Override
     public boolean init() {
-        Solver solver = vars[0].getModel().getSolver();
-        if(!solver.getSearchMonitors().contains(this)) {
-            vars[0].getModel().getSolver().plugMonitor(this);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        Solver solver = vars[0].getModel().getSolver();
-        if(solver.getSearchMonitors().contains(this)) {
-            vars[0].getModel().getSolver().unplugMonitor(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void onContradiction(ContradictionException cex) {
-        if (cex.c instanceof Propagator) {
-            Propagator p = (Propagator) cex.c;
-            double qj = q.get(p);
-            // compute the reward
-            double r = 1d / (conflicts - conflict.get(p) + 1);
-            // update q
-            q.put(p, (1 - a) * qj + a * r);
-            // decrease a
-            a = Math.max(0.06, a - STEP);
-            // update conflicts
-            conflict.put(p, conflicts);
-            conflicts++;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected double weight(IntVar v) {
-        double w = 0.;
-        int nbp = v.getNbProps();
-        for (int i = 0; i < nbp; i++) {
-            Propagator prop = v.getPropagator(i);
-            if (futVars(prop) > 1) {
-                w += q.get(prop) + D;
-            }
-        }
-        return w / v.getDomainSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterRestart() {
-        for (Propagator p : q.keySet()) {
-            double qj = q.get(p);
-            q.put(p, qj * Math.pow(DECAY, (conflicts - conflict.get(p))));
-        }
-        a = .4d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

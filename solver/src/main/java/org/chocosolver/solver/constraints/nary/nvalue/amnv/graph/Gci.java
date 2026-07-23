@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,13 +24,11 @@ public class Gci extends Gi {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private D D;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates the constrained intersection graph of X and D
      *
@@ -55,9 +53,7 @@ public class Gci extends Gi {
     //***********************************************************************************
     // ALGORITHMS
     //***********************************************************************************
-
     protected boolean intersect(int i, int j) {
-        return !D.mustBeDifferent(i, j) && super.intersect(i, j);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

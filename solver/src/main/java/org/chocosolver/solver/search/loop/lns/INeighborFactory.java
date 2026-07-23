@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,93 +19,39 @@ import org.chocosolver.solver.variables.SetVar;
  */
 public class INeighborFactory {
 
-    /**
-     * Creates a black-box LNS neighbor
-     * @param vars the pool of variables to be freezed
-     * @return a black-box LNS neighbor
-     */
     public static INeighbor blackBox(IntVar... vars) {
-        return sequencer(
-            propagationGuided(vars),
-            reversedPropagationGuided(vars),
-            random(vars)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a random neighborhood fixing variables randomly
-     * @param vars   the pool of variables to be freezed
-     * @return a random neighborhood fixing variables randomly
-     */
     public static IntNeighbor random(IntVar... vars) {
-        return random(0, vars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a random neighborhood fixing variables randomly
-     * @param seed   the seed for randomness
-     * @param vars   the pool of variables to be freezed
-     * @return a random neighborhood fixing variables randomly
-     */
     public static IntNeighbor random(long seed, IntVar... vars) {
-        return new RandomNeighborhood(vars, 3, seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a propagation guided neighborhood fixing variables based on constraint propagation
-     * Based on "Propagation-Guided LNS", Perronn Shaw and Furnon, CP2004
-     * @param vars     the pool of variables to be freezed
-     * @return a propagation-guided neighborhood
-     */
     public static IntNeighbor propagationGuided(IntVar... vars) {
-        return propagationGuided(0, vars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a propagation guided neighborhood fixing variables based on constraint propagation
-     * Based on "Propagation-Guided LNS", Perronn Shaw and Furnon, CP2004
-     * @param seed     the seed for randomness
-     * @param vars     the pool of variables to be freezed
-     * @return a propagation-guided neighborhood
-     */
     public static IntNeighbor propagationGuided(long seed, IntVar... vars) {
-        return new PropagationGuidedNeighborhood(vars, 30, 10, seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a reverse propagation guided neighborhood fixing variables based on constraint propagation
-     * @param vars      the pool of variables to be freezed
-     * @return a reverse propagation-guided neighborhood
-     */
     public static IntNeighbor reversedPropagationGuided(IntVar... vars) {
-        return reversedPropagationGuided(10, vars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a reverse propagation guided neighborhood fixing variables based on constraint propagation
-     * @param seed      the seed for randomness
-     * @param vars      the pool of variables to be freezed
-     * @return a reverse propagation-guided neighborhood
-     */
     public static IntNeighbor reversedPropagationGuided(long seed, IntVar... vars) {
-        return new ReversePropagationGuidedNeighborhood(vars, 0, 30, seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a composite INeighbor grouping a set of neighbors
-     * @param neighbors a set of neighbors to be grouped
-     * @return a composite IntNeighbor grouping a set of neighbors
-     */
     public static INeighbor sequencer(INeighbor... neighbors) {
-        return new SequenceNeighborhood(neighbors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a random neighborhood fixing a set variable randomly
-     * @param setVar the set var to be freezed
-     * @return a random neighborhood fixing a set var randomly
-     */
-    public static INeighbor setVarRandom(SetVar setVar){
-        return new SetRandomNeighbor(setVar);
+    public static INeighbor setVarRandom(SetVar setVar) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

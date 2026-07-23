@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,12 +10,10 @@
 package org.chocosolver.solver.trace;
 
 import org.chocosolver.solver.Solver;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
 import static java.nio.file.StandardOpenOption.APPEND;
 
 /**
@@ -26,8 +24,7 @@ import static java.nio.file.StandardOpenOption.APPEND;
  */
 public class GraphvizGenerator extends SearchViz {
 
-    private static final String OPEN = "digraph G{\n"+
-            "\trankdir=TB;\n\n";
+    private static final String OPEN = "digraph G{\n" + "\trankdir=TB;\n\n";
 
     private static final String ROOT = "\t0 [label=\"ROOT\", shape = doublecircle, color = gray];\n";
 
@@ -67,67 +64,33 @@ public class GraphvizGenerator extends SearchViz {
         connected = true;
     }
 
-
     @Override
     protected boolean connect(String label) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void disconnect() {
-        try {
-            Files.write(instance, END.getBytes(), APPEND);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendNode(int nc, int pid, int alt, int kid, int rid, String label, String info) {
-        if(pid == -1){
-            try {
-                Files.write(instance, ROOT.getBytes(), APPEND);
-            } catch (IOException e) {
-                System.err.println("Unable to write to GEXF file. No information will be sent.");
-                connected = false;
-            }
-        }else{
-            try {
-                Files.write(instance, String.format(NODE, nc, label).getBytes(), APPEND);
-                Files.write(instance, String.format(EDGE, pid, nc).getBytes(), APPEND);
-            } catch (IOException e) {
-                System.err.println("Unable to write to GEXF file. No information will be sent.");
-                connected = false;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendSolution(int nc, int pid, int alt, int kid, int rid, String label, String info) {
-        sendNode(nc, pid, alt, kid, rid, label, info);
-        try {
-
-            Files.write(instance, String.format(SOLU, ++scount, scount).getBytes(), APPEND);
-            Files.write(instance, String.format(SEDGE, nc, scount).getBytes(), APPEND);
-        } catch (IOException e) {
-            System.err.println("Unable to write to GEXF file. No information will be sent.");
-            connected = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendFailure(int nc, int pid, int alt, int kid, int rid, String label, String info) {
-        try {
-            Files.write(instance, String.format(FAIL, nc).getBytes(), APPEND);
-            Files.write(instance, String.format(EDGE, pid, nc).getBytes(), APPEND);
-        } catch (IOException e) {
-            System.err.println("Unable to write to GEXF file. No information will be sent.");
-            connected = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void sendRestart(int rid) {
-        // nothing is done in that case
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

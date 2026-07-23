@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,7 +20,6 @@ import org.chocosolver.solver.search.strategy.decision.DecisionPath;
 import org.chocosolver.solver.search.strategy.decision.IntDecision;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.Random;
 
 /**
@@ -34,13 +33,24 @@ import java.util.Random;
 public class BoundSearch extends AbstractStrategy<IntVar> {
 
     private final Model model;
+
     private final DecisionPath decisionPath;
-    private AbstractStrategy<IntVar> definedSearch; // int search into which this is plugged
-    private TIntIntHashMap vb = new TIntIntHashMap(); // value-bound map
-    private IntVar variable; // current variable, on which this branches
-    private Random rd = new Random(0); // only to alternate between LB and UB for bounded domain filtering
+
+    // int search into which this is plugged
+    private AbstractStrategy<IntVar> definedSearch;
+
+    // value-bound map
+    private TIntIntHashMap vb = new TIntIntHashMap();
+
+    // current variable, on which this branches
+    private IntVar variable;
+
+    // only to alternate between LB and UB for bounded domain filtering
+    private Random rd = new Random(0);
+
     @SuppressWarnings("WeakerAccess")
-    public int MAX_DOM_SIZE = 100; // maximum size of an enumerated domain to apply strong consistency on it
+    public int // maximum size of an enumerated domain to apply strong consistency on it
+    MAX_DOM_SIZE = 100;
 
     @SuppressWarnings("WeakerAccess")
     public BoundSearch(AbstractStrategy<IntVar> mainSearch) {
@@ -52,54 +62,17 @@ public class BoundSearch extends AbstractStrategy<IntVar> {
 
     @Override
     public boolean init() {
-        return definedSearch.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        this.definedSearch.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<IntVar> getDecision() {
-        if (variable == null || variable.isInstantiated()) {
-            Decision<IntVar> d = definedSearch.getDecision();
-            vb.clear();
-            if (d == null) return null;
-            if ((d.getDecisionVariable().getTypeAndKind() & IntVar.INT) != 0) variable = d.getDecisionVariable();
-            else {
-                return d;
-            }
-        }
-        if (variable.getDomainSize() < MAX_DOM_SIZE) {
-            if (variable.hasEnumeratedDomain()) {
-                vb.clear();
-                for (int v = variable.getLB(); v <= variable.getUB(); v = variable.nextValue(v)) {
-                    int bound = bound(v);
-                    if (bound == Integer.MAX_VALUE) {
-                        return removeVal(v);
-                        // stops at first infeasible value because there is no meta-decision objects
-                        // could be improved (remove all infeasible values) by using a move instead of a search heuristic
-                    } else {
-                        vb.put(v, bound);
-                    }
-                }
-                return decisionPath.makeIntDecision(variable, DecisionOperatorFactory.makeIntEq(), getBestVal());
-            } else {
-                vb.clear();
-                int lbB = bound(variable.getLB());
-                int ubB = bound(variable.getUB());
-                if (lbB == Integer.MAX_VALUE && ubB == Integer.MAX_VALUE) {
-                    return removeVal(rd.nextBoolean() ? variable.getLB() : variable.getUB());
-                } else {
-                    return decisionPath.makeIntDecision(variable, DecisionOperatorFactory.makeIntEq(),
-                            lbB <= ubB ? variable.getLB() : variable.getUB());
-                }
-            }
-        } else {
-            vb.clear();
-            return definedSearch.getDecision();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IntDecision removeVal(int val) {

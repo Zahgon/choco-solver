@@ -1,15 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.util.objects;
-
-
 
 /**
  * A fix sized circular queue optimized for removing first and last elements.
@@ -25,19 +23,23 @@ package org.chocosolver.util.objects;
  * @author Charles Prud'homme
  * @since 29 sept. 2010
  */
-public class IntCircularQueue  {
+public class IntCircularQueue {
 
     private int[] elementData;
+
     // head points to the first logical element in the array, and
     // tail points to the element following the last.  This means
     // that the list is empty when head == tail.  It also means
     // that the elementData array has to have an extra space in it.
     private int head = 0;
+
     private int tail = 0;
+
     // Strictly speaking, we don't need to keep a handle to size,
     // as it can be calculated programmatically, but keeping it
     // makes the algorithms faster.
     private int size = 0;
+
     private int capacity;
 
     /**
@@ -47,13 +49,14 @@ public class IntCircularQueue  {
      * @return the powers of 2 value immedialty greater to <code>size</code>
      */
     private static int closestGreater2n(int size) {
-        if (size == 0) return 2;
+        if (size == 0)
+            return 2;
         int _size = Integer.highestOneBit(size) << 1;
         assert (_size >= size);
         return _size;
     }
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     public IntCircularQueue(int size) {
         size = closestGreater2n(size);
         elementData = new int[size];
@@ -62,85 +65,40 @@ public class IntCircularQueue  {
 
     // The convert() method takes a logical index (as if head was
     // always 0) and calculates the index within elementData
-
     private int convert(int base, int delta) {
         return (base + delta) & (capacity - 1);
     }
 
     public boolean isEmpty() {
-        return head == tail;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        head = tail = size = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int get(int index) {
-        return elementData[convert(index, head)];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean addFirst(int e) {
-//        elements[head = (head - 1) & (elements.length - 1)] = e;
-//        if (head == tail)
-//            doubleCapacity();
-        elementData[head = convert(head, -1)] = e;
-        size++;
-        if (head == tail)
-            doubleCapacity();
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean addLast(int e) {
-//        elements[tail] = e;
-//        if ( (tail = (tail + 1) & (elements.length - 1)) == head)
-//            doubleCapacity();
-        elementData[tail] = e;
-        size++;
-        if ((tail = convert(tail, 1)) == head)
-            doubleCapacity();
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     * This method is the main reason we re-wrote the class.
-     * It is optimized for removing first and last elements
-     * but also allows you to remove in the middle of the list.
-     */
     public int pollFirst() {
-        int pos = convert(head, 0);
-        // an interesting application of try/finally is to avoid
-        // having to use local variables
-        int tmp = elementData[pos];
-        // optimized for FIFO access, i.e. adding to back and
-        // removing from front
-        if (pos == head) {
-            head = convert(head, 1);
-        }
-        size--;
-        return tmp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     * This method is the main reason we re-wrote the class.
-     * It is optimized for removing first and last elements
-     * but also allows you to remove in the middle of the list.
-     */
     public int pollLast() {
-        int pos = convert(tail, -1);
-        // an interesting application of try/finally is to avoid
-        // having to use local variables
-        int tmp = elementData[pos];
-        // optimized for FIFO access, i.e. adding to back and
-        // removing from front
-        tail = pos;
-        size--;
-        return tmp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +109,8 @@ public class IntCircularQueue  {
         assert head == tail;
         int p = head;
         int n = capacity;
-        int r = n - p; // number of elements to the right of p
+        // number of elements to the right of p
+        int r = n - p;
         int newCapacity = n << 1;
         if (newCapacity < 0)
             throw new IllegalStateException("Sorry, deque too big");

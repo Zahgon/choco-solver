@@ -172,3 +172,8 @@ $RECYCLE.BIN/
 #####=== ANTLR4 ===#####
 *.interp
 *.tokens
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

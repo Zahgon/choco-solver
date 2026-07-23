@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,30 +20,27 @@ import org.chocosolver.memory.IEnvironment;
  */
 public abstract class TimeStampedObject {
 
-	private int timestamp = -1;
-	private final IEnvironment environment;
+    private int timestamp = -1;
 
-	public TimeStampedObject(IEnvironment environment) {
-		this.environment = environment;
-	}
+    private final IEnvironment environment;
 
-	/** @return the environment */
-	public final IEnvironment getEnvironment() {
-		return environment;
-	}
+    public TimeStampedObject(IEnvironment environment) {
+        this.environment = environment;
+    }
 
-	/** @return the current time stamp of the object */
-	public int getTimeStamp(){
-		return timestamp;
-	}
+    public final IEnvironment getEnvironment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** @return true iff the current time stamp of the object is different from the time stamp of the environment */
-	public final boolean needReset() {
-		return timestamp != environment.getTimeStamp();
-	}
+    public int getTimeStamp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/** sets the current time stamp of the object to the time stamp of the environment */
-	public final void resetStamp() {
-		timestamp = environment.getTimeStamp();
-	}
+    public final boolean needReset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public final void resetStamp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

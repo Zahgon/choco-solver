@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -38,67 +38,40 @@ public abstract class AbstractEnvironment implements IEnvironment {
 
     @Override
     public final int getWorldIndex() {
-        return currentWorld;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int getTimeStamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Factory pattern: new IStateBitSet objects are created by the environment
-     *
-     * @param size initial size of the IStateBitSet
-     * @return IStateBitSet
-     */
     @Override
     public IStateBitSet makeBitSet(int size) {
-        if (size < 32) {
-            return new OneWordS32BitSet(this, size);
-        } else if (size < 64) {
-            return new OneWordS64BitSet(this, size);
-        } else {
-            return new S64BitSet(this, size);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void worldPopUntil(int w) {
-        while (currentWorld > w) {
-            worldPop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void createSharedBipartiteSet(int size) {
         booleanSet = new BasicIndexedBipartiteSet(this, size);
     }
 
-    /**
-     * Factory pattern : shared StoredBitSetVector objects is return by the environment
-     *
-     * @return a shared bipartite set
-     */
     @Override
     public final BasicIndexedBipartiteSet getSharedBipartiteSetForBooleanVars() {
-        if (booleanSet == null) {
-            createSharedBipartiteSet(SIZE);
-        }
-        return booleanSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean fakeHistoryNeeded() {
-        return condition.satisfied();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void buildFakeHistoryOn(ICondition condition) {
-        this.condition = condition;
-        this.condition.set(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

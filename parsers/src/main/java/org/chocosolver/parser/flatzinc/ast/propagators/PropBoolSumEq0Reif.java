@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,40 +29,11 @@ public class PropBoolSumEq0Reif extends Propagator<BoolVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        int n = vars.length - 1;
-        if (vars[n].getLB() == 1) {
-            for (int i = 0; i < n; i++) {
-                vars[i].setToFalse(this);
-            }
-            setPassive();
-            return;
-        }
-        int firstOne = -1;
-        int secondOne = -1;
-        for (int i = 0; i < n; i++) {
-            if (vars[i].getLB() == 1) {
-                vars[n].setToFalse(this);
-                setPassive();
-                return;
-            }
-            if (vars[i].getUB() == 1) {
-                if (firstOne == -1) {
-                    firstOne = i;
-                } else if (secondOne == -1) {
-                    secondOne = i;
-                }
-            }
-        }
-        if (firstOne == -1) {
-            vars[n].setToTrue(this);
-            setPassive();
-        } else if (secondOne == -1 && vars[n].getUB() == 0) {
-            vars[firstOne].setToTrue(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

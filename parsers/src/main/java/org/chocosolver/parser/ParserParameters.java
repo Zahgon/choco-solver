@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,10 +19,15 @@ import org.chocosolver.solver.search.strategy.Search;
  * @since 16/06/2020
  */
 public class ParserParameters {
+
     public static class ResConf {
+
         final Search.Restarts pol;
+
         final int cutoff;
+
         final int offset;
+
         final double geo;
 
         public ResConf(Search.Restarts pol, int cutoff, double geo, int offset) {
@@ -37,13 +42,17 @@ public class ParserParameters {
         }
 
         public void declare(Solver solver) {
-            pol.declare(solver, cutoff, geo, offset);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static class LimConf {
-        final long time; // in ms
+
+        // in ms
+        final long time;
+
         final int sols;
+
         final int runs;
 
         public LimConf(long time, int sols, int runs) {

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,41 +31,20 @@ public abstract class PropLargeCSP<R extends LargeRelation> extends Propagator<I
     }
 
     public final R getRelation() {
-        return relation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int[] tuple = new int[vars.length];
-            for (int i = 0; i < vars.length; i++) {
-                tuple[i] = vars[i].getValue();
-            }
-            return ESat.eval(relation.isConsistent(tuple));
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("CSPLarge({");
-        for (int i = 0; i < vars.length; i++) {
-            if (i > 0) {
-                sb.append(", ");
-            }
-            sb.append(vars[i]).append(", ");
-        }
-        sb.append("})");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Extract the tuples from this internal data structure
-     * @return a tuples object
-     */
-    public Tuples extractTuples(){
-        return relation.convert();
+    public Tuples extractTuples() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

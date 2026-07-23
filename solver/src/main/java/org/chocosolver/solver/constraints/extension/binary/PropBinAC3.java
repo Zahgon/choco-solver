@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -36,22 +36,17 @@ public class PropBinAC3 extends PropBinCSP {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        reviseV0();
-        reviseV1();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (idxVarInProp == 0) {
-            reviseV1();
-        } else
-            reviseV0();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * updates the support for all values in the domain of v1, and remove unsupported values for v1
      */

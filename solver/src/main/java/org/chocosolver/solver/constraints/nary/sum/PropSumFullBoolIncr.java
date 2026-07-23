@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,6 +32,7 @@ public class PropSumFullBoolIncr extends PropSumFullBool {
      * Main reason this version exists.
      */
     private IStateInt bLB;
+
     /**
      * Sum of upper bounds maintained incrementally.
      * Main reason this version exists.
@@ -41,7 +42,6 @@ public class PropSumFullBoolIncr extends PropSumFullBool {
     /**
      * The filtering algorithm is triggered on some particular events.
      * This boolean indicates when the propagation should be executed.
-     *
      */
     private boolean doFilter;
 
@@ -63,74 +63,21 @@ public class PropSumFullBoolIncr extends PropSumFullBool {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            int i = 0, k;
-            int lb = 0, ub = 0;
-            for (; i < pos; i++) { // first the positive coefficients
-                if (vars[i].isInstantiated()) {
-                    k = vars[i].getLB();
-                    lb += k;
-                    ub += k;
-                } else {
-                    ub++;
-                }
-            }
-            for (; i < l; i++) { // then the negative ones
-                if (vars[i].isInstantiated()) {
-                    k = vars[i].getLB();
-                    lb -= k;
-                    ub -= k;
-                } else {
-                    lb--;
-                }
-            }
-            bLB.set(lb);
-            bUB.set(ub);
-        }
-        doFilter = false;
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (idxVarInProp < pos) {
-            int k = vars[idxVarInProp].getLB();
-            if (k == 1) {
-                bLB.add(1);
-                doFilter |= o != Operator.GE;
-            } else {
-                bUB.add(-1);
-                doFilter |= o != Operator.LE;
-            }
-        } else if (idxVarInProp < l) {
-            int k = vars[idxVarInProp].getLB();
-            if (k == 0) {
-                bLB.add(1);
-                doFilter |= o != Operator.GE;
-            } else {
-                bUB.add(-1);
-                doFilter |= o != Operator.LE;
-            }
-        } else {
-            doFilter = true;
-        }
-        if (doFilter) {
-            forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void prepare() {
-        sumLB = bLB.get();
-        sumUB = bUB.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected PropSum opposite(){
-        BoolVar[] bvars = new BoolVar[vars.length];
-        //noinspection SuspiciousSystemArraycopy
-        System.arraycopy(vars, 0, bvars, 0, bvars.length);
-        return new PropSumFullBoolIncr(bvars, pos, nop(o), b + nb(o));
+    protected PropSum opposite() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

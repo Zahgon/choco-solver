@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -38,25 +38,11 @@ public class PropOpposite extends Propagator<Variable> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        ESat op = original.isSatisfied();
-        if (op == ESat.TRUE) {
-            fails();
-        }
-        if (op == ESat.FALSE) {
-            setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        ESat op = original.isSatisfied();
-        if (op == ESat.TRUE) {
-            return ESat.FALSE;
-        }
-        if (op == ESat.FALSE) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -30,7 +30,6 @@ public class PropCondAllDiff_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * AllDifferent constraint for integer variables
      * Holds only on the subset of variables satisfying the given condition
@@ -47,24 +46,9 @@ public class PropCondAllDiff_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        int nb = 0;
-        for (IntVar v : vars) {
-            if (condition.holdOnVar(v)) {
-                nb++;
-            }
-        }
-        IntVar[] vs = new IntVar[nb];
-        for (IntVar v : vars) {
-            if (condition.holdOnVar(v)) {
-                nb--;
-                vs[nb] = v;
-            }
-        }
-        AlgoAllDiffAC filter = new AlgoAllDiffAC(vs, this);
-        filter.propagate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
@@ -72,24 +56,6 @@ public class PropCondAllDiff_AC extends Propagator<IntVar> {
     //***********************************************************************************
     @Override
     public ESat isEntailed() {
-        int nbInst = 0;
-        for (int i = 0; i < vars.length; i++) {
-            if (vars[i].isInstantiated()) {
-                nbInst++;
-                if (condition.holdOnVar(vars[i])) {
-                    for (int j = i + 1; j < vars.length; j++) {
-                        if (condition.holdOnVar(vars[j]))
-                            if (vars[j].isInstantiated() && vars[i].getValue() == vars[j].getValue()) {
-                                return ESat.FALSE;
-                            }
-                    }
-                }
-            }
-        }
-        if (nbInst == vars.length) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

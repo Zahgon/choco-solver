@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.parser.flatzinc.ast.declaration;
 
 import org.chocosolver.parser.flatzinc.ast.expression.EInt;
-
 import java.util.List;
 
 /*
@@ -34,18 +33,11 @@ public final class DManyInt extends Declaration {
     }
 
     public int[] getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder bf = new StringBuilder("{");
-        if (values.length > 0) {
-            bf.append(values[0]);
-            for (int i = 1; i < values.length; i++) {
-                bf.append(',').append(values[i]);
-            }
-        }
-        return bf.append('}').toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

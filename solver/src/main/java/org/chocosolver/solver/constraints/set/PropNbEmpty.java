@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -35,15 +35,18 @@ import org.chocosolver.util.tools.ArrayUtils;
 public class PropNbEmpty extends Propagator<Variable> {
 
     private SetVar[] sets;
+
     private IntVar nbEmpty;
+
     private int n;
+
     private ISet canBeEmpty, isEmpty;
+
     private IStateInt nbAlreadyEmpty, nbMaybeEmpty;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Restricts the number of empty sets
      * |{s in sets such that |s|=0}| = nbEmpty
@@ -52,7 +55,7 @@ public class PropNbEmpty extends Propagator<Variable> {
      * @param nbEmpty integer variable
      */
     public PropNbEmpty(SetVar[] sets, IntVar nbEmpty) {
-        super(ArrayUtils.append(sets, new Variable[]{nbEmpty}), PropagatorPriority.UNARY, true);
+        super(ArrayUtils.append(sets, new Variable[] { nbEmpty }), PropagatorPriority.UNARY, true);
         this.n = sets.length;
         this.sets = new SetVar[sets.length];
         for (int i = 0; i < sets.length; i++) {
@@ -69,114 +72,27 @@ public class PropNbEmpty extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx < vars.length - 1) {
-            return SetEventType.all();
-        } else {
-            return IntEventType.boundAndInst();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            int nbMin = 0;
-            int nbMax = 0;
-            canBeEmpty.clear();
-            isEmpty.clear();
-            for (int i = 0; i < n; i++) {
-                if (sets[i].getLB().size() == 0) {
-                    nbMax++;
-                    if (sets[i].getUB().size() == 0) {
-                        nbMin++;
-                        isEmpty.add(i);
-                    } else {
-                        canBeEmpty.add(i);
-                    }
-                }
-            }
-            nbAlreadyEmpty.set(nbMin);
-            nbMaybeEmpty.set(nbMax - nbMin);
-        }
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int v, int mask) throws ContradictionException {
-        if (v < n) {
-            if (canBeEmpty.contains(v)) {
-                if (sets[v].getLB().size() > 0) {
-                    canBeEmpty.remove(v);
-                    nbMaybeEmpty.add(-1);
-                } else {
-                    if (sets[v].getUB().size() == 0) {
-                        isEmpty.add(v);
-                        canBeEmpty.remove(v);
-                        nbMaybeEmpty.add(-1);
-                        nbAlreadyEmpty.add(1);
-                    }
-                }
-            }
-        }
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void filter() throws ContradictionException {
-        int nbMin = nbAlreadyEmpty.get();
-        int nbMax = nbMin + nbMaybeEmpty.get();
-        nbEmpty.updateBounds(nbMin, nbMax, this);
-        ///////////////////////////////////////
-        if (nbEmpty.isInstantiated() && nbMin < nbMax) {
-            if (nbEmpty.getValue() == nbMax) {
-                for (int i : canBeEmpty) {
-                    for (int j : sets[i].getUB()) {
-                        sets[i].remove(j, this);
-                    }
-                    canBeEmpty.remove(i);
-                    isEmpty.add(i);
-                }
-                setPassive();
-            }
-            if (nbEmpty.getValue() == nbMin) {
-                boolean allFixed = true;
-                for (int i : canBeEmpty) {
-                    if (sets[i].getUB().size() == 1) {
-                        int val = sets[i].getUB().iterator().next();
-                        sets[i].force(val, this);
-                        canBeEmpty.remove(i);
-                    } else {
-                        allFixed = false;
-                    }
-                }
-                if (allFixed) {
-                    setPassive();
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        int nbMin = 0;
-        int nbMax = 0;
-        for (int i = 0; i < n; i++) {
-            if (sets[i].getLB().size() == 0) {
-                nbMax++;
-                if (sets[i].getUB().size() == 0) {
-                    nbMin++;
-                }
-            }
-        }
-        if (nbEmpty.getLB() > nbMax || nbEmpty.getUB() < nbMin) {
-            return ESat.FALSE;
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

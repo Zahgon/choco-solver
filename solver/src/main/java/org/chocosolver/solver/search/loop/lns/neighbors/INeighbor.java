@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,11 +22,8 @@ import org.chocosolver.solver.exception.ContradictionException;
  */
 public interface INeighbor extends ICause {
 
-    /**
-     * Initialize this neighbor
-     */
-    default void init(){
-        // Intentionally left empty.
+    default void init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,19 +37,12 @@ public interface INeighbor extends ICause {
      */
     void fixSomeVariables() throws ContradictionException;
 
-    /**
-     * Use less restriction at the beginning of a LNS run in order to get better solutions Called
-     * when no solution was found during a LNS run (trapped into a local optimum)
-     */
-    default void restrictLess(){
-        // Intentionally left empty.
+    default void restrictLess() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true iff the search is in a complete mode (no fixed variable)
-     */
-    default boolean isSearchComplete(){
-        return false;
+    default boolean isSearchComplete() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

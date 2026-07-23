@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,7 +18,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.objects.PriorityQueue;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.Arrays;
 
 /**
@@ -32,23 +31,37 @@ import java.util.Arrays;
  * @author Charles Prud'homme (migration to choco3, debugging)
  * @since 17 apr. 2014
  */
-
 public final class PropSort extends Propagator<IntVar> {
 
-    private int n; // size of X, and obviously Y
+    // size of X, and obviously Y
+    private int n;
 
-    private PriorityQueue pQueue; // a priority queue
-    private IntVar[] x, y; // ref to X and Y, instead of vars
+    // a priority queue
+    private PriorityQueue pQueue;
+
+    // ref to X and Y, instead of vars
+    private IntVar[] x, y;
+
     private int[] f, fPrime;
+
     private int[][] xyGraph;
+
     private int[] dfsNodes;
+
     private int[] sccNumbers;
+
     private int currentSccNumber;
+
     private int[] tmpArray;
+
     private int[][] sccSequences;
+
     private TIntStack s1;
+
     private Stack2 s2;
+
     private int[] recupStack = new int[3];
+
     private int[] recupStack2 = new int[3];
 
     /**
@@ -60,8 +73,7 @@ public final class PropSort extends Propagator<IntVar> {
     public PropSort(IntVar[] x, IntVar[] y) {
         super(ArrayUtils.append(x, y), PropagatorPriority.LINEAR, false);
         if (x.length != y.length || x.length == 0) {
-            throw new IllegalArgumentException("PropSort Error: the two vectors "
-                    + "must be of the same (non zero) size");
+            throw new IllegalArgumentException("PropSort Error: the two vectors " + "must be of the same (non zero) size");
         }
         this.n = x.length;
         this.x = x;
@@ -78,45 +90,26 @@ public final class PropSort extends Propagator<IntVar> {
         this.s2 = new Stack2(this.n);
     }
 
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int[] _x = new int[this.n];
-            for (int i = 0; i < n; i++) {
-                _x[i] = x[i].getValue();
-            }
-            java.util.Arrays.sort(_x);
-
-            int i;
-            i = 0;
-            while (i < n && _x[i] == y[i].getValue()) {
-                i++;
-            }
-            return ESat.eval(i == n);
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void filter() throws ContradictionException {
         int i, jprime, tmp, j, k;
-
         for (i = 0; i < this.n; i++) {
             Arrays.fill(this.xyGraph[i], -1);
             Arrays.fill(this.sccSequences[i], -1);
         }
-
-
         /////////////////////////////////////////////////////////////
         // Normalizing the vectors...
         /////////////////////////////////////////////////////////////
         normalize(y);
-
         /////////////////////////////////////////////////////////////
         // Computing the perfect maching f... (optimized !)
         /////////////////////////////////////////////////////////////
@@ -126,9 +119,7 @@ public final class PropSort extends Propagator<IntVar> {
                 this.pQueue.addElement(i, x[i].getUB());
             }
         }
-
         this.f[0] = this.computeF(0);
-
         for (j = 1; j < this.n; j++) {
             for (i = 0; i < this.n; i++) {
                 if (x[i].getLB() > y[j - 1].getUB() && x[i].getLB() <= y[j].getUB()) {
@@ -137,29 +128,22 @@ public final class PropSort extends Propagator<IntVar> {
             }
             this.f[j] = this.computeF(j);
         }
-
         /////////////////////////////////////////////////////////////
         // Narrowing the upper bounds of y...
         /////////////////////////////////////////////////////////////
-
         for (i = 0; i < this.n; i++) {
             y[i].updateUpperBound(x[this.f[i]].getUB(), this);
         }
-
         /////////////////////////////////////////////////////////////
         // Computing the perfect maching f'... (optimized !)
         /////////////////////////////////////////////////////////////
-
         this.pQueue.clear();
-
         for (i = 0; i < this.n; i++) {
             if (intersect(n - 1, i)) {
                 this.pQueue.addElement(i, -x[i].getLB());
             }
         }
-
         this.fPrime[this.n - 1] = this.computeFPrime(this.n - 1);
-
         for (j = this.n - 2; j >= 0; j--) {
             for (i = 0; i < this.n; i++) {
                 if (x[i].getUB() < y[j + 1].getLB() && x[i].getUB() >= y[j].getLB()) {
@@ -168,44 +152,41 @@ public final class PropSort extends Propagator<IntVar> {
             }
             this.fPrime[j] = this.computeFPrime(j);
         }
-
         /////////////////////////////////////////////////////////////
         // Narrowing the lower bounds of y...
         /////////////////////////////////////////////////////////////
-
         for (i = 0; i < this.n; i++) {
             y[i].updateLowerBound(x[this.fPrime[i]].getLB(), this);
         }
-
         /////////////////////////////////////////////////////////////
         // Computing the strong connected components (optimized)...
         /////////////////////////////////////////////////////////////
-
-        for (j = 0; j < this.n; j++) { // for each y
+        for (j = 0; j < this.n; j++) {
+            // for each y
             tmp = 0;
-            jprime = this.f[j]; // jprime is the number of x associated with y_j
-            for (i = 0; i < this.n; i++) { // for each other y
+            // jprime is the number of x associated with y_j
+            jprime = this.f[j];
+            for (i = 0; i < this.n; i++) {
+                // for each other y
                 if (j != i && intersect(i, jprime)) {
                     this.xyGraph[j][tmp] = i;
                     tmp++;
                 }
             }
         }
-
         this.dfs();
-
         /////////////////////////////////////////////////////////////
         // Narrowing the lower bounds of x... (to be optimized)
         /////////////////////////////////////////////////////////////
-
         Arrays.fill(this.tmpArray, 0);
         for (i = 0; i < this.n; i++) {
             this.sccSequences[this.sccNumbers[i]][tmpArray[this.sccNumbers[i]]] = i;
             tmpArray[this.sccNumbers[i]]++;
         }
-
-        for (i = 0; i < this.n && this.sccSequences[i][0] != -1; i++) { // for each strongly connected component...
-            for (j = 0; j < this.n && this.sccSequences[i][j] != -1; j++) { // for each x of the component
+        for (i = 0; i < this.n && this.sccSequences[i][0] != -1; i++) {
+            // for each strongly connected component...
+            for (j = 0; j < this.n && this.sccSequences[i][j] != -1; j++) {
+                // for each x of the component
                 jprime = this.f[this.sccSequences[i][j]];
                 k = 0;
                 while (k < this.n && this.sccSequences[i][k] != -1 && x[jprime].getLB() > y[this.sccSequences[i][k]].getUB()) {
@@ -216,19 +197,18 @@ public final class PropSort extends Propagator<IntVar> {
                 x[jprime].updateLowerBound(y[this.sccSequences[i][k]].getLB(), this);
             }
         }
-
         /////////////////////////////////////////////////////////////
         // Narrowing the upper bounds of x... (to be optimized)
         /////////////////////////////////////////////////////////////
-
         Arrays.fill(this.tmpArray, 0);
         for (i = this.n - 1; i >= 0; i--) {
             this.sccSequences[this.sccNumbers[i]][tmpArray[this.sccNumbers[i]]] = i;
             tmpArray[this.sccNumbers[i]]++;
         }
-
-        for (i = 0; i < this.n && this.sccSequences[i][0] != -1; i++) { // for each strongly connected component...
-            for (j = 0; j < this.n && this.sccSequences[i][j] != -1; j++) { // for each x of the component
+        for (i = 0; i < this.n && this.sccSequences[i][0] != -1; i++) {
+            // for each strongly connected component...
+            for (j = 0; j < this.n && this.sccSequences[i][j] != -1; j++) {
+                // for each x of the component
                 jprime = this.f[this.sccSequences[i][j]];
                 k = 0;
                 while (k < this.n && this.sccSequences[i][k] != -1 && x[jprime].getUB() < y[this.sccSequences[i][k]].getLB()) {
@@ -245,20 +225,13 @@ public final class PropSort extends Propagator<IntVar> {
         for (int i = 1; i < this.n; i++) {
             y[i].updateLowerBound(y[i - 1].getLB(), this);
         }
-
         for (int i = this.n - 2; i >= 0; i--) {
             y[i].updateUpperBound(y[i + 1].getUB(), this);
         }
     }
 
-
     private boolean intersect(int y, int x) {
-        return (this.x[x].getLB() >= this.y[y].getLB() && this.x[x].getLB() <= this.y[y].getUB())
-                || (this.x[x].getUB() >= this.y[y].getLB() && this.x[x].getUB() <= this.y[y].getUB())
-                || (this.y[y].getLB() >= this.x[x].getLB() && this.y[y].getLB() <= this.x[x].getUB())
-                || (this.y[y].getUB() >= this.x[x].getLB() && this.y[y].getUB() <= this.x[x].getUB());
-
-
+        return (this.x[x].getLB() >= this.y[y].getLB() && this.x[x].getLB() <= this.y[y].getUB()) || (this.x[x].getUB() >= this.y[y].getLB() && this.x[x].getUB() <= this.y[y].getUB()) || (this.y[y].getLB() >= this.x[x].getLB() && this.y[y].getLB() <= this.x[x].getUB()) || (this.y[y].getUB() >= this.x[x].getLB() && this.y[y].getUB() <= this.x[x].getUB());
     }
 
     private int computeF(int j) throws ContradictionException {
@@ -269,7 +242,6 @@ public final class PropSort extends Propagator<IntVar> {
         if (x[i].getUB() < y[j].getLB()) {
             this.fails();
         }
-
         return i;
     }
 
@@ -281,17 +253,14 @@ public final class PropSort extends Propagator<IntVar> {
         if (x[i].getLB() > y[j].getUB()) {
             this.fails();
         }
-
         return i;
     }
-
 
     private void dfs() {
         Arrays.fill(this.dfsNodes, 0);
         this.s1.clear();
         this.s2.clear();
         this.currentSccNumber = 0;
-
         int i;
         for (i = 0; i < this.n; i++) {
             if (this.dfsNodes[i] == 0) {
@@ -323,7 +292,8 @@ public final class PropSort extends Propagator<IntVar> {
                 i++;
             }
         } else {
-            while (this.s2.peek(this.recupStack) && this.recupStack[2] < y[node].getLB()) {// the topmost component cannot reach "node".
+            while (this.s2.peek(this.recupStack) && this.recupStack[2] < y[node].getLB()) {
+                // the topmost component cannot reach "node".
                 while ((i = this.s1.pop()) != this.recupStack[0]) {
                     this.sccNumbers[i] = currentSccNumber;
                 }
@@ -344,7 +314,6 @@ public final class PropSort extends Propagator<IntVar> {
                 i++;
             }
         }
-
         this.dfsNodes[node] = 2;
     }
 
@@ -363,17 +332,19 @@ public final class PropSort extends Propagator<IntVar> {
         return flag;
     }
 
-
     //////////////////////
     //////////////////////
     //////////////////////
+    private static class Stack2 {
 
-
-    private static class Stack2  {
         private int[] roots;
+
         private int[] rightMosts;
+
         private int[] maxXs;
+
         private int n;
+
         private int nbElts = 0;
 
         public Stack2(int _n) {
@@ -384,63 +355,32 @@ public final class PropSort extends Propagator<IntVar> {
         }
 
         public boolean push(int root, int rightMost, int maxX) {
-            if (this.nbElts == this.n) {
-                return false;
-            }
-            this.roots[this.nbElts] = root;
-            this.rightMosts[this.nbElts] = rightMost;
-            this.maxXs[this.nbElts] = maxX;
-            this.nbElts++;
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean pop() {
-            if (this.isEmpty()) {
-                return false;
-            }
-            this.nbElts--;
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean pop(int[] x) {
-            if (this.isEmpty()) {
-                return false;
-            }
-            this.nbElts--;
-            x[0] = this.roots[this.nbElts];
-            x[1] = this.rightMosts[this.nbElts];
-            x[2] = this.maxXs[this.nbElts];
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean peek(int[] x) {
-            if (this.isEmpty()) {
-                return false;
-            }
-            x[0] = this.roots[this.nbElts - 1];
-            x[1] = this.rightMosts[this.nbElts - 1];
-            x[2] = this.maxXs[this.nbElts - 1];
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isEmpty() {
-            return (this.nbElts == 0);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void clear() {
-            this.nbElts = 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder s = new StringBuilder();
-            for (int i = 0; i < this.nbElts; i++) {
-                s.append(" <").append(this.roots[i]).append(", ")
-                        .append(this.rightMosts[i]).append(", ").append(this.maxXs[i]).append(">");
-            }
-            return s.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }
-

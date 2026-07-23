@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,9 +21,7 @@ import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.objects.IntList;
-
 import java.util.Random;
-
 import static org.chocosolver.util.tools.VariableUtils.searchSpaceSize;
 
 /**
@@ -44,17 +42,27 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
      * The way value is selected for a given variable
      */
     private IntValueSelector valueSelector = new ImpactValueSelector();
-    private final int aging; // aging parameter
-    private double[][] Ilabel; // impact per labeling
-    private int[] offsets; // initial lower bound of each variable
-    private int split; // domains are divided into at most 2^s subdomains
+
+    // aging parameter
+    private final int aging;
+
+    // impact per labeling
+    private double[][] Ilabel;
+
+    // initial lower bound of each variable
+    private int[] offsets;
+
+    // domains are divided into at most 2^s subdomains
+    private int split;
+
     private IStateDouble searchSpaceSize;
 
     private int currentVar = -1, currentVal = -1;
 
     private IntList bests = new IntList();
 
-    private Random random; //  a random object to break ties
+    //  a random object to break ties
+    private Random random;
 
     private int nodeImpact;
 
@@ -62,13 +70,17 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
 
     private boolean initOnly;
 
-    private boolean asgntFailed; // does the assignment leads to a failure
+    // does the assignment leads to a failure
+    private boolean asgntFailed;
 
-    private boolean learnsAndFails; // does the learning pahse leads to a failure
+    // does the learning pahse leads to a failure
+    private boolean learnsAndFails;
 
-    private long initTimeLimit = Integer.MAX_VALUE; // a time limit for init()
+    // a time limit for init()
+    private long initTimeLimit = Integer.MAX_VALUE;
 
-    private long reevalTimeLimit = Integer.MAX_VALUE; // a time limit for init()
+    // a time limit for init()
+    private long reevalTimeLimit = Integer.MAX_VALUE;
 
     private int idx = 0;
 
@@ -86,8 +98,8 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
      * @param seed          a seed for random
      * @param initOnly      only apply the initialisation phase, do not update impact thereafter
      */
-    public ImpactBased(IntVar[] ivariables, IntValueSelector valueSelector,
-                       int alpha, int split, int nodeImpact, long seed, boolean initOnly) { //TODO: node impacts
+    public ImpactBased(IntVar[] ivariables, IntValueSelector valueSelector, int alpha, int split, int nodeImpact, long seed, boolean initOnly) {
+        //TODO: node impacts
         super(ivariables);
         if (valueSelector != null) {
             this.valueSelector = valueSelector;
@@ -102,179 +114,37 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
     }
 
     public ImpactBased(IntVar[] vars, int i, int i1, int i2, long seed, boolean initOnly) {
-        this(vars,
-                null,
-                2,
-                512,
-                2048,
-                0,
-                initOnly);
+        this(vars, null, 2, 512, 2048, 0, initOnly);
     }
 
     @Override
     public Decision<IntVar> computeDecision(IntVar variable) {
-        if (variable == null || variable.isInstantiated()) {
-            return null;
-        }
-        if (currentVar == -1 || vars[currentVar] != variable) {
-            // retrieve indice of the variable in vars
-            for (int i = 0; i < vars.length; i++) {
-                if (vars[i] == variable) {
-                    currentVar = i;
-                }
-            }
-            assert vars[currentVar] == variable;
-        }
-        currentVal = valueSelector.selectValue(variable);
-        return makeIntDecision(variable, currentVal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<IntVar> getDecision() {
-        reevaluateImpact();
-        IntVar best = null;
-        // 1. first select the variable with the largest impact
-        bests.clear();
-        double bestImpact = Double.NEGATIVE_INFINITY;
-        for (int i = 0; i < vars.length; i++) {
-            if (!vars[i].isInstantiated()) {
-                double imp = computeImpact(i);
-                assert !Double.isNaN(imp);
-                if (imp > bestImpact) {
-                    bests.clear();
-                    bests.add(i);
-                    bestImpact = imp;
-                } else if (imp == bestImpact) {
-                    bests.add(i);
-                }
-            }
-        }
-        if (bests.size() > 0) {
-            // 2. select the variable
-            currentVar = bests.get(random.nextInt(bests.size()));
-            best = vars[currentVar];
-        }
-        return computeDecision(best);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean init() {
-        long tl = System.currentTimeMillis() + this.initTimeLimit;
-        if (!initOnly && !model.getSolver().getSearchMonitors().contains(this)) {
-            model.getSolver().plugMonitor(this);
-        }
-        // 0. Data structure construction
-        Ilabel = new double[vars.length][];
-        offsets = new int[vars.length];
-        // 1. Estimation of assignment and variable impacts
-        double before = searchSpaceSize(vars);
-        searchSpaceSize.set(before);
-        learnsAndFails = false;
-        loop:
-        for (int i = 0; i < vars.length; i++) {
-            IntVar v = vars[i];
-            int offset = v.getLB();
-            int UB = v.getUB();
-            int dsz = UB - offset + 1;//v.getDomainSize();
-            if (!v.isInstantiated()) { // if the variable is not instantiated
-                Ilabel[i] = new double[v.hasEnumeratedDomain() ? dsz : 1];
-                offsets[i] = offset;
-
-                if (v.hasEnumeratedDomain()) {
-                    if (v.getDomainSize() < split) { // try each value
-                        DisposableValueIterator it = v.getValueIterator(true);
-                        while (it.hasNext()) {
-                            if (System.currentTimeMillis() > tl) {
-                                break loop;
-                            }
-                            int a = it.next();
-                            double im = computeImpact(v, a, before);
-                            Ilabel[i][a - offset] = im;
-                        }
-                        it.dispose();
-                    } else { // estimate per subdomains
-                        int size = dsz / split;
-                        int a, b;
-                        DisposableValueIterator it = v.getValueIterator(true);
-                        while (it.hasNext()) {
-                            int step = 0;
-                            if (System.currentTimeMillis() > tl) {
-                                break loop;
-                            }
-                            a = b = it.next();
-                            while (step < size && it.hasNext()) {
-                                b = it.next();
-                                step++;
-                            }
-                            double im = computeImpactB(v, a, b, before);
-                            for (int j = a; j <= b; j++) {
-                                Ilabel[i][j - offset] = im;
-                            }
-                        }
-                        it.dispose();
-                    }
-                } else {
-                    if (System.currentTimeMillis() > tl) {
-                        break;
-                    }
-                    // A. choose 3 values in the domain to have an estimation of the impact
-                    double i1 = computeImpact(v, v.getLB(), before);
-                    double i2 = computeImpact(v, v.getUB(), before);
-                    double i3 = computeImpact(v, (v.getLB() + v.getUB()) / 2, before);
-                    Ilabel[i][0] = (i1 + i2 + i3) / 3d;
-                }
-            }
-        }
-        if (learnsAndFails) {
-            // If the initialisation detects a failure, then the problem has no solution!
-            learnsAndFails = false;
-//            solver.getEngine().fails(this, lAfVar, "Impact::init:: detect failures");
-            return false;
-        } else if (System.currentTimeMillis() > tl) {
-            if (model.getSettings().warnUser()) {
-                model.getSolver().getErr().print("impact Search stops its init phase -- reach time limit!");
-            }
-            for (int i = 0; i < vars.length; i++) {  // create arrays to avoid null pointer errors
-                IntVar v = vars[i];
-                int offset = v.getLB();
-                int UB = v.getUB();
-                int dsz = UB - offset + 1;//v.getDomainSize();
-                if (!v.isInstantiated() && Ilabel[i] == null) {
-                    Ilabel[i] = new double[v.hasEnumeratedDomain() ? dsz : 1];
-                    offsets[i] = offset;
-                }
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        if (!initOnly && model.getSolver().getSearchMonitors().contains(this)) {
-            model.getSolver().unplugMonitor(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onContradiction(ContradictionException cex) {
-        asgntFailed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterDownBranch(boolean left) {
-        if (left) {
-            if (currentVar > -1) { // if the decision was computed by another strategy
-                if (asgntFailed) {
-                    updateImpact(1.0d, currentVar, currentVal);
-                } else {
-                    double sssz = searchSpaceSize(vars);
-                    updateImpact(sssz / searchSpaceSize.get(), currentVar, currentVal);
-                    searchSpaceSize.set(sssz);
-                }
-                currentVar = -1;
-            }
-            asgntFailed = false; // to handle cases where a contradiction was thrown, but the decision was computed outside
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,7 +256,7 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
 
     private void reevaluateImpact() {
         if (!initOnly && nodeImpact > 0 && model.getSolver().getNodeCount() % nodeImpact == 0) {
-//            System.out.printf("[r] ...");
+            //            System.out.printf("[r] ...");
             long tl = System.currentTimeMillis() + this.reevalTimeLimit;
             double before = searchSpaceSize.get();
             learnsAndFails = false;
@@ -394,15 +264,17 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
                 IntVar v = vars[idx];
                 int dsz = v.getDomainSize();
                 if (System.currentTimeMillis() > tl) {
-//                    System.out.printf(".. %.2f%%\n", (i * 100D /  vars.length));
+                    //                    System.out.printf(".. %.2f%%\n", (i * 100D /  vars.length));
                     if (learnsAndFails) {
                         learnsAndFails = false;
                     }
                     return;
                 }
-                if (!v.isInstantiated()) { // if the variable is not instantiated
+                if (!v.isInstantiated()) {
+                    // if the variable is not instantiated
                     if (v.hasEnumeratedDomain()) {
-                        if (v.getDomainSize() < split) { // try each value
+                        if (v.getDomainSize() < split) {
+                            // try each value
                             DisposableValueIterator it = v.getValueIterator(true);
                             while (it.hasNext()) {
                                 int a = it.next();
@@ -411,7 +283,8 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
                                 updateImpact(im, idx, a);
                             }
                             it.dispose();
-                        } else { // estimate per subdomains
+                        } else {
+                            // estimate per subdomains
                             int size = dsz / split;
                             int a, b;
                             DisposableValueIterator it = v.getValueIterator(true);
@@ -446,7 +319,7 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
             if (learnsAndFails) {
                 learnsAndFails = false;
             }
-//            System.out.printf(".. 100%%\n");
+            //            System.out.printf(".. 100%%\n");
         }
     }
 
@@ -454,31 +327,7 @@ public class ImpactBased extends AbstractStrategy<IntVar> implements IMonitorDow
 
         @Override
         public int selectValue(IntVar var) {
-            bests.clear();
-            double bestImpact = Double.POSITIVE_INFINITY;
-            if (var.hasEnumeratedDomain()) {
-                DisposableValueIterator it = var.getValueIterator(true);
-                int o = offsets[currentVar];
-                while (it.hasNext()) {
-                    int val = it.next();
-                    double impact = Ilabel[currentVar][val - o];
-                    if (impact < bestImpact) {
-                        bests.clear();
-                        bests.add(val);
-                        bestImpact = impact;
-                    } else if (impact == bestImpact) {
-                        bests.add(val);
-                    }
-                }
-                it.dispose();
-
-                currentVal = bests.get(random.nextInt(bests.size()));
-            } else {
-                int lb = var.getLB();
-                int ub = var.getUB();
-                currentVal = random.nextBoolean() ? lb : ub;
-            }
-            return currentVal;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

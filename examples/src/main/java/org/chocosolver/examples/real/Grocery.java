@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.examples.AbstractProblem;
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.RealVar;
-
 import static org.chocosolver.solver.search.strategy.Search.inputOrderUBSearch;
 
 /**
@@ -36,53 +35,26 @@ import static org.chocosolver.solver.search.strategy.Search.inputOrderUBSearch;
  */
 public class Grocery extends AbstractProblem {
 
-
     IntVar[] itemCost;
-    RealVar[] realitemCost;
 
+    RealVar[] realitemCost;
 
     @Override
     public void buildModel() {
-        model = new Model();
-        double epsilon = 0.000001d;
-        // 4 integer variables (price in cents)
-        itemCost = model.intVarArray("item", 4, 1, 711, true);
-        // views as real variables to be used by Ibex
-        realitemCost = model.realIntViewArray(itemCost, epsilon);
-        model.realIbexGenericConstraint("{0} + {1} + {2} + {3} = 711", realitemCost).post();
-        model.realIbexGenericConstraint("{0} * {1}/100 * {2}/100 * {3}/100 = 711", realitemCost).post();
-        // symmetry breaking
-        model.realIbexGenericConstraint("{0} <= {1};{1} <= {2};{2} <= {3}", realitemCost).post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        // choco branching
-        model.getSolver().showStatistics();
-        model.getSolver().showSolutions();
-        model.getSolver().setSearch(inputOrderUBSearch(itemCost));
-        // ibex branching
-        //		solver.set(new AssignmentInterval(realitemCost, new Cyclic(realitemCost), new RealDomainMiddle()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-
-        System.out.println("*******");
-        int sum = 0;
-        long prod = 1;
-        for (int i = 0; i < 4; i++) {
-            sum += (int) realitemCost[i].getUB();
-            prod *= itemCost[i].getValue();
-            System.out.println("item " + i + " : " + itemCost[i].getValue());
-        }
-        prod /= 1000000;
-        System.out.println("sum = " + sum + " instead of 711");
-        System.out.println("prod = " + prod + " instead of 711");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new Grocery().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -32,13 +31,11 @@ public class PropIntCstNotMemberSet extends Propagator<SetVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int cst;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Propagator for Member constraint: cst is not in setVar
      *
@@ -46,27 +43,20 @@ public class PropIntCstNotMemberSet extends Propagator<SetVar> {
      * @param cst a constant (int)
      */
     public PropIntCstNotMemberSet(SetVar setVar, int cst) {
-        super(new SetVar[]{setVar}, PropagatorPriority.UNARY, false);
+        super(new SetVar[] { setVar }, PropagatorPriority.UNARY, false);
         this.cst = cst;
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-		vars[0].remove(cst,this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-		if(vars[0].getLB().contains(cst)){
-			return ESat.FALSE;
-		}else if(vars[0].getUB().contains(cst)){
-			return ESat.UNDEFINED;
-		}else{
-			return ESat.TRUE;
-		}
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

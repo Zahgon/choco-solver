@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 10/05/13
  * Time: 01:32
  */
-
 package org.chocosolver.solver.constraints.nary.element;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -22,7 +21,6 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import static java.lang.Integer.MAX_VALUE;
 import static java.lang.Integer.MIN_VALUE;
 import static java.lang.Math.max;
@@ -39,17 +37,17 @@ public class PropElementV_fast extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private IntVar var, index;
+
     private int offset;
+
     private final boolean fast;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public PropElementV_fast(IntVar value, IntVar[] values, IntVar index, int offset, boolean fast) {
-        super(ArrayUtils.append(new IntVar[]{value, index}, values), PropagatorPriority.LINEAR, false);
+        super(ArrayUtils.append(new IntVar[] { value, index }, values), PropagatorPriority.LINEAR, false);
         this.var = vars[0];
         this.index = vars[1];
         this.offset = offset;
@@ -58,42 +56,7 @@ public class PropElementV_fast extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        boolean filter;
-        do {
-            filter = index.updateBounds(offset, vars.length + offset - 3, this);
-            int lb = index.getLB();
-            int ub = index.getUB();
-            int min = MAX_VALUE / 2;
-            int max = MIN_VALUE / 2;
-            // 1. bottom up loop
-            for (int i = lb; i <= ub; i = index.nextValue(i)) {
-                if (disjoint(var, vars[2 + i - offset])) {
-                    filter |= index.removeValue(i, this);
-                }
-                min = min(min, vars[2 + i - offset].getLB());
-                max = max(max, vars[2 + i - offset].getUB());
-            }
-            // 2. top-down loop for bounded domains
-            if (!index.hasEnumeratedDomain()) {
-                if (index.getUB() < ub) {
-                    for (int i = ub - 1; i >= lb; i = index.previousValue(i)) {
-                        if (disjoint(var, vars[2 + i - offset])) {
-                            filter |= index.removeValue(i, this);
-                        } else break;
-                    }
-                }
-            }
-            filter |= var.updateBounds(min, max, this);
-            if (index.isInstantiated()) {
-                filter |= propagateEquality(var, vars[2 + index.getValue() - offset]);
-            }
-        } while (filter);
-        if (var.isInstantiated() && index.isInstantiated()) {
-            IntVar v = vars[2 + index.getValue() - offset];
-            if (v.isInstantiated() && v.getValue() == var.getValue()) {
-                setPassive();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean propagateEquality(IntVar a, IntVar b) throws ContradictionException {
@@ -143,30 +106,6 @@ public class PropElementV_fast extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        int lb = index.getLB();
-        int ub = index.getUB();
-        int min = MAX_VALUE / 2;
-        int max = MIN_VALUE / 2;
-        int val = var.getLB();
-        boolean exists = false;
-        for (int i = lb; i <= ub; i = index.nextValue(i)) {
-            int j = 2 + i - offset;
-            if (j >= 2 && j < vars.length) {
-                min = min(min, vars[j].getLB());
-                max = max(max, vars[j].getUB());
-                exists |= vars[j].contains(val);
-            }
-        }
-        if (min > var.getUB() || max < var.getLB()) {
-            return ESat.FALSE;
-        }
-        if (var.isInstantiated() && !exists) {
-            return ESat.FALSE;
-        }
-        if (var.isInstantiated() && min == max) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

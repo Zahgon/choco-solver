@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,10 +13,8 @@ import org.chocosolver.examples.AbstractProblem;
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.Solution;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static java.lang.System.out;
 
 /**
@@ -27,92 +25,47 @@ import static java.lang.System.out;
  *
  * @author Jean-Guillaume Fages
  */
-public class BinPacking extends AbstractProblem{
+public class BinPacking extends AbstractProblem {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    int nbItems;
 
-	int nbItems;
-	IntVar[] bins;
-	int[] weights;
-	int nbBins;
-	IntVar[] loads;
-	IntVar minLoad;
+    IntVar[] bins;
+
+    int[] weights;
+
+    int nbBins;
+
+    IntVar[] loads;
+
+    IntVar minLoad;
+
     List<Solution> solutions = new ArrayList<>();
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public void buildModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void buildModel() {
-		model = new Model("bin packing sample");
-		// input
-		nbItems = d1_w.length;
-		weights = d1_w;
-		nbBins = d1_nb;
-		// variables
-		bins = model.intVarArray("bin", nbItems, 0, nbBins - 1, false);
-		loads = model.intVarArray("load", nbBins, 0, 1000, true);
-		minLoad = model.intVar("minLoad", 0, 1000, true);
-		model.binPacking(bins, weights, loads, 0).post();
-		model.min(minLoad, loads).post();
-	}
+    @SuppressWarnings("ConstantConditions")
+    @Override
+    public void solve() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("ConstantConditions")
-	@Override
-	public void solve() {
-		int nbOpt = 2;
-		int mode = 0;
-		switch (mode) {
-			case 0:// to check
-				model.arithm(minLoad, "=", 17).post();
-				while (model.getSolver().solve()) {
-					solutions.add(new Solution(model).record());
-					nbOpt++;
-				}
-				out.println("There are " + nbOpt + " optima");
-				for (Solution s : solutions) {
-					out.println(s);
-				}
-				break;
-			case 1:// one step approach (could be slow)
-				// non-strict optimization
-				model.setObjective(true, minLoad);
-				while (model.getSolver().solve()) ;
-				break;
-			case 2:// two step approach (find and prove optimum, then enumerate)
-				model.setObjective(true, minLoad);
-				int opt = -1;
-				while (model.getSolver().solve()) {
-					out.println("better solution found : " + minLoad);
-					opt = minLoad.getValue();
-				}
-				if (opt != -1) {
-					model.getSolver().reset();
-					model.arithm(minLoad, "=", opt).post();
-					model.clearObjective();
-					while (model.getSolver().solve()) {
-						nbOpt++;
-					}
-					out.println("There are " + nbOpt + " optima");
-				}
-				break;
-			default:
-				throw new UnsupportedOperationException();
-		}
-	}
+    //***********************************************************************************
+    // DATA
+    //***********************************************************************************
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//***********************************************************************************
-	// DATA
-	//***********************************************************************************
+    private final static int[] d1_w = new int[] { 2, 5, 3, 4, 12, 9, 1, 0, 5, 6, 2, 4 };
 
-	public static void main(String[] args){
-	    new BinPacking().execute(args);
-	}
-	private final static int[] d1_w = new int[]{
-			2,5,3,4,12,9,1,0,5,6,2,4
-	};
-	private final static int d1_nb = 3;
+    private final static int d1_nb = 3;
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,6 +24,7 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet
 public class PropLargeFC extends PropLargeCSP<LargeRelation> {
 
     private final int[] currentTuple;
+
     private final IntIterableBitSet vrms;
 
     private PropLargeFC(IntVar[] vars, LargeRelation relation) {
@@ -36,33 +37,22 @@ public class PropLargeFC extends PropLargeCSP<LargeRelation> {
         this(vars, RelationFactory.makeLargeRelation(tuples, vars));
     }
 
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        forcePropagate(PropagatorEventType.FULL_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("CSPLarge({");
-        for (int i = 0; i < vars.length; i++) {
-            if (i > 0) {
-                sb.append(", ");
-            }
-            sb.append(vars[i]).append(", ");
-        }
-        sb.append("})");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     private void filter() throws ContradictionException {
         boolean stop = false;
         int nbUnassigned = 0;
@@ -83,7 +73,6 @@ public class PropLargeFC extends PropLargeCSP<LargeRelation> {
             if (nbUnassigned == 1) {
                 vrms.clear();
                 vrms.setOffset(vars[index].getLB());
-
                 int ub = vars[index].getUB();
                 for (int val = vars[index].getLB(); val <= ub; val = vars[index].nextValue(val)) {
                     currentTuple[index] = val;

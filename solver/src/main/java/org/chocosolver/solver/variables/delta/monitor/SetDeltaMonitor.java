@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,12 +24,17 @@ import org.chocosolver.util.procedure.IntProcedure;
 public class SetDeltaMonitor extends TimeStampedObject implements ISetDeltaMonitor {
 
     private final ISetDelta delta;
-    private final int[] first; // references, in variable delta value to propagate, to un propagated values
-    private final int[] frozenFirst, frozenLast; // same as previous while the recorder is frozen, to allow "concurrent modifications"
+
+    // references, in variable delta value to propagate, to un propagated values
+    private final int[] first;
+
+    // same as previous while the recorder is frozen, to allow "concurrent modifications"
+    private final int[] frozenFirst, frozenLast;
+
     private final ICause propagator;
 
     public SetDeltaMonitor(ISetDelta delta, ICause propagator) {
-		super(delta.getEnvironment());
+        super(delta.getEnvironment());
         this.delta = delta;
         this.first = new int[2];
         this.frozenFirst = new int[2];
@@ -39,45 +44,16 @@ public class SetDeltaMonitor extends TimeStampedObject implements ISetDeltaMonit
 
     @Override
     public void freeze() {
-		if (needReset()) {
-            delta.lazyClear();
-			for (int i = 0; i < 2; i++) {
-				this.first[i] = 0;
-			}
-			resetStamp();
-		}
-        assert this.getTimeStamp() == ((TimeStampedObject)delta).getTimeStamp()
-                        :"Delta and monitor desynchronized. deltamonitor.freeze() is called " +
-                        "but no value has been removed since the last call.";
-        for (int i = 0; i < 2; i++) {
-            this.frozenFirst[i] = first[i]; // freeze indices
-            this.first[i] = this.frozenLast[i] = delta.getSize(i);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unfreeze() {
-        delta.lazyClear();    // fix 27/07/12
-        resetStamp();
-        for (int i = 0; i < 2; i++) {
-            this.first[i] = delta.getSize(i);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEach(IntProcedure proc, SetEventType evt) throws ContradictionException {
-        int x;
-        if (evt == SetEventType.ADD_TO_KER) {
-            x = ISetDelta.LB;
-        } else if (evt == SetEventType.REMOVE_FROM_ENVELOPE) {
-            x = ISetDelta.UB;
-        } else {
-            throw new UnsupportedOperationException("The event in parameter should be ADD_TO_KER or REMOVE_FROM_ENVELOPE");
-        }
-        for (int i = frozenFirst[x]; i < frozenLast[x]; i++) {
-            if (delta.getCause(i, x) != propagator) {
-                proc.execute(delta.get(i, x));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,7 +23,6 @@ public class PropCircuit_AntiArboFiltering extends PropCircuit_ArboFiltering {
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public PropCircuit_AntiArboFiltering(IntVar[] succs, int offSet, CircuitConf conf) {
         super(succs, offSet, conf);
     }
@@ -31,39 +30,7 @@ public class PropCircuit_AntiArboFiltering extends PropCircuit_ArboFiltering {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
-	protected void filterFromDom(int duplicatedNode) throws ContradictionException {
-		for (int i = 0; i < n + 1; i++) {
-			connectedGraph.getSuccOf(i).clear();
-			connectedGraph.getPredOf(i).clear();
-		}
-		for (int i = 0; i < n; i++) {
-			int ub = vars[i].getUB();
-			for (int y = vars[i].getLB(); y <= ub; y = vars[i].nextValue(y)) {
-				if (y - offSet == duplicatedNode) {
-					connectedGraph.addArc(n, i);
-				}else {
-					connectedGraph.addArc(y - offSet, i);
-				}
-			}
-		}
-		if (domFinder.findDominators()) {
-			for (int x = 0; x < n; x++) {
-				int ub = vars[x].getUB();
-				for (int y = vars[x].getLB(); y <= ub; y = vars[x].nextValue(y)) {
-					if(y-offSet!=duplicatedNode) {
-						if (domFinder.isDomminatedBy(y - offSet,x)) {
-							if(x==duplicatedNode) {
-								throw new UnsupportedOperationException();
-							}
-							vars[x].removeValue(y, this);
-						}
-					}
-				}
-			}
-		} else {
-			// "the source cannot reach all nodes"
-			fails();
-		}
-	}
+    protected void filterFromDom(int duplicatedNode) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

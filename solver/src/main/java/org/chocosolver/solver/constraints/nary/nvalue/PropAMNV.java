@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,7 +18,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.ESat;
-
 import static org.chocosolver.solver.constraints.PropagatorPriority.CUBIC;
 import static org.chocosolver.util.tools.ArrayUtils.concat;
 
@@ -34,15 +33,15 @@ public class PropAMNV extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private G graph;
+
     private F heur;
+
     private R[] rules;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates a propagator for the atMostNValues constraint
      * The number of distinct values in X is at most equal to N
@@ -58,42 +57,26 @@ public class PropAMNV extends Propagator<IntVar> {
     //***********************************************************************************
     // ALGORITHMS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int i) {
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            graph.update();
-        }
-        heur.prepare();
-        do {
-            heur.computeMIS();
-            for (R rule : rules) {
-                rule.filter(vars, graph, heur, this);
-            }
-        } while (heur.hasNextMIS());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (idxVarInProp < vars.length - 1) {
-            graph.update(idxVarInProp);
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public ESat isEntailed() {
-        // this is only a redundant propagator (solution checking uses the default NValue propagator)
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

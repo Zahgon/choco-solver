@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,9 +21,7 @@ import org.chocosolver.util.objects.graphs.DirectedGraph;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetType;
 import org.chocosolver.util.procedure.UnaryIntProcedure;
-
 import java.util.BitSet;
-
 import static org.chocosolver.solver.constraints.PropagatorPriority.QUADRATIC;
 import static org.chocosolver.util.tools.ArrayUtils.concat;
 
@@ -45,24 +43,32 @@ public class PropAtLeastNValues_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n, n2;
+
     private DirectedGraph digraph;
+
     private int[] nodeSCC;
+
     private BitSet free;
+
     private UnaryIntProcedure<Integer> remProc;
+
     private final IIntDeltaMonitor[] idms;
+
     private StrongConnectivityFinder SCCfinder;
+
     // for augmenting matching (BFS)
     private int[] father;
+
     private BitSet in;
+
     private TIntIntHashMap map;
+
     private int[] fifo;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * AtLeastNValues Propagator (similar to SoftAllDiff)
      * The number of distinct values in vars is at least nValues
@@ -107,7 +113,6 @@ public class PropAtLeastNValues_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // Initialization
     //***********************************************************************************
-
     private void buildDigraph() {
         for (int i = 0; i < n2; i++) {
             digraph.getSuccOf(i).clear();
@@ -132,14 +137,13 @@ public class PropAtLeastNValues_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // MATCHING
     //***********************************************************************************
-
     private int repairMatching() throws ContradictionException {
         for (int i = free.nextSetBit(0); i >= 0 && i < n; i = free.nextSetBit(i + 1)) {
             tryToMatch(i);
         }
         int card = 0;
         for (int i = 0; i < n; i++) {
-            if (digraph.getPredOf(i).size()>0) {
+            if (digraph.getPredOf(i).size() > 0) {
                 card++;
             }
         }
@@ -187,7 +191,6 @@ public class PropAtLeastNValues_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // PRUNING
     //***********************************************************************************
-
     private void buildSCC() {
         digraph.removeNode(n2);
         digraph.removeNode(n2 + 1);
@@ -258,75 +261,22 @@ public class PropAtLeastNValues_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            if (n2 < n + vars[n].getLB()) {
-                fails(); // TODO: could be more precise, for explanation purpose
-            }
-            buildDigraph();
-        }
-        digraph.removeNode(n2);
-        digraph.removeNode(n2 + 1);
-        free.clear();
-        for (int i = 0; i < n; i++) {
-            if (digraph.getPredOf(i).size() == 0) {
-                free.set(i);
-            }
-        }
-        for (int i = n; i < n2; i++) {
-            if (digraph.getSuccOf(i).size() == 0) {
-                free.set(i);
-            }
-        }
-        int card = repairMatching();
-        vars[n].updateUpperBound(card, this);
-        if (vars[n].getLB() == card) {
-            filter();
-        }
-        for (int i = 0; i < idms.length; i++) {
-            idms[i].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        if (varIdx < n) {
-            idms[varIdx].freeze();
-            idms[varIdx].forEachRemVal(remProc.set(varIdx));
-            idms[varIdx].unfreeze();
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public ESat isEntailed() {
-        BitSet values = new BitSet(n2);
-        BitSet mandatoryValues = new BitSet(n2);
-        IntVar v;
-        int ub;
-        for (int i = 0; i < n; i++) {
-            v = vars[i];
-            ub = v.getUB();
-            if (v.isInstantiated()) {
-                mandatoryValues.set(map.get(ub));
-            }
-            for (int j = v.getLB(); j <= ub; j++) {
-                values.set(map.get(j));
-            }
-        }
-        if (mandatoryValues.cardinality() >= vars[n].getUB()) {
-            return ESat.TRUE;
-        }
-        if (values.cardinality() < vars[n].getLB()) {
-            return ESat.FALSE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class DirectedRemProc implements UnaryIntProcedure<Integer> {
@@ -334,14 +284,12 @@ public class PropAtLeastNValues_AC extends Propagator<IntVar> {
         private int idx;
 
         public void execute(int i) throws ContradictionException {
-            digraph.removeArc(idx, map.get(i));
-            digraph.removeArc(map.get(i), idx);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public UnaryIntProcedure set(Integer integer) {
-            this.idx = integer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

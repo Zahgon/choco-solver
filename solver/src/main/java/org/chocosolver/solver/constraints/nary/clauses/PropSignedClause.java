@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,7 +21,6 @@ import org.chocosolver.util.ESat;
 import org.chocosolver.util.objects.ValueSortedMap;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeSet;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import static org.chocosolver.util.ESat.FALSE;
 import static org.chocosolver.util.ESat.TRUE;
 import static org.chocosolver.util.ESat.UNDEFINED;
@@ -41,30 +40,36 @@ public class PropSignedClause extends Propagator<IntVar> {
      * Free mask
      */
     private static final byte F0 = 0b00;
+
     /**
      * Mask that indicates pos[0] as false
      */
     private static final byte F1 = 0b01;
+
     /**
      * Mask that indicates pos[1] as false
      */
     protected static final byte F2 = 0b10;
+
     /**
      * Store which pos, among 0 and 1, are false
      */
     private byte FL;
+
     /**
      * List of variables this propagators deal with.
      */
     private final IntVar[] mvars;
 
     private final int[] bounds;
+
     /**
      * Literals of the clauses. Use to always get at position 0 a free literal.
      */
     private final int[] pos;
 
     private final Solver mSolver;
+
     /**
      * Store label of last activity
      */
@@ -80,33 +85,16 @@ public class PropSignedClause extends Propagator<IntVar> {
         }
     }
 
-    /**
-     * Create a {@link PropSignedClause} instance considering that 'ranges' are allowed:
-     * <p/>
-     * ( ... &or; vars[i] &isin; ranges[i] &or; ... )
-     *
-     * @param vars set of variables
-     * @param ranges set of allowed ranges
-     * @return a instance of {@link PropSignedClause}
-     */
-    public static PropSignedClause makeFromIn(IntVar[] vars, IntIterableRangeSet[] ranges){
-        return new PropSignedClause(vars, ranges, true);
+    public static PropSignedClause makeFromIn(IntVar[] vars, IntIterableRangeSet[] ranges) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link PropSignedClause} instance considering that 'ranges' are forbidden:
-     * <p/>
-     * ( ... &or; vars[i] &notin; ranges[i] &or; ... )
-     * @param vars set of variables
-     * @param ranges set of allowed ranges
-     * @return a instance of {@link PropSignedClause}
-     */
-    public static PropSignedClause makeFromOut(IntVar[] vars, IntIterableRangeSet[] ranges){
-        return new PropSignedClause(vars, ranges, false);
+    public static PropSignedClause makeFromOut(IntVar[] vars, IntIterableRangeSet[] ranges) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PropSignedClause(IntVar[] vars, IntIterableRangeSet[] ranges, boolean in) {
-        super(new IntVar[]{vars[0], vars[1]}, computePriority(vars.length), false, true);
+        super(new IntVar[] { vars[0], vars[1] }, computePriority(vars.length), false, true);
         assert in;
         // TODO: accurately select literals
         this.mSolver = vars[0].getModel().getSolver();
@@ -131,25 +119,20 @@ public class PropSignedClause extends Propagator<IntVar> {
             this.pos[1] = this.pos[nbr];
             this.pos[nbr] = p;
         }
-//        System.out.println(this);
+        //        System.out.println(this);
     }
 
     @Override
     public final int getPropagationConditions(int vIdx) {
-        assert vIdx <= 1;
-        assert vars[vIdx] == mvars[pos[vIdx]];
-        return IntEventType.boundAndInst();//all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void forceActivation(){
-        setActive0();
+    public void forceActivation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of literals in this
-     */
     public final int cardinality() {
-        return mvars.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ESat check(int p) {
@@ -158,9 +141,11 @@ public class PropSignedClause extends Propagator<IntVar> {
         int uv = v.getUB();
         int l = bounds[p << 1];
         int u = bounds[(p << 1) + 1];
-        if (l <= lv && uv <= u) { // v in [l,u]
+        if (l <= lv && uv <= u) {
+            // v in [l,u]
             return ESat.TRUE;
-        } else if (l > uv || lv > u || (v.hasEnumeratedDomain() && v.nextValue(l - 1) > u)) {  // v does not intersect [l,u]
+        } else if (l > uv || lv > u || (v.hasEnumeratedDomain() && v.nextValue(l - 1) > u)) {
+            // v does not intersect [l,u]
             return ESat.FALSE;
         }
         return ESat.UNDEFINED;
@@ -172,33 +157,7 @@ public class PropSignedClause extends Propagator<IntVar> {
 
     @SuppressWarnings("Duplicates")
     public final void propagate(int evtmask) throws ContradictionException {
-        switch (check(pos[0])) {
-            case TRUE:
-                FL = F0;
-                label = -this.mSolver.getDecisionPath().size();
-                setPassive();
-                return;
-            case FALSE:
-                FL |= F1;
-                break;
-            case UNDEFINED:
-                break;
-        }
-        switch (check(pos[1])) {
-            case TRUE:
-                FL = F0;
-                label = -this.mSolver.getDecisionPath().size();
-                setPassive();
-                return;
-            case FALSE:
-                FL |= F2;
-                break;
-            case UNDEFINED:
-                break;
-        }
-        if (FL != F0) {
-            propagateClause();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,49 +246,15 @@ public class PropSignedClause extends Propagator<IntVar> {
     }
 
     int getNbFalsified() {
-        int count = 0;
-        for (int i = 0; i < pos.length; i++) {
-            ESat b = check(i);
-            if (b == FALSE) {
-                count++;
-            }
-        }
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     int getNbSatisfied() {
-        int count = 0;
-        for (int i = 0; i < pos.length; i++) {
-            ESat b = check(i);
-            if (b == TRUE) {
-                count++;
-            }
-        }
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Test if one clause outshines another one or is incomparable with it.
-     * A clause ci outshines a clause cj iff:
-     * <ul>
-     *     <li>var(ci) &sube; var(cj) and</li>
-     *     <li>for each v in var(ci), rang(v, ci) &sube; rang(v, cj)</li>
-     * </ul>
-     * @implSpec vars in each clause is supposed to be sorted wrt the var ID.
-     * Otherwise, this method can return incorrect results.
-     * @param cj another clause
-     * @return negative integer, zero, or a positive integer as ci outshines,
-     * is not comparable with or is outshone by cj.
-     */
     final int dominate(PropSignedClause cj) {
-        if (this.mvars.length < cj.mvars.length) {
-            return outhsine0(this, cj);
-        } else if (this.mvars.length > cj.mvars.length) {
-            return -outhsine0(cj, this);
-        } else {
-            return outhsine1(this, cj);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +264,7 @@ public class PropSignedClause extends Propagator<IntVar> {
      * @param cj another clause
      * @return 1 if ci outshines cj, 0 otherwise
      */
-    private int outhsine0(PropSignedClause ci, PropSignedClause cj){
+    private int outhsine0(PropSignedClause ci, PropSignedClause cj) {
         return 0;
     }
 
@@ -350,58 +275,20 @@ public class PropSignedClause extends Propagator<IntVar> {
      * @param cj another clause
      * @return 1, 0 or -1 as ci outshines cj, ci and cj are incomparable or cj oushines ci.
      */
-    private int outhsine1(PropSignedClause ci, PropSignedClause cj){
+    private int outhsine1(PropSignedClause ci, PropSignedClause cj) {
         return 0;
     }
 
-
     public final ESat isEntailed() {
-        int i = 0;
-        boolean u = false;
-        while (i < pos.length) {
-            ESat b = check(i);
-            if (b == TRUE) {
-                return TRUE;
-            } else if (b == UNDEFINED) {
-                u = true;
-            }
-            i++;
-        }
-        return u ? UNDEFINED : FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
-        IntVar pivot = ig.getIntVarAt(p);
-        IntIterableRangeSet set;
-        int i = 0;
-        while (i < mvars.length) {
-            IntVar v = mvars[i];
-            if (front.getValueOrDefault(v, -1) == -1) { // see javadoc for motivation of these two lines
-                ig.findPredecessor(front, v, p);
-            }
-            set = explanation.getFreeSet();
-            do {
-                set.addBetween(bounds[i << 1], bounds[(i << 1) + 1]);
-                i++;
-            } while (i < mvars.length && mvars[i - 1] == mvars[i]);
-            explanation.addLiteral(v, set, (v == pivot));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder();
-        st.append('(').append(mvars[pos[0]]).append(" \u2208 [")
-                .append(bounds[pos[0] << 1]).append(',').append(bounds[(pos[0] << 1) + 1]).append(']');
-        st.append(':').append(check(pos[0]));
-        for (int i = 1; i < pos.length; i++) {
-            st.append(") \u2228 (");
-            st.append(mvars[pos[i]]).append(" \u2208 [").append(bounds[pos[i] << 1])
-                    .append(',').append(bounds[(pos[i] << 1) + 1]).append(']');
-            st.append(':').append(check(pos[i]));
-        }
-        st.append(')');
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

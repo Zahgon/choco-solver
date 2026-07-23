@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,10 +21,12 @@ import org.chocosolver.solver.constraints.nary.automata.structure.Node;
 public class Arc implements IndexedObject {
 
     public int id;
-    public Node orig;
-    public Node dest;
-    public int value;
 
+    public Node orig;
+
+    public Node dest;
+
+    public int value;
 
     public Arc(Node orig, Node dest, int value, int id) {
         this.id = id;
@@ -33,24 +35,17 @@ public class Arc implements IndexedObject {
         this.value = value;
     }
 
-
     public String toString() {
-        return value + "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getObjectIdx() {
-        return orig.state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Arc clone() throws CloneNotSupportedException {
-        Arc arc = (Arc) super.clone();
-        arc.orig = orig.clone();
-        arc.dest = dest.clone();
-        arc.id = id;
-        arc.value = value;
-        return arc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

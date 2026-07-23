@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,15 +26,6 @@ public final class FastBooleanValidityChecker extends ValidityChecker {
 
     // Is tuple valide ?
     public final boolean isValid(final int[] tuple) {
-        for (int i = 0; i < arity; i++) {
-            if (vars[sortedidx[i]].isInstantiated()) {
-                if (vars[sortedidx[i]].getValue() != tuple[sortedidx[i]])
-                    return false;
-            } else break;
-            // variable are sorted by domain size so only non instantiated variables remain
-            // and non instantiated variables do not need to be checked in boolean !
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

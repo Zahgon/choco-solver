@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,34 +15,34 @@ package org.chocosolver.util.objects.setDataStructures;
  * @since 9 feb. 2011, update 2016
  * @author chameau, Jean-Guillaume Fages
  */
-public interface ISet extends Iterable<Integer>{
+public interface ISet extends Iterable<Integer> {
 
-	/**
-	 * Use the following loop to iterate over this set without autoboxing.
-	 * <code>
-	 *
-	 *     // more readable but with autoboxing
-	 *     for(int value:set){
-	 *         ...
-	 *     }
-	 *
-	 *     // more verbose but without autoboxing
-	 *     ISetIterator iter = set.primitiveIterator();
-	 *     while(iter.hasNext()){
-	 *         int k = iter.next();
-	 *         ...
-	 *     }
-	 * </code>
-	 * Do not use this iterator to make nested loops over {@link ISet} (prefer {@link ISet#newIterator()})
-	 * @return the default iterator (singleton) of this set
-	 */
-	ISetIterator iterator();
+    /**
+     * Use the following loop to iterate over this set without autoboxing.
+     * <code>
+     *
+     *     // more readable but with autoboxing
+     *     for(int value:set){
+     *         ...
+     *     }
+     *
+     *     // more verbose but without autoboxing
+     *     ISetIterator iter = set.primitiveIterator();
+     *     while(iter.hasNext()){
+     *         int k = iter.next();
+     *         ...
+     *     }
+     * </code>
+     * Do not use this iterator to make nested loops over {@link ISet} (prefer {@link ISet#newIterator()})
+     * @return the default iterator (singleton) of this set
+     */
+    ISetIterator iterator();
 
-	/**
-	 * Creates a new iterator object, for nested loops only.
-	 * @return a new iterator for this set
-	 */
-	ISetIterator newIterator();
+    /**
+     * Creates a new iterator object, for nested loops only.
+     * @return a new iterator for this set
+     */
+    ISetIterator newIterator();
 
     /**
      * Add element to the set
@@ -68,12 +68,9 @@ public interface ISet extends Iterable<Integer>{
      */
     boolean contains(int element);
 
-    /**
-     * @return true iff the set is empty
-     */
-    default boolean isEmpty(){
-		return size()==0;
-	}
+    default boolean isEmpty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * @return the number of elements in the set
@@ -85,36 +82,26 @@ public interface ISet extends Iterable<Integer>{
      */
     void clear();
 
-	/**
-	 * @return the smallest element in the set
-	 * throws an exception if the set is empty
-	 * Time complexity is linear for BIPARTITESET and LINKED_LIST (constant time otherwise)
-	 */
-	int min();
+    /**
+     * @return the smallest element in the set
+     * throws an exception if the set is empty
+     * Time complexity is linear for BIPARTITESET and LINKED_LIST (constant time otherwise)
+     */
+    int min();
 
-	/**
-	 * @return the largest element in the set
-	 * throws an exception if the set is empty
-	 * Time complexity is linear for BIPARTITESET and LINKED_LIST (constant time otherwise)
-	 */
-	int max();
+    /**
+     * @return the largest element in the set
+     * throws an exception if the set is empty
+     * Time complexity is linear for BIPARTITESET and LINKED_LIST (constant time otherwise)
+     */
+    int max();
 
-	/**
-	 * @return the implementation type of this set
-	 */
-	SetType getSetType();
+    /**
+     * @return the implementation type of this set
+     */
+    SetType getSetType();
 
-	/**
-	 * Copies the set in an array if integers
-	 * @return an array containing every integer of the set
-	 */
-	default int[] toArray(){
-		int[] a = new int[size()];
-		int idx = 0;
-		ISetIterator iter = iterator();
-		while(iter.hasNext()){
-			a[idx++] = iter.nextInt();
-		}
-		return a;
-	}
+    default int[] toArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,6 +29,7 @@ import org.chocosolver.util.ESat;
 public class PropIntValuePrecedeChain extends Propagator<IntVar> {
 
     private int s, t, n;
+
     private IStateInt a, b, g;
 
     public PropIntValuePrecedeChain(IntVar[] vars, int s, int t) {
@@ -44,74 +45,17 @@ public class PropIntValuePrecedeChain extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        // initial propagation only
-        int _a = a.get();
-        while (_a < n && !vars[_a].contains(s)) {
-            vars[_a].removeValue(t, this);
-            _a++;
-        }
-        a.set(_a);
-        b.set(_a);
-        g.set(_a);
-        int _g = _a;
-        if (_a < n) {
-            vars[_a].removeValue(t, this);
-            do {
-                _g++;
-            } while (_g < n && !vars[_g].isInstantiatedTo(t));
-            g.set(_g);
-            updateB();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int i, int mask) throws ContradictionException {
-        int _b = b.get();
-        if (_b <= g.get()) {
-            int _a = a.get();
-            if (i == _a && !vars[i].contains(s)) {
-                _a++;
-                while (_a < _b) {
-                    vars[_a].removeValue(t, this);
-                    _a++;
-                }
-                while (_a < n && !vars[_a].contains(s)) {
-                    vars[_a].removeValue(t, this);
-                    _a++;
-                }
-                if (_a < n) {
-                    vars[_a].removeValue(t, this);
-                }
-                a.set(_a);
-                b.set(_a);
-                if (_a < n) {
-                    updateB();
-                }
-            } else if (i == _b && !vars[i].contains(s)) {
-                updateB();
-            }
-        }
-        checkC(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int is = -1, it = -1;
-            for (int i = 0; i < vars.length; i++) {
-                if (is == -1 && vars[i].isInstantiatedTo(s)) {
-                    is = i;
-                }
-                if (it == -1 && vars[i].isInstantiatedTo(t)) {
-                    it = i;
-                }
-            }
-            if (it == -1) {
-                return ESat.TRUE;
-            }
-            return ESat.eval(is > -1 && is < it);
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void updateB() throws ContradictionException {

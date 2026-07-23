@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,8 +17,7 @@ import org.chocosolver.util.objects.setDataStructures.SetType;
  *         <p/>
  *         Provide an interface for the graph manipulation
  */
-public interface IGraph  {
-
+public interface IGraph {
 
     /**
      * @return the collection of nodes present in the graph
@@ -43,8 +42,8 @@ public interface IGraph  {
 
     /**
      * The maximum number of nodes in the graph
-	 * Vertices of the graph belong to [0,getNbMaxNodes()-1]
-	 * This quantity is fixed at the creation of the graph
+     * Vertices of the graph belong to [0,getNbMaxNodes()-1]
+     * This quantity is fixed at the creation of the graph
      *
      * @return the maximum number of nodes of the graph
      */
@@ -52,11 +51,10 @@ public interface IGraph  {
 
     /**
      * Get the type of data structures used in the graph
-	 *
+     *
      * @return the type of data structures used in the graph
      */
     SetType getType();
-
 
     /**
      * Get either x's successors or neighbors.
@@ -101,25 +99,7 @@ public interface IGraph  {
     //***********************************************************************************
     // GraphViz
     //***********************************************************************************
-
-    /**
-     * Export graph to graphviz format, see http://www.webgraphviz.com/
-     *
-     * @return a String encoding the graph to be displayed by graphViz
-     */
     default String graphVizExport() {
-        boolean directed = isDirected();
-        String arc = directed ? " -> " : " -- ";
-        StringBuilder sb = new StringBuilder();
-        sb.append(directed ? "digraph " : "graph ").append("G" + "{\n");
-        for (int i : getNodes()) sb.append(i + " ");
-        sb.append(";\n");
-        for (int i : getNodes()) {
-            for (int j : getSuccOrNeighOf(i)) {
-                if (directed || i < j) sb.append(i + arc + j + " ;\n");
-            }
-        }
-        sb.append("}");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

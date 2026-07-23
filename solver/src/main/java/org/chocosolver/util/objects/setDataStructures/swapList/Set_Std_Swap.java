@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,40 +26,37 @@ import org.chocosolver.memory.IStateInt;
  */
 public class Set_Std_Swap extends Set_Swap {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
-
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
     protected IStateInt size;
 
-	//***********************************************************************************
-	// CONSTRUCTOR
-	//***********************************************************************************
+    //***********************************************************************************
+    // CONSTRUCTOR
+    //***********************************************************************************
+    /**
+     * Creates an empty bipartite set having numbers greater or equal than <code>offSet</code> (possibly < 0)
+     * @param e backtracking environment
+     * @param offSet smallest allowed value in this set (possibly < 0)
+     */
+    public Set_Std_Swap(IEnvironment e, int offSet) {
+        super(offSet);
+        size = e.makeInt(0);
+    }
 
-	/**
-	 * Creates an empty bipartite set having numbers greater or equal than <code>offSet</code> (possibly < 0)
-	 * @param e backtracking environment
-	 * @param offSet smallest allowed value in this set (possibly < 0)
-	 */
-	public Set_Std_Swap(IEnvironment e, int offSet){
-		super(offSet);
-		size = e.makeInt(0);
-	}
-
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
-
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
     @Override
     public int size() {
-        return size.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setSize(int s) {
-        size.set(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addSize(int delta) {
-        size.add(delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

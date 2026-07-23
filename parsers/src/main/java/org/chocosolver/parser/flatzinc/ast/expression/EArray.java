@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.SetVar;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -40,62 +39,36 @@ public final class EArray extends Expression {
     }
 
     public Expression getWhat_i(int i) {
-        return what.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder("[");
-        st.append(what.get(0).toString());
-        for (int i = 1; i < what.size(); i++) {
-            st.append(',').append(what.get(i).toString());
-        }
-        return st.append(']').toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public int[] toIntArray() {
-        int[] arr = new int[what.size()];
-        for (int i = 0; i < what.size(); i++) {
-            arr[i] = what.get(i).intValue();
-        }
-        return arr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] toBoolArray() {
-        boolean[] arr = new boolean[what.size()];
-        for (int i = 0; i < what.size(); i++) {
-            arr[i] = what.get(i).boolValue();
-        }
-        return arr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar[] toBoolVarArray(Model model) {
-        BoolVar[] arr = new BoolVar[what.size()];
-        for (int i = 0; i < what.size(); i++) {
-            arr[i] = what.get(i).boolVarValue(model);
-        }
-        return arr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar[] toIntVarArray(Model solver) {
-        IntVar[] arr = new IntVar[what.size()];
-        for (int i = 0; i < what.size(); i++) {
-            arr[i] = what.get(i).intVarValue(solver);
-        }
-        return arr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SetVar[] toSetVarArray(Model solver) {
-        SetVar[] arr = new SetVar[what.size()];
-        for (int i = 0; i < what.size(); i++) {
-            arr[i] = what.get(i).setVarValue(solver);
-        }
-        return arr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

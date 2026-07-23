@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,7 +19,6 @@ import org.chocosolver.util.objects.setDataStructures.ISet;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetFactory;
 import org.chocosolver.util.objects.setDataStructures.SetType;
-
 import static org.chocosolver.solver.constraints.PropagatorPriority.LINEAR;
 import static org.chocosolver.util.tools.ArrayUtils.concat;
 
@@ -38,15 +37,15 @@ public class PropCount_AC extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
+
     private int value;
+
     private ISet possibles, mandatories;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Propagator for Count Constraint for integer variables
      * Performs Arc Consistency
@@ -65,62 +64,20 @@ public class PropCount_AC extends Propagator<IntVar> {
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder();
-        st.append("PropFastCount_(");
-        int i = 0;
-        for (; i < Math.min(4, vars.length-1); i++) {
-            st.append(vars[i].getName()).append(", ");
-        }
-        if (i < vars.length - 2) {
-            st.append("..., ");
-        }
-        st.append("limit=").append(vars[vars.length - 1].getName());
-	    st.append(", value=").append(value).append(')');
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {// initialization
-            mandatories.clear();
-            possibles.clear();
-            for (int i = 0; i < n; i++) {
-                IntVar v = vars[i];
-                int ub = v.getUB();
-                if (v.isInstantiated()) {
-                    if (ub == value) {
-                        mandatories.add(i);
-                    }
-                } else {
-                    if (v.contains(value)) {
-                        possibles.add(i);
-                    }
-                }
-            }
-        }
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        if (varIdx < n) {
-            if (possibles.contains(varIdx)) {
-                if (!vars[varIdx].contains(value)) {
-                    possibles.remove(varIdx);
-                    filter();
-                } else if (vars[varIdx].isInstantiated()) {
-                    possibles.remove(varIdx);
-                    mandatories.add(varIdx);
-                    filter();
-                }
-            }
-        } else {
-            filter();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void filter() throws ContradictionException {
@@ -148,42 +105,16 @@ public class PropCount_AC extends Propagator<IntVar> {
         }
     }
 
-
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx == vars.length - 1) {// cardinality variables
-            return IntEventType.boundAndInst();
-        }
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        int min = 0;
-        int max = 0;
-        IntVar v;
-        for (int i = 0; i < n; i++) {
-            v = vars[i];
-            if (v.isInstantiatedTo(value)) {
-                min++;
-                max++;
-            } else {
-                if (v.contains(value)) {
-                    max++;
-                }
-            }
-        }
-        if (vars[n].getLB() > max || vars[n].getUB() < min) {
-            return ESat.FALSE;
-        }
-        if (!(vars[n].isInstantiated() && max == min)) {
-            return ESat.UNDEFINED;
-        }
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

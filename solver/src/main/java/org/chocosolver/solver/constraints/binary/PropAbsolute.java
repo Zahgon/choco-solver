@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,6 +28,7 @@ import org.chocosolver.util.tools.ArrayUtils;
 public class PropAbsolute extends Propagator<IntVar> {
 
     private IntVar X, Y;
+
     private boolean bothEnumerated;
 
     public PropAbsolute(IntVar X, IntVar Y) {
@@ -39,76 +40,30 @@ public class PropAbsolute extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vars[0].hasEnumeratedDomain() && vars[1].hasEnumeratedDomain()) {
-            return IntEventType.all();
-        } else {
-            return IntEventType.boundAndInst();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (vars[0].getUB() < 0) {
-            return ESat.FALSE;
-        } else if (vars[0].isInstantiated()) {
-            if (vars[1].isInstantiated()) {
-                return ESat.eval(vars[0].getValue() == Math.abs(vars[1].getValue()));
-            } else if (vars[1].getDomainSize() == 2 &&
-                    vars[1].contains(vars[0].getValue()) &&
-                    vars[1].contains(-vars[0].getValue())) {
-                return ESat.TRUE;
-            } else if (!vars[1].contains(vars[0].getValue()) &&
-                    !vars[1].contains(-vars[0].getValue())) {
-                return ESat.FALSE;
-            } else {
-                return ESat.UNDEFINED;
-            }
-        } else {
-            return ESat.UNDEFINED;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s = |%s|", vars[0].toString(), vars[1].toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // FILTERING
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        X.updateLowerBound(0, this);
-        setBounds();
-        if (bothEnumerated) {
-            enumeratedFiltering();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        if (IntEventType.isInstantiate(mask)){
-            if(varIdx == 1){
-                X.instantiateTo(Math.abs(Y.getValue()), this);
-                setPassive();
-            }else if(Y.hasEnumeratedDomain()){
-                int val = X.getValue();
-                Y.updateBounds(-val, val, this);
-                val--;
-                Y.removeInterval(-val, val, this);
-                setPassive();
-            }else{
-                setBounds();
-            }
-        }else {
-            if(IntEventType.isBound(mask)) {
-                setBounds();
-            }
-            if (IntEventType.isRemove(mask) && bothEnumerated) {
-                enumeratedFiltering();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setBounds() throws ContradictionException {
@@ -134,7 +89,8 @@ public class PropAbsolute extends Propagator<IntVar> {
             }
             X.updateUpperBound(Math.max(-min, max), this);
         }
-        if (prevLB != X.getLB() || prevUB != X.getUB()) setBounds();
+        if (prevLB != X.getLB() || prevUB != X.getUB())
+            setBounds();
     }
 
     private void enumeratedFiltering() throws ContradictionException {
@@ -153,9 +109,7 @@ public class PropAbsolute extends Propagator<IntVar> {
             }
         }
     }
-
     //***********************************************************************************
     // EXPLANATIONS
     //***********************************************************************************
-
 }

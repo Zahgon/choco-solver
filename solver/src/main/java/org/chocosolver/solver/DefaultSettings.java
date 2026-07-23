@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,7 +14,6 @@ import org.chocosolver.memory.ICondition;
 import org.chocosolver.solver.search.strategy.Search;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.util.ESat;
-
 import java.io.InputStream;
 import java.util.function.Function;
 import java.util.function.IntPredicate;
@@ -33,8 +32,7 @@ public class DefaultSettings implements Settings {
     /**
      * Default welcome message
      */
-    private static final String DEFAULT_WELCOME_MESSAGE =
-        "** Choco 4.10.3 (2020-07) : Constraint Programming Solver, Copyright (c) 2010-2020";
+    private static final String DEFAULT_WELCOME_MESSAGE = "** Choco 4.10.3 (2020-07) : Constraint Programming Solver, Copyright (c) 2010-2020";
 
     private static final String DEFAULT_PREFIX = "TMP_";
 
@@ -94,17 +92,16 @@ public class DefaultSettings implements Settings {
 
     private Function<Model, Solver> initSolver = Solver::new;
 
-
     public DefaultSettings() {
         // when assert is on, the assert properties is load
-        assert loadAssert():"Cannot load default properties";
+        assert loadAssert() : "Cannot load default properties";
     }
 
-    protected String getPropertyName(){
-        return "Assert.properties";
+    protected String getPropertyName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private boolean loadAssert(){
+    private boolean loadAssert() {
         InputStream inStream = this.getClass().getClassLoader().getResourceAsStream(getPropertyName());
         try {
             this.load(inStream);
@@ -117,312 +114,281 @@ public class DefaultSettings implements Settings {
 
     @Override
     public String getWelcomeMessage() {
-        return welcomeMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setWelcomeMessage(String welcomeMessage) {
-        this.welcomeMessage = welcomeMessage;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean checkModel(Solver solver) {
-        return modelChecker.test(solver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public DefaultSettings setModelChecker(Predicate<Solver> modelChecker) {
-        this.modelChecker = modelChecker;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean enableViews() {
-        return enableViews;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public DefaultSettings setEnableViews(boolean enableViews) {
-        this.enableViews = enableViews;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxDomSizeForEnumerated() {
-        return maxDomSizeForEnumerated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setMaxDomSizeForEnumerated(int maxDomSizeForEnumerated) {
-        this.maxDomSizeForEnumerated = maxDomSizeForEnumerated;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMinCardForSumDecomposition() {
-        return minCardForSumDecomposition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setMinCardinalityForSumDecomposition(int defaultMinCardinalityForSumDecomposition) {
-        this.minCardForSumDecomposition = defaultMinCardinalityForSumDecomposition;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean enableTableSubstitution() {
-        return enableTableSubstitution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setEnableTableSubstitution(boolean enableTableSubstitution) {
-        this.enableTableSubstitution = enableTableSubstitution;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxTupleSizeForSubstitution() {
-        return maxTupleSizeForSubstitution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getMCRDecimalPrecision() {
-        return MCRDecimalPrecision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setMCRDecimalPrecision(double precision) {
-        this.MCRDecimalPrecision = precision;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setMaxTupleSizeForSubstitution(int maxTupleSizeForSubstitution) {
-        this.maxTupleSizeForSubstitution = maxTupleSizeForSubstitution;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean sortPropagatorActivationWRTPriority() {
-        return sortPropagatorActivationWRTPriority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setSortPropagatorActivationWRTPriority(boolean sortPropagatorActivationWRTPriority) {
-        this.sortPropagatorActivationWRTPriority = sortPropagatorActivationWRTPriority;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AbstractStrategy makeDefaultSearch(Model model) {
-        return defaultSearch.apply(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setDefaultSearch(Function<Model, AbstractStrategy> defaultSearch) {
-        this.defaultSearch = defaultSearch;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICondition getEnvironmentHistorySimulationCondition() {
-        return environmentHistorySimulationCondition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setEnvironmentHistorySimulationCondition(ICondition environmentHistorySimulationCondition) {
-        this.environmentHistorySimulationCondition = environmentHistorySimulationCondition;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean warnUser() {
-        return warnUser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setWarnUser(boolean warnUser) {
-        this.warnUser = warnUser;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean enableDecompositionOfBooleanSum() {
-        return enableDecompositionOfBooleanSum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setEnableDecompositionOfBooleanSum(boolean enableDecompositionOfBooleanSum) {
-        this.enableDecompositionOfBooleanSum = enableDecompositionOfBooleanSum;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean enableIncrementalityOnBoolSum(int nbvars) {
-        return enableIncrementalityOnBoolSum.test(nbvars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setEnableIncrementalityOnBoolSum(IntPredicate enableIncrementalityOnBoolSum) {
-        this.enableIncrementalityOnBoolSum = enableIncrementalityOnBoolSum;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean cloneVariableArrayInPropagator() {
-        return cloneVariableArrayInPropagator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setCloneVariableArrayInPropagator(boolean cloneVariableArrayInPropagator) {
-        this.cloneVariableArrayInPropagator = cloneVariableArrayInPropagator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean enableACOnTernarySum() {
-        return enableACOnTernarySum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setEnableACOnTernarySum(boolean enable) {
-        this.enableACOnTernarySum = enable;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String defaultPrefix() {
-        return defaultPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setDefaultPrefix(String defaultPrefix) {
-        this.defaultPrefix = defaultPrefix;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean enableSAT() {
-        return enableSAT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setEnableSAT(boolean enableSAT) {
-        this.enableSAT = enableSAT;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean swapOnPassivate() {
-        return swapOnPassivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setSwapOnPassivate(boolean swapOnPassivate) {
-        this.swapOnPassivate = swapOnPassivate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean checkDeclaredConstraints() {
-        return checkDeclaredConstraints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultSettings setCheckDeclaredConstraints(boolean checkDeclaredConstraints) {
-        this.checkDeclaredConstraints = checkDeclaredConstraints;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean printAllUndeclaredConstraints() {
-        return printAllUndeclaredConstraints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setPrintAllUndeclaredConstraints(boolean printAllUndeclaredConstraints) {
-        this.printAllUndeclaredConstraints = printAllUndeclaredConstraints;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Solver initSolver(Model model) {
-        return initSolver.apply(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public DefaultSettings setInitSolver(Function<Model, Solver> initSolver) {
-        this.initSolver = initSolver;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte enableHybridizationOfPropagationEngine() {
-        return hybridEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setHybridizationOfPropagationEngine(byte hybrid) {
-        this.hybridEngine = hybrid;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNbMaxLearntClauses() {
-        return nbMaxLearnt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setNbMaxLearntClauses(int n) {
-        this.nbMaxLearnt = n;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getRatioForClauseStoreReduction() {
-        return this.clauseReductionRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setRatioForClauseStoreReduction(float f) {
-        this.clauseReductionRatio = f;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMaxLearntClauseCardinality() {
-        return maxLearntCardinlity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setMaxLearntClauseCardinality(int n) {
-        maxLearntCardinlity = n;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLearntClausesDominancePerimeter() {
-        return dominancePerimeter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings setLearntClausesDominancePerimeter(int n) {
-        this.dominancePerimeter = n;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean explainGlobalFailureInSum() {
-        return explainGlobalFailureInSum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Settings explainGlobalFailureInSum(boolean b) {
-        this.explainGlobalFailureInSum = b;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

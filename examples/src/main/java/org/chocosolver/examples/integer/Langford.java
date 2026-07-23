@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -47,51 +47,22 @@ public class Langford extends AbstractProblem {
 
     IntVar[] position;
 
-
     @Override
     public void buildModel() {
-        model = new Model();
-        // position of the colors
-        // position[i], position[i+k], position[i+2*k]... occurrence of the same color
-        position = model.intVarArray("p", n * k, 0, k * n - 1, false);
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < this.k - 1; j++) {
-                position[i + j * n].sub(i+2).eq(position[i + (j + 1) * n]).post();
-            }
-        }
-        position[0].lt(position[n * k - 1]).post();
-        model.allDifferent(position, "AC").post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-
-        StringBuilder st = new StringBuilder(String.format("Langford's number (%s,%s)\n", k, n));
-        if (model.getSolver().isFeasible() == ESat.TRUE) {
-            int[] values = new int[k * n];
-            for (int i = 0; i < k; i++) {
-                for (int j = 0; j < n; j++) {
-                    values[position[i * n + j].getValue()] = j + 1;
-                }
-            }
-            st.append("\t");
-            for (int i = 0; i < values.length; i++) {
-                st.append(values[i]).append(" ");
-            }
-            st.append("\n");
-        } else {
-            st.append("\tINFEASIBLE");
-        }
-        System.out.println(st.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new Langford().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

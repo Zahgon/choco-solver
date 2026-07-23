@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,7 +29,9 @@ import org.chocosolver.solver.variables.IntVar;
 public class NogoodFromSolutions implements IMonitorSolution {
 
     private final PropNogoods png;
+
     private final IntVar[] decisionVars;
+
     private final TIntList ps;
 
     /**
@@ -51,12 +53,6 @@ public class NogoodFromSolutions implements IMonitorSolution {
 
     @Override
     public void onSolution() {
-        int n = decisionVars.length;
-        ps.clear();
-        for (int i = 0; i < n; i++) {
-            ps.add(SatSolver.negated(png.Literal(decisionVars[i], decisionVars[i].getValue(), true)));
-        }
-        png.addLearnt(ps.toArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

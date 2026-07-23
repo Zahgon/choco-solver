@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,6 +26,7 @@ public final class GeometricalCutoffStrategy extends AbstractCutoffStrategy {
      * Declared geometrical factor
      */
     private final double geometricalFactor;
+
     /**
      * Current geometrical factor, after n calls to {@link #getNextCutoff()}.
      */
@@ -37,10 +38,9 @@ public final class GeometricalCutoffStrategy extends AbstractCutoffStrategy {
      * @param s scale factor
      * @param g geometrical factor
      * @exception IllegalArgumentException if <i>g</i> is not strictly greater than 1
-
      */
     @SuppressWarnings("WeakerAccess")
-    public GeometricalCutoffStrategy(long s, double g) throws IllegalArgumentException{
+    public GeometricalCutoffStrategy(long s, double g) throws IllegalArgumentException {
         super(s);
         if (g <= 1) {
             throw new IllegalArgumentException("The geometrical factor of the restart strategy must be strictly greater than 1.");
@@ -49,21 +49,13 @@ public final class GeometricalCutoffStrategy extends AbstractCutoffStrategy {
         this.geometricalFactorPower = 1;
     }
 
-    /**
-     * @return at call <i>n</i>, the next cutoff is computed with the following function :
-     * <i>s*g^n</i>
-     */
     @Override
     public long getNextCutoff() {
-        final long cutoff = (long) Math.ceil(scaleFactor * geometricalFactorPower);
-        geometricalFactorPower *= geometricalFactor;
-        return cutoff;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     @Override
     public String toString() {
-        return "GEOMETRICAL(s=" + scaleFactor + ", g=" + geometricalFactor + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

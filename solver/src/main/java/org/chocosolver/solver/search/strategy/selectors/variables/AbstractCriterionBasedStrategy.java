@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,14 +32,17 @@ public abstract class AbstractCriterionBasedStrategy extends AbstractStrategy<In
      * Randomness to break ties
      */
     private java.util.Random random;
-    /***
+
+    /**
      * Pointer to the last uninstantiated variable
      */
     private IStateInt last;
+
     /**
      * The way value is selected for a given variable
      */
     private IntValueSelector valueSelector;
+
     /**
      * Temporary. Stores index of variables with the same (best) score
      */
@@ -50,8 +53,7 @@ public abstract class AbstractCriterionBasedStrategy extends AbstractStrategy<In
      */
     IntMap pid2arity;
 
-    public AbstractCriterionBasedStrategy(IntVar[] vars, long seed,
-                                          IntValueSelector valueSelector) {
+    public AbstractCriterionBasedStrategy(IntVar[] vars, long seed, IntValueSelector valueSelector) {
         super(vars);
         this.random = new java.util.Random(seed);
         this.valueSelector = valueSelector;
@@ -61,59 +63,18 @@ public abstract class AbstractCriterionBasedStrategy extends AbstractStrategy<In
 
     @Override
     public Decision<IntVar> getDecision() {
-        IntVar best = null;
-        bests.resetQuick();
-        pid2arity.clear();
-        double w = 0.;
-        int to = last.get();
-        for (int idx = 0; idx <= to; idx++) {
-            int dsize = vars[idx].getDomainSize();
-            if (dsize > 1) {
-                double weight = weight(vars[idx]);
-                if (w < weight) {
-                    bests.resetQuick();
-                    bests.add(idx);
-                    w = weight;
-                } else if (w == weight) {
-                    bests.add(idx);
-                }
-            } else {
-                // swap
-                IntVar tmp = vars[to];
-                vars[to] = vars[idx];
-                vars[idx] = tmp;
-                idx--;
-                to--;
-            }
-        }
-        last.set(to);
-        if (bests.size() > 0) {
-            int currentVar = bests.get(random.nextInt(bests.size()));
-            best = vars[currentVar];
-        }
-        return computeDecision(best);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<IntVar> computeDecision(IntVar variable) {
-        if (variable == null || variable.isInstantiated()) {
-            return null;
-        }
-        int currentVal = valueSelector.selectValue(variable);
-        return variable.getModel().getSolver().getDecisionPath()
-                .makeIntDecision(variable, DecisionOperatorFactory
-                        .makeIntEq(), currentVal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract double weight(IntVar v);
 
     protected final int futVars(Propagator prop) {
-        int pid = prop.getId();
-        int futVars = pid2arity.get(pid);
-        if (futVars == -1) {
-            futVars = computeFutvars(prop, pid);
-        }
-        return futVars;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int computeFutvars(Propagator prop, int pid) {

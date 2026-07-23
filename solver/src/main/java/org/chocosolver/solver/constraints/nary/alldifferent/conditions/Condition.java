@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 19/07/13
  * Time: 11:06
  */
-
 package org.chocosolver.solver.constraints.nary.alldifferent.conditions;
 
 import org.chocosolver.solver.variables.IntVar;
@@ -23,32 +22,41 @@ import org.chocosolver.solver.variables.IntVar;
  */
 public interface Condition {
 
-	/**
-	 * @param x an Integer Variable
-	 * @return true iff x satisfies this condition
-	 */
-	boolean holdOnVar(IntVar x);
+    /**
+     * @param x an Integer Variable
+     * @return true iff x satisfies this condition
+     */
+    boolean holdOnVar(IntVar x);
 
-	/** True condition, always satisfied */
-	Condition TRUE = new Condition() {
-		@Override
-		public boolean holdOnVar(IntVar x) {
-			return true;
-		}
-		@Override
-		public String toString(){
-			return "";
-		}
-	};
-	/** Satisfied iff the variable cannot take value 0*/
-	Condition EXCEPT_0 = new Condition() {
-		@Override
-		public boolean holdOnVar(IntVar x) {
-			return !x.contains(0);
-		}
-		@Override
-		public String toString(){
-			return "_except_0";
-		}
-	};
+    /**
+     * True condition, always satisfied
+     */
+    Condition TRUE = new Condition() {
+
+        @Override
+        public boolean holdOnVar(IntVar x) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
+
+    /**
+     * Satisfied iff the variable cannot take value 0
+     */
+    Condition EXCEPT_0 = new Condition() {
+
+        @Override
+        public boolean holdOnVar(IntVar x) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public String toString() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 }

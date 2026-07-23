@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet;
-
 import java.util.Arrays;
 
 /**
@@ -28,17 +27,27 @@ import java.util.Arrays;
 public class PropBinAC3rm extends PropBinCSP {
 
     private int[] currentSupport0;
+
     private int[] currentSupport1;
 
     private int offset0;
+
     private int offset1;
 
-    private int[] initS0; //initial number of supports of each value of x0
-    private int[] initS1; //initial number of supports of each value of x0
-    private int minS0;    //value with minimum number of supports for v0
-    private int minS1;    //value with minimum number of supports for v1
+    //initial number of supports of each value of x0
+    private int[] initS0;
+
+    //initial number of supports of each value of x0
+    private int[] initS1;
+
+    //value with minimum number of supports for v0
+    private int minS0;
+
+    //value with minimum number of supports for v1
+    private int minS1;
 
     private int initDomSize0;
+
     private int initDomSize1;
 
     private final IntIterableBitSet vrms;
@@ -52,31 +61,19 @@ public class PropBinAC3rm extends PropBinCSP {
         vrms = new IntIterableBitSet();
     }
 
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            initProp();
-        }
-        reviseV0();
-        reviseV1();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (IntEventType.isInstantiate(mask)) {
-            onInstantiationOf(idxVarInProp);
-        } else if (idxVarInProp == 0) {
-            reviseV1();
-        } else {
-            reviseV0();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     private void fastInitNbSupports(int a, int b) {
         DisposableValueIterator itv0 = v0.getValueIterator(true);
         int cpt1 = 0;
@@ -92,19 +89,23 @@ public class PropBinAC3rm extends PropBinCSP {
                     initS0[val0 - offset0]++;
                     initS1[val1 - offset1]++;
                 }
-                if (cpt2 >= a) break;
+                if (cpt2 >= a)
+                    break;
             }
             itv1.dispose();
-            if (cpt1 >= b) break;
+            if (cpt1 >= b)
+                break;
         }
         itv0.dispose();
         minS0 = Integer.MAX_VALUE;
         minS1 = Integer.MAX_VALUE;
         for (int i = 0; i < initS0.length; i++) {
-            if (initS0[i] < minS0) minS0 = initS0[i];
+            if (initS0[i] < minS0)
+                minS0 = initS0[i];
         }
         for (int i = 0; i < initS1.length; i++) {
-            if (initS1[i] < minS1) minS1 = initS1[i];
+            if (initS1[i] < minS1)
+                minS1 = initS1[i];
         }
     }
 
@@ -138,17 +139,18 @@ public class PropBinAC3rm extends PropBinCSP {
             try {
                 while (itv1.hasNext()) {
                     int y = itv1.next();
-                    if (testDeepakConditionV1(y, v0Size)) { //initS1[y - offset1] <= (initDomSize0 - v0Size)) {
+                    if (testDeepakConditionV1(y, v0Size)) {
+                        //initS1[y - offset1] <= (initDomSize0 - v0Size)) {
                         if (!v0.contains(getSupportV1(y))) {
                             boolean found = false;
                             int support = 0;
                             DisposableValueIterator itv0 = v0.getValueIterator(true);
                             while (!found && itv0.hasNext()) {
                                 support = itv0.next();
-                                if (relation.isConsistent(support, y)) found = true;
+                                if (relation.isConsistent(support, y))
+                                    found = true;
                             }
                             itv0.dispose();
-
                             if (found) {
                                 storeSupportV1(support, y);
                             } else {
@@ -178,14 +180,16 @@ public class PropBinAC3rm extends PropBinCSP {
             try {
                 while (itv0.hasNext()) {
                     int x = itv0.next();
-                    if (testDeepakConditionV0(x, v1Size)) { //initS0[x - offset0] <= (initDomSize1 - v1Size)) {
+                    if (testDeepakConditionV0(x, v1Size)) {
+                        //initS0[x - offset0] <= (initDomSize1 - v1Size)) {
                         if (!v1.contains(getSupportV0(x))) {
                             boolean found = false;
                             int support = 0;
                             DisposableValueIterator itv1 = v1.getValueIterator(true);
                             while (!found && itv1.hasNext()) {
                                 support = itv1.next();
-                                if (relation.isConsistent(x, support)) found = true;
+                                if (relation.isConsistent(x, support))
+                                    found = true;
                             }
                             itv1.dispose();
                             if (found) {
@@ -220,10 +224,8 @@ public class PropBinAC3rm extends PropBinCSP {
         currentSupport1 = new int[v1.getUB() - v1.getLB() + 1];
         initS0 = new int[v0.getUB() - v0.getLB() + 1];
         initS1 = new int[v1.getUB() - v1.getLB() + 1];
-
         initDomSize0 = v0.getDomainSize();
         initDomSize1 = v1.getDomainSize();
-
         Arrays.fill(currentSupport0, -1);
         Arrays.fill(currentSupport1, -1);
         //double cardprod = v0.getDomainSize() * v1.getDomainSize();

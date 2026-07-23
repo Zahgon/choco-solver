@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -33,31 +33,22 @@ abstract class AbstractRealObjManager extends AbstractObjManager<RealVar> {
 
     @Override
     public synchronized boolean updateBestLB(Number lb) {
-        if (bestProvedLB.doubleValue() < lb.doubleValue()) {
-            bestProvedLB = lb;
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized boolean updateBestUB(Number ub) {
-        if (bestProvedUB.doubleValue() > ub.doubleValue()) {
-            bestProvedUB = ub;
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBestSolution() {
-        assert objective.isInstantiated();
-        return updateBestSolution(objective.getUB());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setStrictDynamicCut() {
-        cutComputer = (Number n) -> n.doubleValue() + precision.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getNbDecimals() {
@@ -72,14 +63,12 @@ abstract class AbstractRealObjManager extends AbstractObjManager<RealVar> {
 
     @Override
     public void resetBestBounds() {
-        double prec = Math.abs(precision.doubleValue());
-        bestProvedLB = objective.getLB() - prec;
-        bestProvedUB = objective.getUB() + prec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s %s = %." + getNbDecimals() + "f", policy, objective == null ? "?" : this.objective.getName(), getBestSolutionValue().doubleValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
 
@@ -87,7 +76,8 @@ class MinRealObjManager extends AbstractRealObjManager {
 
     private static final long serialVersionUID = 2409478704121834610L;
 
-    @SuppressWarnings("unused") // use for copy by introspection
+    // use for copy by introspection
+    @SuppressWarnings("unused")
     public MinRealObjManager(MinRealObjManager objman) {
         super(objman);
     }
@@ -98,26 +88,26 @@ class MinRealObjManager extends AbstractRealObjManager {
 
     @Override
     public boolean updateBestSolution(Number n) {
-        return updateBestUB(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void postDynamicCut() throws ContradictionException {
-        objective.updateBounds(bestProvedLB.doubleValue(), cutComputer.apply(bestProvedUB).doubleValue(), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getBestSolutionValue() {
-        return bestProvedUB;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
 
 class MaxRealObjManager extends AbstractRealObjManager {
 
     private static final long serialVersionUID = 3584094931280638616L;
 
-    @SuppressWarnings("unused") // use for copy by introspection
+    // use for copy by introspection
+    @SuppressWarnings("unused")
     public MaxRealObjManager(MaxRealObjManager objman) {
         super(objman);
     }
@@ -128,16 +118,16 @@ class MaxRealObjManager extends AbstractRealObjManager {
 
     @Override
     public boolean updateBestSolution(Number n) {
-        return updateBestLB(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void postDynamicCut() throws ContradictionException {
-        objective.updateBounds(cutComputer.apply(bestProvedLB).doubleValue(), bestProvedUB.doubleValue(), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getBestSolutionValue() {
-        return bestProvedLB;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

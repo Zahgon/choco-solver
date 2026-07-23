@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,15 +31,15 @@ public class PropAllDisjoint extends Propagator<SetVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n, currentSet;
+
     private ISetDeltaMonitor[] sdm;
+
     private IntProcedure elementForced;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Ensures that all non-empty sets are disjoint
      * In order to forbid multiple empty set, use propagator PropAtMost1Empty in addition
@@ -66,59 +66,23 @@ public class PropAllDisjoint extends Propagator<SetVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        return SetEventType.ADD_TO_KER.getMask();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            for (int i = 0; i < n; i++) {
-                for (int j : vars[i].getLB()) {
-                    for (int i2 = 0; i2 < n; i2++) {
-                        if (i2 != i) {
-                            vars[i2].remove(j, this);
-                        }
-                    }
-                }
-            }
-        }
-        for (int i = 0; i < n; i++) {
-            sdm[i].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        currentSet = idxVarInProp;
-        sdm[currentSet].freeze();
-        sdm[currentSet].forEach(elementForced, SetEventType.ADD_TO_KER);
-        sdm[currentSet].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        boolean allInstantiated = true;
-        for (int i = 0; i < n; i++) {
-            if (!vars[i].isInstantiated()) {
-                allInstantiated = false;
-            }
-            ISetIterator iter = vars[i].getLB().iterator();
-            while (iter.hasNext()){
-                int j = iter.nextInt();
-                for (int i2 = 0; i2 < n; i2++) {
-                    if (i2 != i && vars[i2].getLB().contains(j)) {
-                        return ESat.FALSE;
-                    }
-                }
-            }
-        }
-        if (allInstantiated) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

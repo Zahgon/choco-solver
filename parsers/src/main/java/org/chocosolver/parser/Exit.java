@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,14 +18,10 @@ package org.chocosolver.parser;
 public class Exit {
 
     public static void log() {
-        System.err.println("Expression  unexpected call");
-//        new Exception().printStackTrace();
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void log(String msg) {
-        System.err.println(msg);
-//        new Exception().printStackTrace();
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,7 +19,6 @@ import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.objects.ValueSortedMap;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeSet;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableSetUtils;
-
 import java.util.Comparator;
 import java.util.HashMap;
 
@@ -62,25 +61,33 @@ public class LazyImplications extends Implications {
      *     Invar:  (p < n) xor ("root entry")
      */
     static class Entry implements Comparator<Entry> {
+
         // modified variable
         IntVar v;
+
         // domain after modification
         IntIterableRangeSet d;
+
         // who causes the modification
         ICause c;
+
         // mask of the event
         int m;
+
         int e;
+
         // index of this in the stack
         int i;
+
         // index of direct predecessor (same variable)
         int p;
+
         // decision level
         int dl;
 
         @Override
         public String toString() {
-            return String.format("<%s, %s, %s, %s, %d, %d, %d>", v.getName(), d, c, m, i, p, dl);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         Entry() {
@@ -88,26 +95,20 @@ public class LazyImplications extends Implications {
         }
 
         public void set(IntVar v, ICause c, int m, int e, int i, int p, int dl) {
-            this.v = v;
-            this.c = c;
-            this.m = m;
-            this.e = e;
-            this.i = i;
-            this.p = p;
-            this.dl = dl;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public IntIterableRangeSet getD() {
-            return d;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void setPrev(int p) {
-            this.p = p;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int compare(Entry o1, Entry o2) {
-            return o1.i - o2.i;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -115,18 +116,22 @@ public class LazyImplications extends Implications {
      * Ordered list of entries.
      */
     Entry[] entries;
+
     /**
      * Pointer, per variable, to the root entry {@link #entries}
      */
     final HashMap<IntVar, Entry> rootEntries;
+
     /**
      * Number of entries stored -- backtrackable
      */
     private final IStateInt size;
+
     /**
      * Number of active entries in {@link #entries}
      */
     private int nbEntries;
+
     /**
      * Inform when a decision level changes
      */
@@ -139,7 +144,8 @@ public class LazyImplications extends Implications {
     LazyImplications(Model model) {
         nbEntries = 0;
         size = model.getEnvironment().makeInt(0);
-        size._set(0, 0); // to force history manually -- required when created during the search
+        // to force history manually -- required when created during the search
+        size._set(0, 0);
         entries = new Entry[16];
         rootEntries = new HashMap<>(16, .5f);
         init(model);
@@ -147,21 +153,12 @@ public class LazyImplications extends Implications {
 
     @Override
     public void init(Model model) {
-        IntVar[] ivars = model.retrieveIntVars(true);
-        for (IntVar var : ivars) {
-            ensureCapacity();
-            Entry root = entries[nbEntries] = new Entry();
-            root.set(var, Cause.Null, IntEventType.VOID.getMask(), 0, nbEntries, nbEntries,1);
-            IntIterableSetUtils.copyIn(var, root.getD());
-            rootEntries.put(var, root);
-            nbEntries++;
-        }
-        size.set(nbEntries);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void reset(){
-        synchronize(rootEntries.size());
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,12 +168,14 @@ public class LazyImplications extends Implications {
         for (Entry r : rootEntries.values()) {
             int dec = nbEntries;
             Entry prev = entries[r.p];
-            if(prev.i > dec) return false;
+            if (prev.i > dec)
+                return false;
             while (dec > 0 && prev != r) {
                 prev = entries[prev.p];
                 dec--;
             }
-            if (dec == 0) return false;
+            if (dec == 0)
+                return false;
         }
         return true;
     }
@@ -199,13 +198,12 @@ public class LazyImplications extends Implications {
 
     @Override
     public void tagDecisionLevel() {
-        tagDl = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void undoLastEvent() {
-        Entry toUndo = entries[--nbEntries];
-        rootEntries.get(toUndo.v).p = toUndo.p;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,7 +241,7 @@ public class LazyImplications extends Implications {
      */
     @SuppressWarnings("ConstantConditions")
     private boolean mergeConditions(Entry prev, ICause cause) {
-        switch (XParameters.MERGE_CONDITIONS){
+        switch(XParameters.MERGE_CONDITIONS) {
             default:
             case 0:
                 return false;
@@ -259,7 +257,7 @@ public class LazyImplications extends Implications {
      * @param one value removed, new lower bound, new upper bound or singleton value, wrt to <i>evt</i>
      * @param nentry entry to merge with
      */
-    private void mergeEntry(IntEventType evt, int one, Entry nentry){
+    private void mergeEntry(IntEventType evt, int one, Entry nentry) {
         nentry.m |= evt.getMask();
         mergeDomain(nentry.getD(), evt, one);
     }
@@ -271,10 +269,10 @@ public class LazyImplications extends Implications {
      * @param one an int (value removed, new bound, or singleton)
      */
     private static void mergeDomain(IntIterableRangeSet dom, IntEventType mask, int one) {
-        switch (mask) {
+        switch(mask) {
             case VOID:
             case BOUND:
-                throw new Error("Unknown case "+ mask);
+                throw new Error("Unknown case " + mask);
             case INSTANTIATE:
                 dom.retainBetween(one, one);
                 break;
@@ -290,7 +288,6 @@ public class LazyImplications extends Implications {
         }
     }
 
-
     /**
      * Create a domain wrt a given event and its specialization
      * @param to domain to create
@@ -299,7 +296,7 @@ public class LazyImplications extends Implications {
      * @param one an int (value removed, new bound, or singleton)
      */
     private static void createDomain(IntIterableRangeSet to, IntIterableRangeSet from, IntEventType mask, int one) {
-        switch (mask) {
+        switch(mask) {
             case VOID:
             case BOUND:
                 throw new Error("Unknown case VOID");
@@ -328,8 +325,7 @@ public class LazyImplications extends Implications {
      * @param root its root node
      * @param prev its predecessor
      */
-    private void addEntry(IntVar var, ICause cause, IntEventType evt, int one,
-                          Entry root, Entry prev){
+    private void addEntry(IntVar var, ICause cause, IntEventType evt, int one, Entry root, Entry prev) {
         ensureCapacity();
         // create entry
         Entry nentry = entries[nbEntries];
@@ -338,8 +334,8 @@ public class LazyImplications extends Implications {
         } else {
             nentry.getD().clear();
         }
-        int dl = entries[nbEntries-1].dl;
-        if(tagDl){
+        int dl = entries[nbEntries - 1].dl;
+        if (tagDl) {
             tagDl = false;
             dl++;
         }
@@ -348,168 +344,84 @@ public class LazyImplications extends Implications {
         createDomain(nentry.getD(), prev.d, evt, one);
         // connect everything
         root.setPrev(nbEntries);
-
         size.add(1);
         nbEntries++;
     }
 
-    /**
-     * @implSpec
-     * Consecutive events for the same couple (variable, cause) are merged into a single one.
-     */
     @Override
     public void pushEvent(IntVar var, ICause cause, IntEventType evt, int one, int two, int three) {
-        int size_ = size.get();
-        if (nbEntries != size_) {
-            synchronize(size_);
-        }
-        Entry root = rootEntries.get(var);
-        if (root == null) {
-            throw new Error("Unknown variable");
-        }
-        int pidx = root.p;
-        Entry prev = entries[pidx];
-        assert prev != null;
-        assert prev.v == var;
-        if(mergeConditions(prev, cause)){
-            mergeEntry(evt, one, prev);
-        }else{
-            addEntry(var, cause, evt, one, root, prev);
-        }
-        assert !XParameters.DEBUG_INTEGRITY || checkIntegrity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Find the right-most node, before  <i>p</i>, in this,
-     * such that <i>var</i> matches the node.
-     * @param var a variable
-     * @return right-most position of var between [0,p] in this
-     */
     int rightmostNode(int limit, IntVar var) {
-        if(var.isBool()){
-            Entry root = rootEntries.get(var);
-            int ri = root.i;
-            assert ri < limit :"impossible right-most search";
-            // consider the case where the variable failed
-            if(root.p >= limit){
-                root = entries[root.p];
-            }
-            return root.p < limit ? root.p : ri;
-        }else {
-            // two ways of looking for the node
-            // 1. reverse-iteration over all nodes, starting from 'limit-1'
-            int pos = limit - 1;
-            // 2. reverse-iteration over nodes of var, starting from 'root.p'
-            // (presumably far away from limit)
-            int prev = rootEntries.get(var).p;
-            while (pos > 0 && entries[pos].v != var && prev > limit) {
-                pos--;
-                prev = entries[prev].p;
-            }
-            return prev > limit ? pos: prev;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return size.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void collectNodesFromConflict(ContradictionException cft, ValueSortedMap<IntVar> front) {
-        if (cft.v != null) {
-            Entry root = rootEntries.get(cft.v);
-            assert entries[root.p].c == cft.c;
-            front.put((IntVar) cft.v, root.p);
-        } else {
-            cft.c.forEachIntVar(v -> {
-                Entry root = rootEntries.get(v);
-                front.put(root.v, root.p);
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void predecessorsOf(int p, ValueSortedMap<IntVar> front) {
-        Entry entry = entries[p];
-        ICause cause = entry.c;
-        // add the predecessor of 'p'
-        front.put(entry.v, entry.p);
-        cause.forEachIntVar(v -> findPredecessor(front, v, p));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Find the direct predecessor of a node, declared on variable <i>vi</i>, starting from node at
-     * position <i>p</i>.
-     * If a variable-based node already exists in <i>front</i>, then this node is used to look for the predecessor,
-     * assuming that it is below <i>p</i> (otherwise, this node the predecessor we are looking for).
-     * Otherwise, there is no node based on <i>vi</i> in <i>front</i> and the rightmost node above
-     * <i>p</i>, starting from the predecessor of its root node, is added.
-     * @param front the set to update
-     * @param vi the variable to look the predecessor for
-     * @param p the rightmost position of the node (below means outdated node).
-     */
     public void findPredecessor(ValueSortedMap<IntVar> front, IntVar vi, int p) {
-        int cpos = front.getValueOrDefault(vi, Integer.MAX_VALUE);
-        if(cpos < Integer.MAX_VALUE) {
-            while (cpos > p) {
-                cpos = entries[cpos].p;
-            }
-            front.replace(vi, cpos);
-        }else {
-            front.put(vi, rightmostNode(p, vi));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICause getCauseAt(int idx) {
-        return entries[idx].c;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getEventMaskAt(int idx) {
-        return entries[idx].m;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar getIntVarAt(int idx) {
-        return entries[idx].v;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getValueAt(int idx) {
-        assert XParameters.MERGE_CONDITIONS == 0;
-        return entries[idx].e;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDecisionLevelAt(int idx) {
-        return entries[idx].dl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntIterableRangeSet getDomainAt(int idx) {
-        return entries[idx].d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPredecessorOf(int idx) {
-        return entries[idx].p;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntIterableRangeSet getRootDomain(IntVar var) {
-        return rootEntries.get(var).d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void copyComplementSet(IntVar var, IntIterableRangeSet set, IntIterableRangeSet dest) {
-        dest.copyFrom(rootEntries.get(var).d);
-        dest.removeAll(set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Entry getEntry(int p) {
-        return entries[p];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

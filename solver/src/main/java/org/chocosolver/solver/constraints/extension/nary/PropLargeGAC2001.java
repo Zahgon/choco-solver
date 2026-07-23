@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,7 +28,6 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet
 public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
 
     // Last valid supports Last(x_i, val) = supports( (blocks(i) + val) * size )
-
     private IStateInt[] supports;
 
     private int[] blocks;
@@ -51,16 +50,17 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
         this.size = vs.length;
         this.blocks = new int[size];
         this.offsets = new int[size];
-
         int nbElt = 0;
         boolean allboolean = true;
         for (int i = 0; i < size; i++) {
             offsets[i] = vs[i].getLB();
             blocks[i] = nbElt;
-            if ((vars[i].getTypeAndKind() & Variable.KIND) != Variable.BOOL) allboolean = false;
+            if ((vars[i].getTypeAndKind() & Variable.KIND) != Variable.BOOL)
+                allboolean = false;
             if (!vars[i].hasEnumeratedDomain()) {
                 throw new SolverException("GAC2001 can not be used with bound variables");
-            } else nbElt += vars[i].getUB() - vars[i].getLB() + 1;
+            } else
+                nbElt += vars[i].getUB() - vars[i].getLB() + 1;
         }
         this.supports = new IStateInt[nbElt * size];
         IEnvironment env = vs[0].getEnvironment();
@@ -71,7 +71,6 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
             valcheck = new FastBooleanValidityChecker(size, vars);
         else
             valcheck = new ValidityChecker(size, vars);
-
         vrms = new IntIterableBitSet();
     }
 
@@ -81,24 +80,17 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            for (int i = 0; i < vars.length; i++) {
-                reviseVar(i, true);
-            }
-        }
-        for (int i = 0; i < size; i++)
-            reviseVar(i, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        filter(idxVarInProp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     // updates the support for all values in the domain of variable
     // and remove unsupported values for variable
     private void reviseVar(int indexVar, boolean fromScratch) throws ContradictionException {
@@ -118,14 +110,12 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
         vars[indexVar].removeValues(vrms, this);
     }
 
-
     // Store Last(x_i, val) = support
     private void setSupport(int indexVar, int value, int[] support) {
         for (int i = 0; i < vars.length; i++) {
             supports[(blocks[indexVar] + value - offsets[indexVar]) * size + i].set(support[i]);
         }
     }
-
 
     // Get Last(x_i, val)
     private int[] getUBport(int indexVar, int value) {
@@ -147,7 +137,8 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
             for (int i = 0; i < size; i++) {
                 if (i != indexVar)
                     currentSupport[i] = vars[i].getLB();
-                else currentSupport[i] = val;
+                else
+                    currentSupport[i] = val;
             }
             if (relation.isConsistent(currentSupport)) {
                 return currentSupport;
@@ -158,14 +149,15 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
                 return currentSupport;
             } else {
                 currentSupport = getFirstValidTupleFrom(currentSupport, indexVar);
-                if (currentSupport == null) return null;
+                if (currentSupport == null)
+                    return null;
                 if (relation.isConsistent(currentSupport))
                     return currentSupport;
             }
         }
-
         while (k < vars.length) {
-            if (k == indexVar) k++;
+            if (k == indexVar)
+                k++;
             if (k < vars.length) {
                 if (vars[k].nextValue(currentSupport[k]) == Integer.MAX_VALUE) {
                     currentSupport[k] = vars[k].getLB();
@@ -179,10 +171,8 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
                 }
             }
         }
-
         return null;
     }
-
 
     /**
      * t is a consistent tuple not valid anymore, we need to go to the first valid tuple
@@ -191,7 +181,8 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
     private int[] getFirstValidTupleFrom(int[] t, int indexVar) {
         int k = 0;
         while (k < vars.length) {
-            if (k == indexVar) k++;
+            if (k == indexVar)
+                k++;
             if (k < vars.length) {
                 if (vars[k].nextValue(t[k]) == Integer.MAX_VALUE) {
                     t[k] = vars[k].getLB();
@@ -212,12 +203,10 @@ public class PropLargeGAC2001 extends PropLargeCSP<LargeRelation> {
         //sort variables regarding domain sizes to speedup the check !
         valcheck.sortvars();
         if (vars[idx].hasEnumeratedDomain()) {
-            for (int i = 0; i < size; i++)
-                if (idx != valcheck.getPosition(i))
-                    reviseVar(valcheck.getPosition(i), false);
-        } else {
-            for (int i = 0; i < size; i++)
+            for (int i = 0; i < size; i++) if (idx != valcheck.getPosition(i))
                 reviseVar(valcheck.getPosition(i), false);
+        } else {
+            for (int i = 0; i < size; i++) reviseVar(valcheck.getPosition(i), false);
         }
     }
 }

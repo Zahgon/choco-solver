@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,13 +22,11 @@ public class SetDelta extends TimeStampedObject implements ISetDelta {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
-	private IEnumDelta[] delta;
+    private IEnumDelta[] delta;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public SetDelta(IEnvironment environment) {
         super(environment);
         delta = new IEnumDelta[2];
@@ -39,34 +37,28 @@ public class SetDelta extends TimeStampedObject implements ISetDelta {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
-	@Override
+    @Override
     public int getSize(int kerOrEnv) {
-        return delta[kerOrEnv].size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
+    @Override
     public void add(int element, int kerOrEnv, ICause cause) {
-		lazyClear();
-        delta[kerOrEnv].add(element, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
+    @Override
     public void lazyClear() {
-        if (needReset()) {
-			delta[0].lazyClear();
-			delta[1].lazyClear();
-			resetStamp();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
+    @Override
     public int get(int index, int kerOrEnv) {
-        return delta[kerOrEnv].get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
+    @Override
     public ICause getCause(int index, int kerOrEnv) {
-        return delta[kerOrEnv].getCause(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

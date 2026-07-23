@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -58,149 +58,39 @@ public class PropSumFullBool extends PropSum {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.INSTANTIATE.getMask();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void prepare() {
-        int i = 0, k;
-        int lb = 0, ub = 0;
-        for (; i < pos; i++) { // first the positive coefficients
-            if (vars[i].isInstantiated()) {
-                k = vars[i].getLB();
-                lb += k;
-                ub += k;
-            } else {
-                ub++;
-            }
-        }
-        for (; i < l ; i++) { // then the negative ones
-            if (vars[i].isInstantiated()) {
-                k = vars[i].getLB();
-                lb -= k;
-                ub -= k;
-            } else {
-                lb--;
-            }
-        }
-        sumLB = lb;
-        sumUB = ub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"NullableProblems"})
+    @SuppressWarnings({ "NullableProblems" })
     @Override
     protected void filterOnEq() throws ContradictionException {
-        int F = b - sumLB;
-        int E = sumUB - b;
-        int lb, ub, i = 0;
-        if (F <= 0 || E <= 0) { // the main reason we implemented a dedicated version
-            // positive coefficients first
-            while (i < pos) {
-                lb = vars[i].getLB();
-                if (F <= 0 && vars[i].updateUpperBound(F + lb, this)) {
-                    E++;
-                }
-                ub = vars[i].getUB();
-                if (E <= 0 && vars[i].updateLowerBound(ub - E, this)) {
-                    F++;
-                }
-                i++;
-            }
-            // then negative ones
-            while (i < l) {
-                lb = vars[i].getUB();
-                if (F <= 0 && vars[i].updateLowerBound(-F + lb, this)) {
-                    E--;
-                }
-                ub = vars[i].getLB();
-                if (E <= 0 && vars[i].updateUpperBound(ub + E, this)) {
-                    F--;
-                }
-                i++;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    @SuppressWarnings({"NullableProblems"})
+    @SuppressWarnings({ "NullableProblems" })
     @Override
     protected void filterOnLeq() throws ContradictionException {
-        int F = b - sumLB;
-        int E = sumUB - b;
-        int lb, i = 0;
-        if (F <= 0) { // the main reason we implemented a dedicated version
-            // positive coefficients first
-            while (i < pos) {
-                lb = vars[i].getLB();
-                if (vars[i].updateUpperBound(F + lb, this)) {
-                    E++;
-                }
-                i++;
-            }
-            // then negative ones
-            while (i < l) {
-                lb = vars[i].getUB();
-                if (vars[i].updateLowerBound(-F + lb, this)) {
-                    E--;
-                }
-                i++;
-            }
-        }
-        if (E <= 0) {
-            this.setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"NullableProblems"})
+    @SuppressWarnings({ "NullableProblems" })
     @Override
     protected void filterOnGeq() throws ContradictionException {
-        int F = b - sumLB;
-        int E = sumUB - b;
-        int ub, i = 0;
-        // deal with sum
-        if (E <= 0) { // the main reason we implemented a dedicated version
-            // positive coefficients first
-            while (i < pos) {
-                ub = vars[i].getUB();
-                if (vars[i].updateLowerBound(ub - E, this)) {
-                    F++;
-                }
-                i++;
-            }
-            // then negative ones
-            while (i < l) {
-                ub = vars[i].getLB();
-                if (vars[i].updateUpperBound(ub + E, this)) {
-                    F--;
-                }
-                i++;
-            }
-        }
-        if (F <= 0) {
-            this.setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder linComb = new StringBuilder(20);
-        linComb.append(pos == 0 ? "-" : "").append(vars[0].getName());
-        int i = 1;
-        for (; i < pos; i++) {
-            linComb.append(" + ").append(vars[i].getName());
-        }
-        for (; i < l; i++) {
-            linComb.append(" - ").append(vars[i].getName());
-        }
-        linComb.append(" ").append(o).append(" ").append(b);
-        return linComb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected PropSum opposite(){
-        BoolVar[] bvars = new BoolVar[vars.length];
-        //noinspection SuspiciousSystemArraycopy
-        System.arraycopy(vars, 0, bvars, 0, bvars.length);
-        return new PropSumFullBool(bvars, pos, nop(o), b, reactToFineEvt);
+    protected PropSum opposite() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

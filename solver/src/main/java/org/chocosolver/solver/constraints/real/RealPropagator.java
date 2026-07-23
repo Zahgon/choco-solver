@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -30,15 +30,15 @@ public class RealPropagator extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private final IbexHandler ibex;
+
     protected final String functions;
+
     BoolVar reified;
 
     //***********************************************************************************
     // CONSTRUCTOR
     //***********************************************************************************
-
     /**
      * Create a propagator on real variables, propagated using IBEX. <br/> A constraint is defined
      * using <code>functions</code>. A function is a string declared using the following format:
@@ -63,38 +63,29 @@ public class RealPropagator extends Propagator<Variable> {
     }
 
     protected void reify(BoolVar r) {
-        this.addVariable(r);
-        reified = r;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (VariableUtils.isReal(vars[vIdx])) {
-            return RealEventType.BOUND.getMask();
-        } else {
-            return IntEventType.boundAndInst();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        ibex.contract(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     @Override
     public String toString() {
-        return super.toString() + " ->(\"" + functions + "\")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

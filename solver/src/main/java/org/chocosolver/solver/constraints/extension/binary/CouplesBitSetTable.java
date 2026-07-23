@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.constraints.extension.binary;
 
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.BitSet;
 
 /**
@@ -39,7 +38,7 @@ class CouplesBitSetTable extends BinRelation {
      * @param tuples list of tuples
      */
     public CouplesBitSetTable(Tuples tuples, IntVar var1, IntVar var2) {
-        offsets = new int[]{var1.getLB(), var2.getLB()};
+        offsets = new int[] { var1.getLB(), var2.getLB() };
         int range1 = var1.getUB() - offsets[0] + 1;
         int range2 = var2.getUB() - offsets[1] + 1;
         this.table = new BitSet[2][];
@@ -47,18 +46,19 @@ class CouplesBitSetTable extends BinRelation {
         boolean feasible = tuples.isFeasible();
         for (int i = 0; i < range1; i++) {
             table[0][i] = new BitSet(range2);
-            if (!feasible) table[0][i].set(0, range2);
+            if (!feasible)
+                table[0][i].set(0, range2);
         }
         this.table[1] = new BitSet[range2];
         for (int i = 0; i < range2; i++) {
             table[1][i] = new BitSet(range1);
-            if (!feasible) table[1][i].set(0, range1);
+            if (!feasible)
+                table[1][i].set(0, range1);
         }
-
         int nt = tuples.nbTuples();
         for (int i = 0; i < nt; i++) {
             int[] tuple = tuples.get(i);
-//            setCouple(tuple[0], tuple[1]);
+            //            setCouple(tuple[0], tuple[1]);
             if (var1.contains(tuple[0]) && var2.contains(tuple[1])) {
                 if (feasible) {
                     table[0][tuple[0] - offsets[0]].set(tuple[1] - offsets[1]);
@@ -72,40 +72,19 @@ class CouplesBitSetTable extends BinRelation {
     }
 
     public boolean isConsistent(int x, int y) {
-        return table[0][x - offsets[0]].get(y - offsets[1]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean checkCouple(int x, int y) {
-        return table[0][x - offsets[0]].get(y - offsets[1]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	/**
-     * checks if var=val has no support within the domain of v
-     * @param var a variable index
-     * @param val a value for var
-     * @param v a variable
-     * @return true iff there exists no support for v where var = val
-     */
     public boolean checkUnsupportedValue(int var, int val, IntVar v) {
-        int UB = v.getUB();
-        BitSet _table = table[var][val - offsets[var]];
-        int o = offsets[1 - var];
-        for (int i = v.getLB(); i <= UB; i = v.nextValue(i)) {
-            if (_table.get(i - o)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuples convert() {
-        Tuples tuples = new Tuples(true);
-        for(int i = 0; i < table[0].length; i++) {
-            for (int b = table[0][i].nextSetBit(0); b > -1; b = table[0][i].nextSetBit(b + 1)) {
-                tuples.add(i + offsets[0], b + offsets[1]);
-            }
-        }
-        return tuples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.search.strategy.selectors.values.IntDomainRandom;
 import org.chocosolver.solver.search.strategy.selectors.variables.Random;
 import org.chocosolver.solver.variables.IntVar;
 
-
 /**
  * <p>
  * Project: choco-solver.
@@ -27,11 +26,8 @@ import org.chocosolver.solver.variables.IntVar;
 public class FullyRandom extends IntStrategy {
 
     @SuppressWarnings("unchecked")
-    private final DecisionOperator<IntVar>[] dops = new DecisionOperator[]{
-            DecisionOperatorFactory.makeIntEq(),
-            DecisionOperatorFactory.makeIntNeq(),
-            DecisionOperatorFactory.makeIntSplit(),
-            DecisionOperatorFactory.makeIntReverseSplit()};
+    private final DecisionOperator<IntVar>[] dops = new DecisionOperator[] { DecisionOperatorFactory.makeIntEq(), DecisionOperatorFactory.makeIntNeq(), DecisionOperatorFactory.makeIntSplit(), DecisionOperatorFactory.makeIntReverseSplit() };
+
     /**
      * Random
      */
@@ -44,24 +40,6 @@ public class FullyRandom extends IntStrategy {
 
     @Override
     public Decision<IntVar> computeDecision(IntVar variable) {
-        if (variable == null || variable.isInstantiated()) {
-            return null;
-        }
-        int value = this.valueSelector.selectValue(variable);
-        DecisionOperator<IntVar> dop;
-        dop = dops[rnd.nextInt(4)];
-        if(dop == dops[2] && value == variable.getUB()){
-            dop = dops[3];
-        }else if (dop == dops[3] && value == variable.getLB()){
-            dop = dops[2];
-        }
-
-        if (!variable.hasEnumeratedDomain()) {
-            if(value != variable.getLB() && value != variable.getUB()){
-                dop = dops[2+ rnd.nextInt(2)];
-            }
-        }
-        return variable.getModel().getSolver().getDecisionPath().makeIntDecision(variable, dop, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

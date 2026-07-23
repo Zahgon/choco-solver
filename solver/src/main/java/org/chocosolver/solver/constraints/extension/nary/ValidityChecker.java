@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,8 +13,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.sort.ArraySort;
 import org.chocosolver.util.sort.IntComparator;
 
-
-
 /**
  * A simple class that provides a method to check if a given
  * tuple is valid i.e. if it is ok regarding the current domain
@@ -24,8 +22,11 @@ public class ValidityChecker implements IntComparator {
 
     //variables sorted from the minimum domain to the max
     protected IntVar[] vars;
+
     public int[] sortedidx;
+
     protected int arity;
+
     protected ArraySort sorter;
 
     public ValidityChecker(int ari, IntVar[] vars) {
@@ -40,33 +41,20 @@ public class ValidityChecker implements IntComparator {
     }
 
     public final int getPosition(int idx) {
-        return idx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort the variable to speedup the check
-     */
     public void sortvars() {
-        for (int i = 0; i < arity; i++) {
-            sortedidx[i] = i;
-        }
-        sorter.sort(sortedidx, arity, this);
-        boolean correct = true;
-        for(int i = 0; i < vars.length-1; i++){
-            correct &= vars[sortedidx[i]].getDomainSize() <= vars[sortedidx[i + 1]].getDomainSize();
-        }
-        assert correct : "wrong sort";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Is tuple valide ?
     public boolean isValid(int[] tuple) {
-        for (int i = 0; i < arity; i++)
-            if (!vars[sortedidx[i]].contains(tuple[sortedidx[i]])) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compare(int i1, int i2) {
-        return vars[i1].getDomainSize() - vars[i2].getDomainSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

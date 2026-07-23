@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,7 +17,6 @@ import org.chocosolver.solver.search.loop.monitors.IMonitorContradiction;
 import org.chocosolver.solver.search.strategy.selectors.values.IntValueSelector;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.objects.IntMap;
-
 import java.util.stream.Stream;
 
 /**
@@ -48,9 +47,7 @@ public class DomOverWDeg extends AbstractCriterionBasedStrategy implements IMoni
         super(variables, seed, valueSelector);
         Model model = variables[0].getModel();
         p2w = new IntMap(10, 0);
-        init(Stream.of(model.getCstrs())
-                .flatMap(c -> Stream.of(c.getPropagators()))
-                .toArray(Propagator[]::new));
+        init(Stream.of(model.getCstrs()).flatMap(c -> Stream.of(c.getPropagators())).toArray(Propagator[]::new));
     }
 
     private void init(Propagator[] propagators) {
@@ -61,39 +58,21 @@ public class DomOverWDeg extends AbstractCriterionBasedStrategy implements IMoni
 
     @Override
     public boolean init() {
-        Solver solver = vars[0].getModel().getSolver();
-        if(!solver.getSearchMonitors().contains(this)) {
-            vars[0].getModel().getSolver().plugMonitor(this);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        Solver solver = vars[0].getModel().getSolver();
-        if(solver.getSearchMonitors().contains(this)) {
-            vars[0].getModel().getSolver().unplugMonitor(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onContradiction(ContradictionException cex) {
-        if (cex.c instanceof Propagator) {
-            Propagator p = (Propagator) cex.c;
-            p2w.putOrAdjust(p.getId(), 1, 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected double weight(IntVar v) {
-        int w = 1;
-        int nbp = v.getNbProps();
-        for (int i = 0; i < nbp; i++) {
-            Propagator prop = v.getPropagator(i);
-            if (futVars(prop) > 1) {
-                w += p2w.get(prop.getId());
-            }
-        }
-        return w * 1.d / v.getDomainSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

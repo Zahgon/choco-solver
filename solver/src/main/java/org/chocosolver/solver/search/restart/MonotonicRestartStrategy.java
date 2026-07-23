@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,7 +19,7 @@ import org.chocosolver.cutoffseq.ICutoffStrategy;
  * @author Charles Prud'homme, Arnaud Malapert
  * @since 13/05/11
  */
-public class MonotonicRestartStrategy implements ICutoffStrategy{
+public class MonotonicRestartStrategy implements ICutoffStrategy {
 
     private final int gap;
 
@@ -29,6 +29,6 @@ public class MonotonicRestartStrategy implements ICutoffStrategy{
 
     @Override
     public long getNextCutoff() {
-        return gap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -37,14 +36,13 @@ public class PropCardinality extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private IntVar card;
+
     private SetVar set;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Propagator ensuring that |setVar| = cardinality
      *
@@ -52,7 +50,7 @@ public class PropCardinality extends Propagator<Variable> {
      * @param cardinality an integer variable
      */
     public PropCardinality(SetVar setVar, IntVar cardinality) {
-        super(new Variable[]{setVar, cardinality}, PropagatorPriority.BINARY, false);
+        super(new Variable[] { setVar, cardinality }, PropagatorPriority.BINARY, false);
         this.set = (SetVar) vars[0];
         this.card = (IntVar) vars[1];
     }
@@ -60,49 +58,18 @@ public class PropCardinality extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx == 0) return SetEventType.all();
-        else return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        int k = set.getLB().size();
-        card.updateLowerBound(k, this);
-        int e = set.getUB().size();
-        card.updateUpperBound(e, this);
-        if (card.isInstantiated()) {
-            int c = card.getValue();
-            if (c == k) {
-                ISetIterator iter = set.getUB().iterator();
-                while (iter.hasNext()){
-                    int j = iter.nextInt();
-                    if (!set.getLB().contains(j)) {
-                        set.remove(j, this);
-                    }
-                }
-            } else if (c == e) {
-                ISetIterator iter = set.getUB().iterator();
-                while (iter.hasNext()){
-                    set.force(iter.nextInt(), this);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        int k = set.getLB().size();
-        int e = set.getUB().size();
-        if (k > card.getUB() || e < card.getLB()) {
-            return ESat.FALSE;
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

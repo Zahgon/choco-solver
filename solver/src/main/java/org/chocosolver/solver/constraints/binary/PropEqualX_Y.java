@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -35,10 +35,14 @@ import org.chocosolver.util.tools.ArrayUtils;
 public final class PropEqualX_Y extends Propagator<IntVar> {
 
     private IntVar x, y;
+
     // enumerated domains
     private boolean bothEnumerated;
+
     private IIntDeltaMonitor[] idms;
+
     private IntProcedure rem_proc;
+
     private int indexToFilter;
 
     public PropEqualX_Y(IntVar x, IntVar y) {
@@ -56,10 +60,7 @@ public final class PropEqualX_Y extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vars[0].hasEnumeratedDomain() && vars[1].hasEnumeratedDomain())
-            return IntEventType.all();
-        else
-            return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("StatementWithEmptyBody")
@@ -70,118 +71,36 @@ public final class PropEqualX_Y extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        updateBounds();
-        // ensure that, in case of enumerated domains,  holes are also propagated
-        if (bothEnumerated) {
-            int ub = x.getUB();
-            for (int val = x.getLB(); val <= ub; val = x.nextValue(val)) {
-                if (!(y.contains(val))) {
-                    x.removeValue(val, this);
-                }
-            }
-            ub = y.getUB();
-            for (int val = y.getLB(); val <= ub; val = y.nextValue(val)) {
-                if (!(x.contains(val))) {
-                    y.removeValue(val, this);
-                }
-            }
-            idms[0].unfreeze();
-            idms[1].unfreeze();
-        }
-        if (x.isInstantiated()) {
-            assert (y.isInstantiated());
-            // no more test should be done on the value,
-            // filtering algo ensures that both are assigned to the same value
-            setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        updateBounds();
-        if (x.isInstantiated()) {
-            assert (y.isInstantiated());
-            setPassive();
-        } else if (bothEnumerated) {
-            indexToFilter = 1 - varIdx;
-            idms[varIdx].freeze();
-            idms[varIdx].forEachRemVal(rem_proc);
-            idms[varIdx].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if ((x.getUB() < y.getLB()) ||
-                (x.getLB() > y.getUB()) ||
-                x.hasEnumeratedDomain() && y.hasEnumeratedDomain() && !match()
-                )
-            return ESat.FALSE;
-        else if (x.isInstantiated() &&
-                y.isInstantiated() &&
-                (x.getValue() == y.getValue()))
-            return ESat.TRUE;
-        else
-            return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean match() {
         int lb = x.getLB();
         int ub = x.getUB();
         for (; lb <= ub; lb = x.nextValue(lb)) {
-            if (y.contains(lb)) return true;
+            if (y.contains(lb))
+                return true;
         }
         return false;
     }
 
-    /**
-     * @implSpec
-     * Premise: x = y
-     * <p>
-     *     Two cases here, either a) x was filtered from y, or b) y was filtered from x.
-     *     Both cases are explained the same way, just swap the variables.
-     * </p>
-     * <p>
-     *     Consider Dy = dom(y), Dx = dom(x) before propagation, Dx'= dom(x) after propagation.
-     *     <pre>
-     *         ( y &isin; Dy &and; x &isn; Dx ) &rarr; x &isin; Dx'
-     *     </pre>
-     *     Note that, due to premise, Dy = Dx', so:
-     *     <pre>
-     *         ( y &notin; Dy &or; x &isin; Dy  )
-     *     </pre>
-     * </p>
-     *
-     *
-     */
     @Override
-    public void explain(ExplanationForSignedClause explanation,
-                        ValueSortedMap<IntVar> front,
-                        Implications ig, int p) {
-        IntIterableRangeSet set0, set1, set2;
-        boolean isPivot;
-        if(isPivot = (ig.getIntVarAt(p) == vars[0])) { // case a. (see javadoc)
-            set1 = explanation.getComplementSet(vars[1]);
-            set0 = explanation.getRootSet(vars[0]);
-            set2 = explanation.getSet(vars[1]);
-            set0.retainAll(set2);
-            explanation.returnSet(set2);
-        }else { // case b. (see javadoc)
-            assert ig.getIntVarAt(p) == vars[1];
-            set0 = explanation.getComplementSet(vars[0]);
-            set1 = explanation.getRootSet(vars[1]);
-            set2 = explanation.getSet(vars[0]);
-            set1.retainAll(set2);
-            explanation.returnSet(set2);
-        }
-        explanation.addLiteral(vars[0], set0, isPivot);
-        explanation.addLiteral(vars[1], set1, !isPivot);
+    public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "prop(" + vars[0].getName() + ".EQ." + vars[1].getName() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

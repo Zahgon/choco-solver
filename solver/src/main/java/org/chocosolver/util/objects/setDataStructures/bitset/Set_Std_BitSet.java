@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,129 +24,92 @@ import org.chocosolver.util.objects.setDataStructures.SetType;
  */
 public class Set_Std_BitSet implements ISet {
 
-	//***********************************************************************************
-	// VARIABLE
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLE
+    //***********************************************************************************
+    // enables to get the cardinality in O(1)
+    private IStateInt card;
 
-	private IStateInt card;	// enables to get the cardinality in O(1)
-	private int offset;		// allow using negative numbers
-	private S64BitSet values;
-	private ISetIterator iter = newIterator();
+    // allow using negative numbers
+    private int offset;
 
-	//***********************************************************************************
-	// CONSTRUCTOR
-	//***********************************************************************************
+    private S64BitSet values;
 
-	/**
-	 * Creates an empty bitset having numbers greater or equal than <code>offSet</code> (possibly < 0)
-	 *
-	 * @param environment backtracking environment
-	 * @param offSet smallest allowed value in the set
-	 */
-	public Set_Std_BitSet(IEnvironment environment, int offSet) {
-		values = new S64BitSet(environment);
-		card = environment.makeInt(0);
-		offset = offSet;
-	}
+    private ISetIterator iter = newIterator();
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    //***********************************************************************************
+    // CONSTRUCTOR
+    //***********************************************************************************
+    /**
+     * Creates an empty bitset having numbers greater or equal than <code>offSet</code> (possibly < 0)
+     *
+     * @param environment backtracking environment
+     * @param offSet smallest allowed value in the set
+     */
+    public Set_Std_BitSet(IEnvironment environment, int offSet) {
+        values = new S64BitSet(environment);
+        card = environment.makeInt(0);
+        offset = offSet;
+    }
 
-	@Override
-	public boolean add(int element) {
-		if(element < offset) throw new IllegalStateException("Cannot add "+element+" to set of offset "+offset);
-		if (values.get(element-offset)) {
-			return false;
-		}else{
-			card.add(1);
-			values.set(element-offset, true);
-			return true;
-		}
-	}
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public boolean add(int element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean remove(int element) {
-		if(contains(element)) {
-			values.set(element - offset, false);
-			card.add(-1);
-			return true;
-		}else{
-			return false;
-		}
-	}
+    @Override
+    public boolean remove(int element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean contains(int element) {
-		return element >= offset && values.get(element - offset);
-	}
+    @Override
+    public boolean contains(int element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return this.card.get();
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void clear() {
-		values.clear();
-		card.set(0);
-	}
+    @Override
+    public void clear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public SetType getSetType(){
-		return SetType.BITSET;
-	}
+    @Override
+    public SetType getSetType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int min() {
-		if(isEmpty()) throw new IllegalStateException("cannot find minimum of an empty set");
-		return offset+ values.nextSetBit(0);
-	}
+    @Override
+    public int min() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int max() {
-		if(isEmpty()) throw new IllegalStateException("cannot find maximum of an empty set");
-		return offset+ values.prevSetBit(values.length());
-	}
+    @Override
+    public int max() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		StringBuilder st = new StringBuilder("{");
-                ISetIterator iter = newIterator();
-                while (iter.hasNext()) {
-			st.append(iter.nextInt()).append(", ");
-		}
-		st.append("}");
-		return st.toString().replace(", }","}");
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//***********************************************************************************
-	// ITERATOR
-	//***********************************************************************************
+    //***********************************************************************************
+    // ITERATOR
+    //***********************************************************************************
+    @Override
+    public ISetIterator iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ISetIterator iterator(){
-		iter.reset();
-		return iter;
-	}
-
-	@Override
-	public ISetIterator newIterator(){
-		return new ISetIterator() {
-			private int current = -1;
-			@Override
-			public void reset() {
-				current = -1;
-			}
-			@Override
-			public boolean hasNext() {
-				return values.nextSetBit(current+1) >= 0;
-			}
-			@Override
-			public int nextInt() {
-				current = values.nextSetBit(current + 1);
-				return current+offset;
-			}
-		};
-	}
+    @Override
+    public ISetIterator newIterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,7 +22,7 @@ import org.chocosolver.solver.variables.Variable;
  * @author Charles Prud'homme
  * @since 1 juil. 2010
  */
-public abstract class AbstractStrategy<V extends Variable>  {
+public abstract class AbstractStrategy<V extends Variable> {
 
     protected final V[] vars;
 
@@ -31,20 +31,12 @@ public abstract class AbstractStrategy<V extends Variable>  {
         this.vars = variables.clone();
     }
 
-    /**
-     * Prepare <code>this</code> to be used in a search loop
-     * The initialization can detect inconsistency, in that case, it returns false
-     */
-    public boolean init(){
-        return true;
+    public boolean init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove the current strategy.
-     * This implies unplugging variable or search monitors.
-     */
-    public void remove(){
-
+    public void remove() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,46 +47,19 @@ public abstract class AbstractStrategy<V extends Variable>  {
      */
     public abstract Decision<V> getDecision();
 
-    /**
-     * Creates a <code>String</code> object containing a pretty print of the current variables.
-     *
-     * @return a <code>String</code> object
-     */
     public String toString() {
-        StringBuilder s = new StringBuilder(32);
-        for (Variable v : vars) {
-            s.append(v).append(' ');
-        }
-        return s.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Computes a decision to be applied to variable var
-     * This method should be implemented in order to use search patterns
-     *
-     * @param var a variable
-     * @return a decision to be applied to variable var
-     */
     protected Decision<V> computeDecision(V var) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return array of variables
-     */
     public V[] getVariables() {
-        return vars;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *  Creates an assignment decision object for integer variables
-     *  Just a simple shortcut for :
-     *  solver.getDecisionPath().makeIntDecision(var,DecisionOperatorFactory.makeIntEq(),val);
-     * @param var variable to branch on
-     * @param val value to branch on
-     * @return an assignment decision object (var = val) for integer variables
-     */
-    protected final IntDecision makeIntDecision(IntVar var, int val){
-        return var.getModel().getSolver().getDecisionPath().makeIntDecision(var, DecisionOperatorFactory.makeIntEq(),val);
+    protected final IntDecision makeIntDecision(IntVar var, int val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,7 +18,6 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.ESat;
-
 import static org.chocosolver.solver.search.strategy.Search.inputOrderUBSearch;
 
 /**
@@ -41,52 +40,25 @@ import static org.chocosolver.solver.search.strategy.Search.inputOrderUBSearch;
  */
 public class Grocery extends AbstractProblem {
 
-
     IntVar[] itemCost;
-
 
     @Override
     public void buildModel() {
-        model = new Model("Grocery");
-        itemCost = model.intVarArray("item", 4, 1, 711, false);
-        model.sum(itemCost, "=", 711).post();
-
-        // intermediary products
-        IntVar[] tmp = model.intVarArray("tmp", 2, 1, 71100, true);
-        model.times(itemCost[0], itemCost[1], tmp[0]).post();
-        model.times(itemCost[2], itemCost[3], tmp[1]).post();
-
-        // the global product itemCost[0]*itemCost[1]*itemCost[2]*itemCost[3] (equal to tmp[0]*tmp[1])
-        // is too large to be used within integer ranges. Thus, we will set up a dedicated constraint
-        // which uses a long to handle such a product
-
-        new Constraint("LargeProduct", new PropLargeProduct(tmp, 711000000)).post();
-
-        // symmetry breaking
-        model.arithm(itemCost[0], "<=", itemCost[1]).post();
-        model.arithm(itemCost[1], "<=", itemCost[2]).post();
-        model.arithm(itemCost[2], "<=", itemCost[3]).post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(inputOrderUBSearch(itemCost));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-
-        System.out.println("Grocery");
-        StringBuilder st = new StringBuilder();
-        for (int i = 0; i < 4; i++) {
-            st.append(String.format("\titem %d : %d$\n", (i + 1), itemCost[i].getValue()));
-        }
-        System.out.println(st.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new Grocery().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,6 +66,7 @@ public class Grocery extends AbstractProblem {
      * It has been designed to handle large values (by using longs)
      */
     private class PropLargeProduct extends Propagator<IntVar> {
+
         private long target;
 
         /**
@@ -110,53 +83,36 @@ public class Grocery extends AbstractProblem {
         }
 
         @Override
-        /**
+        public /**
          * Propagation condition : if a variable is instantiated or a domain bound is modified
          */
-        public int getPropagationConditions(int vIdx) {
-            return IntEventType.boundAndInst();
+        int getPropagationConditions(int vIdx) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        /**
+        public /**
          * Initial propagation algorithm. Runs in O(1)
          */
-        public void propagate(int evtmask) throws ContradictionException {
-            long min = (long) (vars[0].getLB()) * (long) (vars[1].getLB());
-            if (min > target) {
-                fails(); // TODO: could be more precise, for explanation purpose
-            }
-            long max = (long) (vars[0].getUB()) * (long) (vars[1].getUB());
-            if (max > 0 && max < target) {
-                fails(); // TODO: could be more precise, for explanation purpose
-            }
+        void propagate(int evtmask) throws ContradictionException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        /**
+        public /**
          * Incremental propagation (called after the initial propagation, each time a variable bound is modified.
          * In this case, we call the initial propagation directly (it runs in constant time).
          */
-        public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-            propagate(0);
+        void propagate(int idxVarInProp, int mask) throws ContradictionException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        /**
+        public /**
          * Entailment condition and feasibility checker
          */
-        public ESat isEntailed() {
-            long min = (long) (vars[0].getLB()) * (long) (vars[1].getLB());
-            long max = (long) (vars[0].getUB()) * (long) (vars[1].getUB());
-            if (min > target || (max > 0 && max < target)) {
-                return ESat.FALSE;
-            }
-            if (isCompletelyInstantiated()) {
-                return ESat.TRUE;
-            } else {
-                return ESat.UNDEFINED;
-            }
+        ESat isEntailed() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 }

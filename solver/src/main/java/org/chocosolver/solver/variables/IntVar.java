@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,9 +17,7 @@ import org.chocosolver.solver.variables.events.IEventType;
 import org.chocosolver.util.iterators.DisposableRangeIterator;
 import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableSet;
-
 import java.util.function.Consumer;
-
 
 /**
  * Interface for integer variables. Provides every required services.
@@ -175,7 +173,6 @@ public interface IntVar extends ICause, Variable, Iterable<Integer>, ArExpressio
      */
     boolean updateUpperBound(int value, ICause cause) throws ContradictionException;
 
-
     /**
      * Updates the lower bound and the upper bound of the domain of <code>this</code> to, resp. <code>lb</code> and <code>ub</code>.
      * The instruction comes from <code>propagator</code>.
@@ -245,7 +242,6 @@ public interface IntVar extends ICause, Variable, Iterable<Integer>, ArExpressio
      * @return size of the domain
      */
     int getDomainSize();
-
 
     /**
      * Returns the range of this domain, that is, the difference between the upper bound and the lower bound.
@@ -325,7 +321,6 @@ public interface IntVar extends ICause, Variable, Iterable<Integer>, ArExpressio
      * }
      * vit.dispose();</pre>
      *
-     *
      * To top-down iterate over the values in a <code>IntVar</code>,
      * use the following loop:
      *
@@ -400,7 +395,6 @@ public interface IntVar extends ICause, Variable, Iterable<Integer>, ArExpressio
      */
     IIntDeltaMonitor monitorDelta(ICause propagator);
 
-
     /**
      * @return true iff the variable has a binary domain
      */
@@ -408,30 +402,25 @@ public interface IntVar extends ICause, Variable, Iterable<Integer>, ArExpressio
 
     @Override
     default void forEachIntVar(Consumer<IntVar> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param evt   original event
-     * @return transforms the original event wrt this IntVar
-     */
-    default IEventType transformEvent(IEventType evt){
-        return evt;
+    default IEventType transformEvent(IEventType evt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
-    default IntVar intVar(){
-        return this;
+    default IntVar intVar() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int getNoChild() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean isExpressionLeaf() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

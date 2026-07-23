@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,61 +18,51 @@ import org.chocosolver.util.iterators.EvtScheduler;
  */
 public class IntEvtScheduler implements EvtScheduler<IntEventType> {
 
-    private static final int[] DIS = new int[]{
-            4, 5, -1, //REMOVE
-            1, 2, 3, 5, -1,// INCLOW
-            2, 5, -1, // DECUPP
-            1, 5, -1, // BOUND
-            0, 5, -1, // INSTANTIATE
-    };
+    private static final int[] DIS = new int[] { //REMOVE
+    4, //REMOVE
+    5, //REMOVE
+    -1, // INCLOW
+    1, // INCLOW
+    2, // INCLOW
+    3, // INCLOW
+    5, // INCLOW
+    -1, // DECUPP
+    2, // DECUPP
+    5, // DECUPP
+    -1, // BOUND
+    1, // BOUND
+    5, // BOUND
+    -1, // INSTANTIATE
+    0, // INSTANTIATE
+    5, // INSTANTIATE
+    -1 };
 
-    private static final int[] IDX = new int[]{
-            -1, 0, 3, 3, 8, 8, 11, 11, 14, 14, 14, 14, 14, 14, 14, 14
-    };
+    private static final int[] IDX = new int[] { -1, 0, 3, 3, 8, 8, 11, 11, 14, 14, 14, 14, 14, 14, 14, 14 };
 
     private int i = 0;
 
     @Override
     public void init(int mask) {
-        i = IDX[mask];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int select(int mask) {
-        int b = Integer.lowestOneBit(mask);
-        switch (b) {
-            case 8: // INSTANTIATE
-                return 0;
-            case 4: // DECUPP and more
-                return 2;
-            case 2: // INCLOW (and DECUPP) or more
-                b = Integer.lowestOneBit(mask >> 2);
-                if (b == 1) { // DECUPP too
-                    return 3;
-                } else {
-                    return 1;
-                }
-            case 1:  // REMOVE or more
-                return 4;
-            case 0: // VOID
-                return 5;
-            default:
-                throw new UnsupportedOperationException("Unknown case");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNext() {
-        return DIS[i] > -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int next() {
-        return DIS[i++];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,15 +24,16 @@ public abstract class AbstractNQueen extends AbstractProblem {
 
     @Option(name = "-q", usage = "Number of queens.", required = false)
     int n = 4;
+
     IntVar[] vars;
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(Search.minDomLBSearch(vars));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

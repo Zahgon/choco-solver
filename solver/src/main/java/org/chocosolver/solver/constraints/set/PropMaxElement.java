@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -38,17 +37,19 @@ public class PropMaxElement extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private IntVar max;
+
     private SetVar set;
+
     private int offSet;
+
     private int[] weights;
+
     private final boolean notEmpty;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Retrieves the maximum element of the set
      * MAX{i | i in setVar} = max
@@ -74,7 +75,7 @@ public class PropMaxElement extends Propagator<Variable> {
      *                 false : the set may be empty (if so, the MAX constraint is not applied)
      */
     public PropMaxElement(SetVar setVar, int[] weights, int offset, IntVar max, boolean notEmpty) {
-        super(new Variable[]{setVar, max}, PropagatorPriority.BINARY, false);
+        super(new Variable[] { setVar, max }, PropagatorPriority.BINARY, false);
         this.max = (IntVar) vars[1];
         this.set = (SetVar) vars[0];
         this.weights = weights;
@@ -85,74 +86,22 @@ public class PropMaxElement extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx == 0) return SetEventType.all();
-        else return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        ISetIterator iter = set.getLB().iterator();
-        while (iter.hasNext()){
-            max.updateLowerBound(get(iter.nextInt()), this);
-        }
-        int maxVal = Integer.MIN_VALUE;
-        int ub = max.getUB();
-        iter = set.getUB().iterator();
-        while (iter.hasNext()){
-            int j = iter.nextInt();
-            int k = get(j);
-            if (k > ub) {
-                set.remove(j, this);
-            } else {
-                if (maxVal < k) {
-                    maxVal = k;
-                }
-            }
-        }
-        if (notEmpty || set.getLB().size() > 0) {
-            max.updateUpperBound(maxVal, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (set.getUB().size() == 0) {
-            if (notEmpty) {
-                return ESat.FALSE;
-            } else {
-                return ESat.TRUE;
-            }
-        }
-        int lb = max.getLB();
-        int ub = max.getUB();
-        ISetIterator iter = set.getLB().iterator();
-        while (iter.hasNext()){
-            if (get(iter.nextInt()) > ub) {
-                return ESat.FALSE;
-            }
-        }
-        int maxVal = Integer.MIN_VALUE;
-        iter = set.getUB().iterator();
-        while (iter.hasNext()){
-            int j = iter.nextInt();
-            if (maxVal < get(j)) {
-                maxVal = get(j);
-            }
-        }
-        if (maxVal < lb && (notEmpty || set.getLB().size() > 0)) {
-            return ESat.FALSE;
-        }
-        if (isCompletelyInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int get(int j) {
         return (weights == null) ? j : weights[j - offSet];
     }
-
 }

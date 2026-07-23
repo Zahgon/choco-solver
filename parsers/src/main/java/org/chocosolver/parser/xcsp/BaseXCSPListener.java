@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,9 +12,7 @@ package org.chocosolver.parser.xcsp;
 import org.chocosolver.parser.ParserListener;
 import org.chocosolver.solver.constraints.Constraint;
 import org.chocosolver.solver.constraints.Propagator;
-
 import java.util.ArrayList;
-
 import static org.chocosolver.parser.RegParser.PRINT_LOG;
 
 /**
@@ -35,65 +33,53 @@ public class BaseXCSPListener implements ParserListener {
         this.xcspparser = xcspparser;
     }
 
-
     @Override
     public void beforeParsingParameters() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterParsingParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeSolverCreation() {
-        creationTime = -System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterSolverCreation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeParsingFile() {
-        System.out.println("c parse instance...");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterParsingFile() {
-
-        if (((XCSPSettings) xcspparser.getModel().getSettings()).printConstraints()) {
-            ArrayList<String> l = new ArrayList<>();
-            System.out.println("c INVOLVED CONSTRAINTS (CHOCO) ");
-            for (Constraint c : xcspparser.getModel().getCstrs()) {
-                if (!l.contains(c.getName())) {
-                    l.add(c.getName());
-                    System.out.printf("c %s\n", c.getName());
-                    for(Propagator p: c.getPropagators()) {
-                        System.out.printf("c \t%s\n", p.getClass().getName());
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeConfiguringSearch() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterConfiguringSearch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeSolving() {
-        if(PRINT_LOG)System.out.println("c solve instance...");
-        xcspparser.getModel().getSolver().getMeasures().setReadingTimeCount(creationTime + System.nanoTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterSolving() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

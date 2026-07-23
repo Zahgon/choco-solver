@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -41,10 +41,12 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeS
 public class PropNotEqualXY_C extends Propagator<IntVar> {
 
     private IntVar x;
+
     private IntVar y;
+
     private int cste;
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     public PropNotEqualXY_C(IntVar[] vars, int c) {
         super(vars, PropagatorPriority.BINARY, false);
         this.x = vars[0];
@@ -54,63 +56,21 @@ public class PropNotEqualXY_C extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vars[vIdx].hasEnumeratedDomain()) {
-            return IntEventType.instantiation();
-        }
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (x.isInstantiated()) {
-            if (y.removeValue(cste - x.getValue(), this) || !y.contains(cste - x.getValue())) {
-                this.setPassive();
-            }
-        } else if (y.isInstantiated()) {
-            if (x.removeValue(cste - y.getValue(), this) || !x.contains(cste - y.getValue())) {
-                this.setPassive();
-            }
-        } else if (x.getLB() + y.getLB() > cste || x.getUB() + y.getUB() < cste) {
-            setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void explain(ExplanationForSignedClause explanation,
-                        ValueSortedMap<IntVar> front,
-                        Implications ig, int p) {
-        boolean isPivot;
-        int m;
-        IntIterableRangeSet set0, set1;
-        if (isPivot = (ig.getIntVarAt(p) == vars[0])) {
-            m = explanation.getSet(vars[1]).min();
-            set0 = explanation.getRootSet(vars[0]);
-            set1 = explanation.getRootSet(vars[1]);
-            set0.remove(cste - m);
-            set1.remove(m);
-        } else {
-            assert explanation.getSet(vars[0]).size() == 1;
-            m = explanation.getSet(vars[0]).min();
-            set1 = explanation.getRootSet(vars[1]);
-            set0 = explanation.getRootSet(vars[0]);
-            set0.remove(m);
-            set1.remove(cste - m);
-        }
-        explanation.addLiteral(vars[0], set0, isPivot);
-        explanation.addLiteral(vars[1], set1, !isPivot);
+    public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if ((x.getUB() + y.getUB() < cste) ||
-                (y.getLB() + x.getLB() > cste))
-            return ESat.TRUE;
-        else if (x.isInstantiated()
-                && y.isInstantiated()
-                && x.getValue() + y.getValue() == this.cste)
-            return ESat.FALSE;
-        else
-            return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

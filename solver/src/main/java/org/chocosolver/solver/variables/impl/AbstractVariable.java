@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -98,6 +98,7 @@ public abstract class AbstractVariable implements Variable {
      * Dependency indices, for efficient scheduling purpose.
      */
     private int[] dindices;
+
     /**
      * Nb dependencies
      */
@@ -136,13 +137,13 @@ public abstract class AbstractVariable implements Variable {
      * possibly aggregated event's mask
      */
     private int mask;
+
     /**
      * possibly aggregated event's cause
      */
     private ICause cause;
 
     //////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * Create the shared data of any type of variable.
      *
@@ -167,28 +168,12 @@ public abstract class AbstractVariable implements Variable {
 
     @Override
     public final int getId() {
-        return ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int link(Propagator propagator, int idxInProp) {
-        // 1. ensure capacity
-        if (dindices[dsize] == propagators.length) {
-            Propagator[] tmp = propagators;
-            propagators = new Propagator[tmp.length * 3 / 2 + 1];
-            System.arraycopy(tmp, 0, propagators, 0, dindices[dsize]);
-
-            int[] itmp = pindices;
-            pindices = new int[itmp.length * 3 / 2 + 1];
-            System.arraycopy(itmp, 0, pindices, 0, dindices[dsize]);
-            if (pindices.length != propagators.length) {
-                throw new UnsupportedOperationException("error: pindices.length != propagators.length in " + this);
-            }
-
-        }
-        // 2. put it in the right place
-        int pc = propagator.getPropagationConditions(idxInProp);
-        return subscribe(propagator, idxInProp, scheduler.select(pc));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,285 +193,179 @@ public abstract class AbstractVariable implements Variable {
     }
 
     int subscribe(Propagator p, int ip, int i) {
-        int j = dsize - 1;
-        for (; j >= i; j--) {
-            move(dindices[j], dindices[j + 1]);
-            dindices[j + 1]++;
-        }
-        propagators[dindices[i]] = p;
-        pindices[dindices[i]] = ip;
-        return dindices[i];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int swapOnPassivate(Propagator propagator, int idxInProp) {
-        int pp = propagator.getVIndice(idxInProp);
-        assert pp != -1;
-        int i = scheduler.select(propagator.getPropagationConditions(idxInProp));
-        move(dindices[i + 1] - 1, pp);
-        for (int j = i + 1; j < dsize; j++) {
-            move(dindices[j + 1] - 1, dindices[j] - 1);
-            dindices[j]--;
-        }
-        propagators[dindices[dsize] - 1] = propagator;
-        pindices[dindices[dsize] - 1] = idxInProp;
-        return dindices[dsize] - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int swapOnActivate(Propagator propagator, int idxInProp) {
-        int pp = propagator.getVIndice(idxInProp);
-        if(pp > -1) {
-            assert propagators[pp] == propagator;
-            assert dindices[dsize - 1] <= pp && pp <= dindices[dsize];
-            int i = scheduler.select(propagator.getPropagationConditions(idxInProp));
-            move(--dindices[dsize], pp);
-            for (int j = dsize - 1; j >= i; j--) {
-                move(dindices[j], dindices[j + 1]);
-                dindices[j + 1]++;
-            }
-            propagators[dindices[i]] = propagator;
-            pindices[dindices[i]] = idxInProp;
-            return dindices[i];
-        }else{
-            assert propagator.getConstraint().getStatus() == Constraint.Status.FREE;
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void unlink(Propagator propagator, int idxInProp) {
-        int i = propagator.getVIndice(idxInProp); // todo deal with -1
-        if (i > -1) {
-            assert propagators[i] == propagator : "Try to unlink :\n" + propagator + "\nfrom " + this.getName() + " but found:\n" + propagators[i];
-            // Dynamic addition of a propagator may be not considered yet, so the assertion is not correct
-            int mask = 0;
-            if(i < dindices[dsize-1]){ // the position above this limit indicates a propagator that was swapped to passivate
-                mask = propagator.getPropagationConditions(pindices[i]);
-            }
-            cancel(i, scheduler.select(mask));
-            propagator.setVIndices(idxInProp, -1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void cancel(int pp, int i) {
-        // start moving the other ones
-        move(dindices[i + 1] - 1, pp);
-        for (int j = i + 1; j < dsize; j++) {
-            move(dindices[j + 1] - 1, dindices[j] - 1);
-            dindices[j]--;
-        }
-        dindices[dsize]--;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Propagator[] getPropagators() {
-        return propagators;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Propagator getPropagator(int idx) {
-        return propagators[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int getNbProps() {
-        return dindices[dsize];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int[] getPIndices() {
-        return pindices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void setPIndice(int pos, int val) {
-        pindices[pos] = val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int getDindex(int i) {
-        return dindices[i];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int getIndexInPropagator(int pidx) {
-        return pindices[pidx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String getName() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////
     ///// 	methodes 		de 	  l'interface 	  Variable	   /////
     ////////////////////////////////////////////////////////////////
-
     @Override
     public void notifyPropagators(IEventType event, ICause cause) throws ContradictionException {
-        assert cause != null;
-        model.getSolver().getEngine().onVariableUpdate(this, event, cause);
-        notifyMonitors(event);
-        notifyViews(event, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void notifyMonitors(IEventType event) throws ContradictionException {
-        for (int i = mIdx - 1; i >= 0; i--) {
-            monitors[i].onUpdate(this, event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyViews(IEventType event, ICause cause) throws ContradictionException {
-        assert cause != null;
-        if (cause == Cause.Null) {
-            for (int i = vIdx - 1; i >= 0; i--) {
-                views[i].notify(event);
-            }
-        } else {
-            for (int i = vIdx - 1; i >= 0; i--) {
-                if (views[i] != cause) { // reference is enough
-                    views[i].notify(event);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addMonitor(IVariableMonitor monitor) {
-        // 1. check the non redundancy of a monitor
-        for (int i = 0; i < mIdx; i++) {
-            if (monitors[i] == monitor) return;
-        }
-        // 2. then add the monitor
-        if (mIdx == monitors.length) {
-            IVariableMonitor[] tmp = monitors;
-            monitors = new IVariableMonitor[tmp.length * 3 / 2 + 1];
-            System.arraycopy(tmp, 0, monitors, 0, mIdx);
-        }
-        monitors[mIdx++] = monitor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeMonitor(IVariableMonitor monitor) {
-        int i = mIdx - 1;
-        for (; i >= 0 ; i--) {
-            if (monitors[i] == monitor) break;
-        }
-        if(i< mIdx-1) {
-            System.arraycopy(monitors, i + 1, monitors, i, mIdx - (i+1));
-        }
-        monitors[--mIdx] = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subscribeView(IView view) {
-        if (vIdx == views.length) {
-            IView[] tmp = views;
-            views = new IView[tmp.length * 3 / 2 + 1];
-            System.arraycopy(tmp, 0, views, 0, vIdx);
-        }
-        views[vIdx++] = view;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void contradiction(ICause cause, String message) throws ContradictionException {
-        assert cause != null;
-        model.getSolver().throwsException(cause, this, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final Model getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int getNbViews(){
-        return vIdx;
+    public int getNbViews() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IView getView(int idx) {
-        return views[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(Variable o) {
-        return this.getId() - o.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return <tt>true</tt> if this variable has a domain included in [0,1].
-     */
     public final boolean isBool() {
-        return (getTypeAndKind() & KIND) == BOOL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return <tt>true</tt> if this variable has a singleton domain (different from instantiated)
-     */
     public final boolean isAConstant() {
-        return (getTypeAndKind() & TYPE) == CSTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the event scheduler
-     */
     @SuppressWarnings("unchecked")
     public final EvtScheduler getEvtScheduler() {
-        return scheduler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar asIntVar() {
-        return (IntVar) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar asBoolVar() {
-        return (BoolVar) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RealVar asRealVar() {
-        return (RealVar) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SetVar asSetVar() {
-        return (SetVar) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void storeEvents(int m, ICause cause) {
-        assert cause != null:"an event's cause is not supposed to be null";
-        if(this.cause == null){
-            this.cause = cause;
-        }else if (this.cause != cause){
-            this.cause = Cause.Null;
-        }
-        mask |= m;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearEvents() {
-        this.cause = null;
-        mask = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICause getCause() {
-        return cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

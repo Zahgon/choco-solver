@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.search.loop.lns.neighbors;
 
 import org.chocosolver.solver.Solution;
-
 import java.util.Random;
 
 /**
@@ -22,6 +21,7 @@ import java.util.Random;
 public class AdaptiveNeighborhood extends SequenceNeighborhood {
 
     private Random random;
+
     private int sum;
 
     public AdaptiveNeighborhood(long seed, INeighbor... neighbors) {
@@ -32,25 +32,16 @@ public class AdaptiveNeighborhood extends SequenceNeighborhood {
 
     @Override
     public void recordSolution() {
-        sum++;
-        super.recordSolution();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void loadFromSolution(Solution solution) {
-        sum++;
-        super.loadFromSolution(solution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void nextNeighbor() {
-        int r = random.nextInt(sum);
-        for (int i = 0; i < count; i++) {
-            r -= (counters[i] + 1);
-            if (r < 0) {
-                who = i;
-                return;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

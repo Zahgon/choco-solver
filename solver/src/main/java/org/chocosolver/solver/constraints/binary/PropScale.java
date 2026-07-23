@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,8 +31,11 @@ public class PropScale extends Propagator<IntVar> {
     protected static final int MAX = Integer.MAX_VALUE - 1, MIN = Integer.MIN_VALUE + 1;
 
     private final IntVar X, Z;
+
     private final int Y;
+
     private final boolean enumerated;
+
     private final IntIterableBitSet values;
 
     /**
@@ -43,53 +46,22 @@ public class PropScale extends Propagator<IntVar> {
      * @param z an integer variable
      */
     public PropScale(IntVar x, int y, IntVar z) {
-        super(new IntVar[]{x, z}, PropagatorPriority.BINARY, false);
+        super(new IntVar[] { x, z }, PropagatorPriority.BINARY, false);
         this.X = vars[0];
         this.Z = vars[1];
         this.Y = y;
         assert y > 1;
         this.enumerated = X.hasEnumeratedDomain() && Z.hasEnumeratedDomain();
-        this.values = enumerated?new IntIterableBitSet():null;
+        this.values = enumerated ? new IntIterableBitSet() : null;
     }
 
     @Override
     public final void propagate(int evtmask) throws ContradictionException {
-        X.updateBounds(MathUtils.divCeil(Z.getLB(), Y), MathUtils.divFloor(Z.getUB(), Y), this);
-        boolean hasChanged;
-        hasChanged = Z.updateBounds(X.getLB() *  Y, X.getUB() *  Y, this);
-        if (enumerated) {
-            int ub = X.getUB();
-            for (int v = X.getLB(); v <= ub; v = X.nextValue(v)) {
-                if (!Z.contains(v * Y)) {
-                    X.removeValue(v, this);
-                }
-            }
-            int v = Z.getLB();
-            this.values.clear();
-            this.values.setOffset(v);
-            ub = Z.getUB();
-            for (; v <= ub; v = Z.nextValue(v)) {
-                if ((v / Y) * Y != v || !X.contains(v / Y)) {
-                    this.values.add(v);
-                }
-            }
-            Z.removeValues(values, this);
-        } else if (hasChanged && Z.hasEnumeratedDomain()) {
-            if (Z.getLB() > X.getLB() * Y || Z.getUB() < X.getUB() * Y) {
-                propagate(evtmask);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ESat isEntailed() {
-        if (X.getUB() * Y < Z.getLB() || X.getLB() * Y > Z.getUB()) {
-            return ESat.FALSE;
-        }
-        if (X.isInstantiated() && Z.isInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

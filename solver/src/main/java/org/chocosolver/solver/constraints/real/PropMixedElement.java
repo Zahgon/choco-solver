@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,12 +31,15 @@ import org.chocosolver.util.ESat;
  * @since 24/01/2020
  */
 public class PropMixedElement extends Propagator<Variable> {
+
     RealVar x;
+
     IntVar y;
+
     protected double[] values;
 
     public PropMixedElement(RealVar v0, IntVar v1, double[] values) {
-        super(new Variable[]{v0, v1}, PropagatorPriority.BINARY, false);
+        super(new Variable[] { v0, v1 }, PropagatorPriority.BINARY, false);
         x = v0;
         y = v1;
         this.values = values;
@@ -44,48 +47,23 @@ public class PropMixedElement extends Propagator<Variable> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            y.updateLowerBound(0, this);
-            y.updateUpperBound(values.length - 1, this);
-        }
-        updateIInf();
-        updateISup();
-        updateReal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateIInf() throws ContradictionException {
-        int inf = y.getLB();
-        while (values[inf] < x.getLB()) {
-            inf++;
-        }
-        y.updateLowerBound(inf, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateISup() throws ContradictionException {
-        int sup = y.getUB();
-        while (values[sup] > x.getUB()) {
-            sup--;
-        }
-        y.updateUpperBound(sup, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateReal() throws ContradictionException {
-        x.intersect(values[y.getLB()], values[y.getUB()], this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            int idx = y.getValue();
-            if(idx < 0 || idx >= values.length) {
-                return ESat.FALSE;
-            }
-            return ESat.eval(
-                (idx == 0 || values[idx-1] < x.getLB())
-                && x.getLB() <= values[idx] && values[idx] <= x.getUB()
-                && (idx == values.length-1 || x.getUB() < values[idx+1])
-            );
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

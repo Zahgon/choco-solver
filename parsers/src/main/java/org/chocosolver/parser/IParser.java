@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,10 +29,9 @@ public interface IParser {
      */
     boolean setUp(String... args) throws SetUpException;
 
-    /**
-     * Action to run on exit.
-     */
-    default void tearDown(){}
+    default void tearDown() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Call the model creation.
@@ -43,7 +42,7 @@ public interface IParser {
      * </ul>
      */
     void buildModel();
-    
+
     /**
      * Call search configuration.
      * For optimization problems, define the objective if it has not been done in {@link #buildModel()}.

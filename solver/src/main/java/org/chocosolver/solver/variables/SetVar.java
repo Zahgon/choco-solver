@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,61 +26,60 @@ import org.chocosolver.util.objects.setDataStructures.ISet;
  */
 public interface SetVar extends Variable {
 
-	/**
-	 * Get SetVar Lower Bound : the set of integers that must belong to every solution (i.e. a subset of all solutions)
-	 * To iterate over this set, use the following loop:
-	 *
-	 * ISet lbSet = getLB();
-	 * for(int i : lbSet){
-	 *  	...
-	 * }
-	 *
-	 * This object is read-only. Use variable methods <code>force</code> to update the domain
-	 *
-	 * @return the lower bound of this SetVar.
-	 */
-	ISet getLB();
+    /**
+     * Get SetVar Lower Bound : the set of integers that must belong to every solution (i.e. a subset of all solutions)
+     * To iterate over this set, use the following loop:
+     *
+     * ISet lbSet = getLB();
+     * for(int i : lbSet){
+     *  	...
+     * }
+     *
+     * This object is read-only. Use variable methods <code>force</code> to update the domain
+     *
+     * @return the lower bound of this SetVar.
+     */
+    ISet getLB();
 
+    /**
+     * Get SetVar Upper Bound : the set of integers that may belong to a solution (i.e. a superset of all solutions)
+     * To iterate over this set, use the following loop:
+     *
+     * ISet ubSet = getUB();
+     * for(int i : ubSet){
+     *  	...
+     * }
+     *
+     * This object is read-only. Use variable methods <code>remove</code> to update the domain
+     *
+     * @return the lower bound of this SetVar.
+     */
+    ISet getUB();
 
-	/**
-	 * Get SetVar Upper Bound : the set of integers that may belong to a solution (i.e. a superset of all solutions)
-	 * To iterate over this set, use the following loop:
-	 *
-	 * ISet ubSet = getUB();
-	 * for(int i : ubSet){
-	 *  	...
-	 * }
-	 *
-	 * This object is read-only. Use variable methods <code>remove</code> to update the domain
-	 *
-	 * @return the lower bound of this SetVar.
-	 */
-	ISet getUB();
-	
-	/**
-	 * get the constrained cardinality variable of this set.
-	 * <ul>
-	 * 	<li>if no variable already has this role, creates a new variable, store and constraint it.</li>
-	 * 	<li>if a variable already has this role, return it.</li>
-	 * </ul>
-	 * @return a variable constrained to this set cardinality. Successive calls should return the same value
-	 */
-	IntVar getCard();
-	
-	/**
-	 * @return true if a variable is constrained to this set's cardinality, false otherwise
-	 */
-	boolean hasCard();
-        
-	/**
-	 * ensure a variable is equal to the cardinality of this set.
-	 * <ul>
-	 * 	<li>If not call has been already performed to this set cardinality, post a constraint on the number of variables</li>
-	 *  <li>if this set already has a variable constrained to the cardinality, post an equality</li>
-	 * </ul>
-	 * @param card a variable of the same model.
-	 */
-	void setCard(IntVar card);
+    /**
+     * get the constrained cardinality variable of this set.
+     * <ul>
+     * 	<li>if no variable already has this role, creates a new variable, store and constraint it.</li>
+     * 	<li>if a variable already has this role, return it.</li>
+     * </ul>
+     * @return a variable constrained to this set cardinality. Successive calls should return the same value
+     */
+    IntVar getCard();
+
+    /**
+     * @return true if a variable is constrained to this set's cardinality, false otherwise
+     */
+    boolean hasCard();
+
+    /**
+     * ensure a variable is equal to the cardinality of this set.
+     * <ul>
+     * 	<li>If not call has been already performed to this set cardinality, post a constraint on the number of variables</li>
+     *  <li>if this set already has a variable constrained to the cardinality, post an equality</li>
+     * </ul>
+     * @param card a variable of the same model.
+     */
+    void setCard(IntVar card);
 
     /**
      * Adds element to the lower bound, i.e. every solution must include <code>element</code>
@@ -112,15 +111,9 @@ public interface SetVar extends Variable {
      */
     boolean instantiateTo(int[] value, ICause cause) throws ContradictionException;
 
-    /**
-     * Retrieves the current value of the variable if instantiated, otherwise the lower bound (kernel).
-     *
-     * @return the current value (or kernel if not yet instantiated).
-     */
-    default ISet getValue(){
-		assert isInstantiated() : getName() + " not instantiated";
-		return getLB();
-	}
+    default ISet getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Allow propagator to monitor element removal/enforcing of this
@@ -128,5 +121,5 @@ public interface SetVar extends Variable {
      * @param propagator observer
      * @return a new SetDeltaMonitor
      */
-	ISetDeltaMonitor monitorDelta(ICause propagator);
+    ISetDeltaMonitor monitorDelta(ICause propagator);
 }

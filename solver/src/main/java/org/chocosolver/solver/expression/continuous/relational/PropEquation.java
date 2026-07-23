@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,7 +18,6 @@ import org.chocosolver.solver.variables.RealVar;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.objects.RealInterval;
 import org.chocosolver.util.tools.RealUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,20 +31,27 @@ import java.util.List;
 public class PropEquation extends Propagator<RealVar> {
 
     protected RealIntervalConstant cste;
+
     protected CArExpression exp;
+
     protected CArExpression[] subExps;
 
     protected int nbBoxedVars = 0;
+
     protected RealVar[] boxedVars;
+
     protected CArExpression[][] subExpsWX;
+
     protected CArExpression[][] subExpsWOX;
+
     protected int boxConsistencyDepth = 6;
+
     RealInterval[] unexplored = new RealInterval[this.boxConsistencyDepth * 2];
 
     public PropEquation(RealVar[] vars, CArExpression e1, CReExpression.Operator op) {
         super(vars, PropagatorPriority.LINEAR, false);
         exp = e1;
-        switch (op) {
+        switch(op) {
             case LT:
                 cste = new RealIntervalConstant(Double.NEGATIVE_INFINITY, -RealUtils.nextFloat(0.));
                 break;
@@ -65,12 +71,10 @@ public class PropEquation extends Propagator<RealVar> {
         boxedVars = new RealVar[vars.length];
         subExpsWX = new CArExpression[vars.length][];
         subExpsWOX = new CArExpression[vars.length][];
-
         for (int i = 0; i < vars.length; i++) {
             RealVar var = vars[i];
             this.addBoxedVar(var);
         }
-
         exp.init();
         // Collect the subexpressions
         List<CArExpression> collectedSubExp = new ArrayList<>();
@@ -80,48 +84,26 @@ public class PropEquation extends Propagator<RealVar> {
     }
 
     public void addBoxedVar(RealVar var) {
-        List<CArExpression> wx = new ArrayList<>();
-        List<CArExpression> wox = new ArrayList<>();
-        this.exp.isolate(var, wx, wox);
-        boxedVars[nbBoxedVars] = var;
-        //noinspection ConstantForZeroLengthArrayAllocation
-        subExpsWX[nbBoxedVars] = wx.toArray(new CArExpression[0]);
-        //noinspection ConstantForZeroLengthArrayAllocation
-        subExpsWOX[nbBoxedVars] = wox.toArray(new CArExpression[0]);
-        nbBoxedVars++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        // Hull consitency: HC4
-        this.tighten(subExps);
-        this.proj();
-        // Box consistency
-        for (int i = 0; i < nbBoxedVars; i++) {
-            bc(boxedVars[i], subExpsWX[i], subExpsWOX[i]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if(isCompletelyInstantiated()){
-            return ESat.eval(not_inconsistent(subExps));
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return exp.toString()+" = "+cste.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void tighten(CArExpression[] exps) throws ContradictionException {
-        for (CArExpression exp : exps) {
-            exp.tighten();
-            if (exp.getLB() > exp.getUB())
-                this.fails();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean not_inconsistent(CArExpression[] wx) {
@@ -138,97 +120,10 @@ public class PropEquation extends Propagator<RealVar> {
     }
 
     protected void bc(RealVar var, CArExpression[] wx, CArExpression[] wox) throws ContradictionException {
-        int[] depths = new int[this.boxConsistencyDepth * 2];
-        int depth = 0;
-        int idx = 0;
-        boolean fin = false;
-
-        double leftB = 0, rightB = 0;
-        double[] oldValue = {var.getLB(), var.getUB()};
-
-        tighten(wox);
-
-        // Left bound !
-        while (!fin) {
-            if (not_inconsistent(wx)) {
-                if (this.boxConsistencyDepth <= depth) {
-                    leftB = var.getLB();
-                    rightB = var.getUB(); // Valeur provisoire
-                    fin = true;
-                } else {
-                    RealInterval left = RealUtils.firstHalf(var);
-                    RealInterval right = RealUtils.secondHalf(var);
-
-                    var.silentlyAssign(left);
-                    depth++;
-                    unexplored[idx] = right;
-                    depths[idx] = depth;
-                    idx++;
-                }
-            } else if (idx != 0) {
-                var.silentlyAssign(unexplored[--idx]);
-                depth = depths[idx];
-            } else {
-                this.fails();
-            }
-        }
-
-        // Reversing not explored intervals (in order to avoid to check already checked parts of the search space.
-
-        RealInterval[] tmp1 = new RealInterval[this.boxConsistencyDepth * 2];
-        int[] tmp2 = new int[this.boxConsistencyDepth * 2];
-
-        for (int i = 0; i < idx; i++) {
-            int j = idx - i - 1;
-            tmp1[i] = unexplored[j];
-            tmp2[i] = depths[j];
-        }
-
-        unexplored = tmp1;
-        depths = tmp2;
-
-        // Right bound if needed
-        if (idx != 0) {
-            var.silentlyAssign(unexplored[--idx]);
-            depth = depths[idx];
-            fin = false;
-
-            while (!fin) {
-                if (not_inconsistent(wx)) {
-                    if (this.boxConsistencyDepth <= depth) {
-                        rightB = var.getUB();
-                        fin = true;
-                    } else {
-                        RealInterval left = RealUtils.firstHalf(var);
-                        RealInterval right = RealUtils.secondHalf(var);
-
-                        var.silentlyAssign(right);
-                        depth++;
-                        unexplored[idx] = left;
-                        depths[idx] = depth;
-                        idx++;
-                    }
-                } else if (idx != 0) {
-                    var.silentlyAssign(unexplored[--idx]);
-                    depth = depths[idx];
-                } else {
-                    fin = true;
-                }
-            }
-        }
-
-        // Propagation
-        var.silentlyAssign(oldValue[0], oldValue[1]);
-        var.intersect(leftB, rightB, this);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void proj() throws ContradictionException {
-        subExps[subExps.length - 1].intersect(cste, this);
-        int i = subExps.length - 1;
-        while (i > 0) {
-            subExps[i].project(this);
-            i--;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

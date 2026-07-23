@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,34 +26,28 @@ public interface CReExpression {
      * List of available operator for relational expression
      */
     enum Operator {
+
         /**
          * less than
          */
-        LT {
-        },
+        LT,
         /**
          * less than or equal to
          */
-        LE {
-        },
+        LE,
         /**
          * greater than
          */
-        GE {
-        },
+        GE,
         /**
          * greater than or equal to
          */
-        GT {
-        },
+        GT,
         /**
          * equal to
          */
-        EQ {
-        },
-
+        EQ
     }
-
 
     /**
      * @param p the precision to consider when creating intermediate variable is needed
@@ -64,27 +58,15 @@ public interface CReExpression {
 
     Constraint equation();
 
-    /**
-     * Posts this as an equation, ie calling {@link #equation()}  first
-     * and {@link Constraint#post()}.
-     */
-    default void post(){
-        equation().post();
+    default void post() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reifies this as an equation, ie calling {@link #equation()}  first
-     * and {@link Constraint#reify()}.
-     */
     default BoolVar reify() {
-        return equation().reify();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reifies this as an equation, ie calling {@link #equation()}  first
-     * and {@link Constraint#reifyWith(BoolVar)}.
-     */
     default void reifyWith(BoolVar bool) {
-        equation().reifyWith(bool);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

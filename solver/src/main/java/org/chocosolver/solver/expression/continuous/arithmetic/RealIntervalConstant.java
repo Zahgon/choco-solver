@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,7 +14,6 @@ import org.chocosolver.solver.Model;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.RealVar;
 import org.chocosolver.util.objects.RealInterval;
-
 import java.util.List;
 import java.util.TreeSet;
 
@@ -27,6 +26,7 @@ import java.util.TreeSet;
 public class RealIntervalConstant implements CArExpression {
 
     protected final double lb;
+
     protected final double ub;
 
     public RealIntervalConstant(RealInterval interval) {
@@ -40,59 +40,61 @@ public class RealIntervalConstant implements CArExpression {
     }
 
     public String toString() {
-        return "[" + lb + "," + ub + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getLB() {
-        return lb;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getUB() {
-        return ub;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void intersect(double l, double u, ICause cause) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Model getModel() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void tighten() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void project(ICause cause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void collectVariables(TreeSet<RealVar> set) {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subExps(List<CArExpression> list) {
-        list.add(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isolate(RealVar var, List<CArExpression> wx, List<CArExpression> wox) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void init() {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RealVar realVar(double precision) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

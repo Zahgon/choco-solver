@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -34,17 +34,11 @@ public class IntSearch {
     }
 
     public static AbstractStrategy build(IntVar[] variables, VarChoice varChoice, Assignment assignment, Model model) {
-        VariableSelector<IntVar> varsel = variableSelector(varChoice, model);
-        if (varsel == null) { // free search
-            model.getSolver().setNoGoodRecordingFromRestarts();
-            model.getSolver().setLubyRestart(500, new FailCounter(model, 0), 500);
-            return Search.intVarSearch(variables);
-        }
-        return valueSelector(variables, varsel, assignment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static VariableSelector<IntVar> variableSelector(VarChoice varChoice, Model model) {
-        switch (varChoice) {
+        switch(varChoice) {
             case input_order:
                 return new InputOrder<>(model);
             case first_fail:
@@ -68,11 +62,10 @@ public class IntSearch {
         }
     }
 
-    private static IntStrategy valueSelector(IntVar[] scope, VariableSelector<IntVar> variableSelector,
-                                                                            Assignment assignmennt) {
+    private static IntStrategy valueSelector(IntVar[] scope, VariableSelector<IntVar> variableSelector, Assignment assignmennt) {
         IntValueSelector valSelector;
         DecisionOperator<IntVar> assgnt = DecisionOperatorFactory.makeIntEq();
-        switch (assignmennt) {
+        switch(assignmennt) {
             case indomain:
             case indomain_min:
                 valSelector = new IntDomainMin();
@@ -104,7 +97,4 @@ public class IntSearch {
         }
         return new IntStrategy(scope, variableSelector, valSelector, assgnt);
     }
-
-
 }
-

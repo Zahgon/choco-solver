@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -14,7 +14,6 @@ import org.chocosolver.parser.flatzinc.ast.declaration.*;
 import org.chocosolver.parser.flatzinc.ast.expression.*;
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.*;
-
 import java.util.List;
 
 /*
@@ -28,59 +27,27 @@ import java.util.List;
 * </br> type : identifier annotations [= expression]
 *
 */
-
 @SuppressWarnings("ConstantConditions")
 public final class FVariable {
 
     private static final boolean DEBUG = true;
+
     private static final String NO_NAME = "";
-    private static final String output_var = "out";//"output_var";
-    private static final String output_array = "out";//"output_array";
-    private static final String is_defined_var = "is_";//"is_defined_var";
-    private static final String var_is_introduced = "var";//"var_is_introduced";
 
-    public static void make_variable(Datas datas, Declaration type, String identifier, List<EAnnotation> annotations,
-                                     Expression expression, Model aModel) {
-        // value is always null, except for ARRAY, it can be defined
-        // see Flatzinc specifications for more informations.
-        switch (type.typeOf) {
-            case INT: {
-                IntVar iv = buildWithInt(identifier, expression, datas, aModel);
-                readAnnotations(identifier, iv, type, annotations, datas);
-            }
-            break;
-            case INT2: {
-                IntVar iv = buildWithInt2(identifier, (DInt2) type, expression, datas, aModel);
-                readAnnotations(identifier, iv, type, annotations, datas);
-            }
-            break;
-            case INTN: {
-                IntVar iv = buildWithManyInt(identifier, (DManyInt) type, expression, datas, aModel);
-                readAnnotations(identifier, iv, type, annotations, datas);
-            }
-            break;
-            case BOOL: {
-                BoolVar bv = buildWithBool(identifier, expression, datas, aModel);
-                readAnnotations(identifier, bv, type, annotations, datas);
-            }
-            break;
-            case SET: {
-                SetVar sv = buildWithSet(identifier, (DSet) type, expression, datas, aModel);
-                readAnnotations(identifier, sv, type, annotations, datas);
-            }
-            break;
-            case ARRAY: {
-                Variable[] vs;
-                if (expression == null) {
-                    vs = buildWithDArray(identifier, (DArray) type, null, datas, aModel);
-                } else {
-                    vs = buildWithDArray(identifier, (DArray) type, expression, datas, aModel);
-                }
-                readAnnotations(identifier, vs, type, annotations, datas);
-            }
-            break;
-        }
+    //"output_var";
+    private static final String output_var = "out";
 
+    //"output_array";
+    private static final String output_array = "out";
+
+    //"is_defined_var";
+    private static final String is_defined_var = "is_";
+
+    //"var_is_introduced";
+    private static final String var_is_introduced = "var";
+
+    public static void make_variable(Datas datas, Declaration type, String identifier, List<EAnnotation> annotations, Expression expression, Model aModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void readAnnotations(String name, Variable var, Declaration type, List<EAnnotation> expressions, Datas datas) {
@@ -89,14 +56,16 @@ public final class FVariable {
             Expression.EType etype = expression.getTypeOf();
             //Annotation varanno = Annotation.none;
             String varanno = NO_NAME;
-            switch (etype) {
+            switch(etype) {
                 case IDE:
                     EIdentifier identifier = (EIdentifier) expression;
-                    varanno = identifier.value;//;Annotation.valueOf((identifier).value);
+                    //;Annotation.valueOf((identifier).value);
+                    varanno = identifier.value;
                     break;
                 case ANN:
                     EAnnotation eanno = (EAnnotation) expression;
-                    varanno = eanno.id.value;//Annotation.valueOf(eanno.id.value);
+                    //Annotation.valueOf(eanno.id.value);
+                    varanno = eanno.id.value;
                     break;
             }
             if (varanno.startsWith(output_var)) {
@@ -111,14 +80,16 @@ public final class FVariable {
             Expression.EType etype = expression.getTypeOf();
             //Annotation varanno = Annotation.none;
             String varanno = NO_NAME;
-            switch (etype) {
+            switch(etype) {
                 case IDE:
                     EIdentifier identifier = (EIdentifier) expression;
-                    varanno = identifier.value;//Annotation.valueOf((identifier).value);
+                    //Annotation.valueOf((identifier).value);
+                    varanno = identifier.value;
                     break;
                 case ANN:
                     EAnnotation eanno = (EAnnotation) expression;
-                    varanno = eanno.id.value;//Annotation.valueOf(eanno.id.value);
+                    //Annotation.valueOf(eanno.id.value);
+                    varanno = eanno.id.value;
                     break;
             }
             if (varanno.startsWith(output_array)) {
@@ -128,7 +99,6 @@ public final class FVariable {
         }
     }
 
-
     /**
      * Build a {@link org.chocosolver.solver.variables.Variable} named {@code name}.
      *
@@ -137,7 +107,6 @@ public final class FVariable {
      * @param model the solver
      * @return {@link org.chocosolver.solver.variables.Variable}
      */
-
     private static BoolVar buildWithBool(String name, Expression expression, Datas datas, Model model) {
         final BoolVar bi;
         if (expression != null) {
@@ -214,10 +183,9 @@ public final class FVariable {
         return iv;
     }
 
-
     private static IntVar buildOnExpression(String name, Expression expression, Datas datas, Model model) {
         final IntVar iv;
-        switch (expression.getTypeOf()) {
+        switch(expression.getTypeOf()) {
             case BOO:
                 iv = expression.boolVarValue(model);
                 break;
@@ -249,16 +217,16 @@ public final class FVariable {
     private static SetVar buildWithSet(String name, DSet type, Expression expression, Datas datas, Model model) {
         Declaration what = type.getWhat();
         SetVar sv = null;
-        if(expression != null){
+        if (expression != null) {
             Exit.log("Unknown expression");
-        }else {
+        } else {
             int[] ub = null;
-            switch (what.typeOf) {
+            switch(what.typeOf) {
                 case INT2:
                     DInt2 bounds = (DInt2) what;
-                    ub = new int[bounds.getUpp()-bounds.getLow()+1];
-                    for(int i=0;i<ub.length;i++){
-                        ub[i] = i+bounds.getLow();
+                    ub = new int[bounds.getUpp() - bounds.getLow() + 1];
+                    for (int i = 0; i < ub.length; i++) {
+                        ub[i] = i + bounds.getLow();
                     }
                     break;
                 case INTN:
@@ -269,14 +237,13 @@ public final class FVariable {
                     Exit.log("Unknown set type");
                     break;
             }
-            if(ub != null){
-                sv = model.setVar(DEBUG ? name : NO_NAME, new int[]{}, ub);
+            if (ub != null) {
+                sv = model.setVar(DEBUG ? name : NO_NAME, new int[] {}, ub);
             }
         }
         datas.register(name, sv);
         return sv;
     }
-
 
     /**
      * Build an array of <? extends {@link org.chocosolver.solver.variables.Variable}>.
@@ -293,7 +260,7 @@ public final class FVariable {
         int size = index.getUpp();
         Declaration what = type.getWhat();
         Variable[] vs = null;
-        switch (what.typeOf) {
+        switch(what.typeOf) {
             case BOOL:
                 BoolVar[] bs = new BoolVar[size];
                 if (expression == null) {
@@ -354,7 +321,6 @@ public final class FVariable {
                 break;
         }
         return vs;
-
     }
 
     private static void buildFromIntArray(Variable[] vs, EArray array, int size, Model solver) {

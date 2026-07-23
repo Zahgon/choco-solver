@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,21 +28,19 @@ public abstract class ESet extends Expression {
 
     public abstract int[] enumVal();
 
-
     @Override
     public final int[] toIntArray() {
-        return enumVal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final SetVar setVarValue(Model model) {
-        int[] values = enumVal();
-        return model.setVar(model.generateName("set_const"), values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     @Override
     public final SetVar[] toSetVarArray(Model solver) {
-        return new SetVar[]{setVarValue(solver)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

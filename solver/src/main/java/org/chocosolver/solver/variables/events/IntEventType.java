@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -128,12 +128,10 @@ public enum IntEventType implements IEventType {
      * Decreasing upper bound event
      */
     DECUPP(4),
-
     /**
      * Increasing lower bound and decreasing upper bound event
      */
     BOUND(6),
-
     /**
      * Instantiation event
      */
@@ -150,12 +148,11 @@ public enum IntEventType implements IEventType {
 
     @Override
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //******************************************************************************************************************
     //******************************************************************************************************************
-
     /**
      * Combination of masks for all events.
      */
@@ -166,83 +163,41 @@ public enum IntEventType implements IEventType {
      */
     private static final int IDI = combine(BOUND, INSTANTIATE);
 
-    /**
-     * Combines into a single mask some evts.
-     * @param evts list of events to combine
-     * @return mask expressing the combination of evts
-     */
     public static int combine(IntEventType... evts) {
-        int mask = 0;
-        for (int i = 0; i < evts.length; i++) {
-            mask |= evts[i].mask;
-        }
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the remove, bounds and instantiation events' mask
-     */
     public static int all() {
-        return RIDI;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the bound and instantiation events' mask
-     */
     public static int boundAndInst() {
-        return IDI;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the instantiation event's mask
-     */
     public static int instantiation() {
-        return INSTANTIATE.mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //******************************************************************************************************************
     //******************************************************************************************************************
-
-    /**
-     * @param mask the mask to check
-     * @return <tt>true</tt> if <code>mask</code> contains an {@link #INSTANTIATE} event mask.
-     */
     public static boolean isInstantiate(int mask) {
-        return (mask & INSTANTIATE.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param mask the mask to check
-     * @return <tt>true</tt> if <code>mask</code> contains an {@link #REMOVE} event mask.
-     * Note that it does not test event hierarchy: even if {@link #INCLOW} is a sequence of {@link #REMOVE} this method
-     * will return <tt>false</tt> when '2' is given as input.
-     */
     public static boolean isRemove(int mask) {
-        return (mask & REMOVE.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * @param mask the mask to check
-     * @return <tt>true</tt> if <code>mask</code> contains an {@link #BOUND} event mask.
-     */
     public static boolean isBound(int mask) {
-        return (mask & BOUND.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param mask the mask to check
-     * @return <tt>true</tt> if <code>mask</code> contains an {@link #INCLOW} event mask.
-     */
     public static boolean isInclow(int mask) {
-        return (mask & INCLOW.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param mask the mask to check
-     * @return <tt>true</tt> if <code>mask</code> contains an {@link #DECUPP} event mask.
-     */
     public static boolean isDecupp(int mask) {
-        return (mask & DECUPP.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

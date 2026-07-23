@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.search.loop.monitors.IMonitorRestart;
 import org.chocosolver.solver.search.loop.monitors.IMonitorSolution;
 import org.chocosolver.solver.search.strategy.decision.Decision;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -34,7 +33,6 @@ public class LastConflict<V extends Variable> extends AbstractStrategy<V> implem
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     /**
      * The target solver
      */
@@ -65,7 +63,6 @@ public class LastConflict<V extends Variable> extends AbstractStrategy<V> implem
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates a last conflict heuristic
      * @param model the solver to attach this to
@@ -79,7 +76,7 @@ public class LastConflict<V extends Variable> extends AbstractStrategy<V> implem
         this.mainStrategy = mainStrategy;
         this.scope = new HashSet<>(Arrays.asList(mainStrategy.vars));
         //noinspection unchecked
-        conflictingVariables = (V[])new Variable[k];
+        conflictingVariables = (V[]) new Variable[k];
         nbCV = 0;
         active = false;
     }
@@ -87,78 +84,47 @@ public class LastConflict<V extends Variable> extends AbstractStrategy<V> implem
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
-    public boolean init(){
-        if(!model.getSolver().getSearchMonitors().contains(this)) {
-            model.getSolver().plugMonitor(this);
-        }
-
-        return mainStrategy.init();
+    public boolean init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        this.mainStrategy.remove();
-        if(model.getSolver().getSearchMonitors().contains(this)) {
-            model.getSolver().unplugMonitor(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public Decision<V> getDecision() {
-        if (active) {
-            V decVar = firstNotInst();
-            if (decVar != null) {
-                Decision<V> d = mainStrategy.computeDecision(decVar);
-                if (d != null) {
-                    return d;
-                }
-            }
-        }
-        active = true;
-        return mainStrategy.getDecision();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // Monitor
     //***********************************************************************************
-
-
     @Override
     public void onContradiction(ContradictionException cex) {
-        //noinspection unchecked
-        V curDecVar = (V) model.getSolver().getDecisionPath().getLastDecision().getDecisionVariable();
-        if (nbCV > 0 && conflictingVariables[nbCV - 1] == curDecVar) return;
-        if (scope.contains(curDecVar)) {
-            if (nbCV < conflictingVariables.length) {
-                conflictingVariables[nbCV++] = curDecVar;
-            } else {
-                assert nbCV == conflictingVariables.length;
-                System.arraycopy(conflictingVariables, 1, conflictingVariables, 0, nbCV - 1);
-                conflictingVariables[nbCV - 1] = curDecVar;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeRestart() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterRestart() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onSolution() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     //***********************************************************************************
-
     private V firstNotInst() {
         for (int i = nbCV - 1; i >= 0; i--) {
             if (!conflictingVariables[i].isInstantiated()) {

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,9 +12,7 @@ package org.chocosolver.parser.flatzinc;
 import org.chocosolver.parser.ParserListener;
 import org.chocosolver.solver.constraints.Constraint;
 import org.chocosolver.solver.constraints.Propagator;
-
 import java.util.ArrayList;
-
 import static org.chocosolver.parser.RegParser.PRINT_LOG;
 
 /**
@@ -35,67 +33,53 @@ public class BaseFlatzincListener implements ParserListener {
         this.fznparser = fznparser;
     }
 
-
     @Override
     public void beforeParsingParameters() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterParsingParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeSolverCreation() {
-        creationTime = -System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterSolverCreation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeParsingFile() {
-        if(PRINT_LOG)System.out.println("% parse instance...");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterParsingFile() {
-
-        if (((FznSettings) fznparser.getModel().getSettings()).printConstraints()) {
-            ArrayList<String> l = new ArrayList<>();
-            System.out.println("% INVOLVED CONSTRAINTS (CHOCO) ");
-            for (Constraint c : fznparser.getModel().getCstrs()) {
-                if (!l.contains(c.getName())) {
-                    l.add(c.getName());
-                    System.out.printf("%% %s\n", c.getName());
-                    for(Propagator p: c.getPropagators()) {
-                        System.out.printf("%% \t%s\n", p.getClass().getName());
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeConfiguringSearch() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterConfiguringSearch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void beforeSolving() {
-        if(PRINT_LOG)System.out.println("% solve instance...");
-        fznparser.getModel().getSolver().getMeasures().setReadingTimeCount(creationTime + System.nanoTime());
-        if(PRINT_LOG)System.out.printf("%% ");
-        if(PRINT_LOG)fznparser.getModel().getSolver().printShortFeatures();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterSolving() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

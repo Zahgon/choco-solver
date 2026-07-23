@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,11 +19,10 @@ package org.chocosolver.util.iterators;
 public abstract class DisposableValueIterator extends Disposable implements ValueIterator {
 
     public void bottomUpInit() {
-        super.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void topDownInit() {
-        super.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

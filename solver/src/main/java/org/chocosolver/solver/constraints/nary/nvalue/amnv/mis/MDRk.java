@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.solver.constraints.nary.nvalue.amnv.mis;
 
 import org.chocosolver.util.objects.graphs.UndirectedGraph;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
-
 import java.util.Random;
 
 /**
@@ -25,14 +24,13 @@ public class MDRk extends MD {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     protected int k, iter;
+
     protected Random rd;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates an instance of the Min Degree + Random k heuristic to compute independent sets on graph
      *
@@ -57,44 +55,22 @@ public class MDRk extends MD {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void prepare() {
-        iter = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void computeMIS() {
-        iter++;
-        if (iter == 1) {
-            super.computeMIS();
-        } else {
-            computeMISRk();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void computeMISRk() {
-        iter++;
-        out.clear();
-        inMIS.clear();
-        while (out.cardinality() < n) {
-            int nb = rd.nextInt(n - out.cardinality());
-            int idx = out.nextClearBit(0);
-            for (int i = idx; i >= 0 && i < n && nb >= 0; i = out.nextClearBit(i + 1)) {
-                idx = i;
-                nb--;
-            }
-            inMIS.set(idx);
-            out.set(idx);
-            ISetIterator nei = graph.getNeighOf(idx).iterator();
-            while (nei.hasNext()){
-                out.set(nei.nextInt());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNextMIS() {
-        return iter < k;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

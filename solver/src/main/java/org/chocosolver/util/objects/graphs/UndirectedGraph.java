@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -25,16 +25,17 @@ public class UndirectedGraph implements IGraph {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private ISet[] neighbors;
+
     private ISet nodes;
+
     private int n;
+
     private SetType type;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates an empty backtrable undirected graph.
      * Allocates memory for n nodes (but they should then be added explicitly,
@@ -53,7 +54,7 @@ public class UndirectedGraph implements IGraph {
             neighbors[i] = SetFactory.makeStoredSet(type, 0, model);
         }
         if (allNodes) {
-            this.nodes = SetFactory.makeConstantSet(0,n-1);
+            this.nodes = SetFactory.makeConstantSet(0, n - 1);
         } else {
             this.nodes = SetFactory.makeStoredSet(SetType.BITSET, 0, model);
         }
@@ -76,7 +77,7 @@ public class UndirectedGraph implements IGraph {
             neighbors[i] = SetFactory.makeSet(type, 0);
         }
         if (allNodes) {
-            this.nodes = SetFactory.makeConstantSet(0,n-1);
+            this.nodes = SetFactory.makeConstantSet(0, n - 1);
         } else {
             this.nodes = SetFactory.makeBitSet(0);
         }
@@ -85,147 +86,77 @@ public class UndirectedGraph implements IGraph {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("nodes : \n").append(nodes).append("\n");
-        sb.append("neighbors : \n");
-        for (int i : nodes) {
-            sb.append(i).append(" -> {");
-            for (int j : neighbors[i]) {
-                sb.append(j).append(" ");
-            }
-            sb.append("}\n");
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    /**
+    public /**
      * @inheritedDoc
      */
-    public int getNbMaxNodes() {
-        return n;
+    int getNbMaxNodes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    /**
+    public /**
      * @inheritedDoc
      */
-    public ISet getNodes() {
-        return nodes;
+    ISet getNodes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    /**
+    public /**
      * @inheritedDoc
      */
-    public SetType getType() {
-        return type;
+    SetType getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addNode(int x) {
-        return nodes.add(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeNode(int x) {
-        if (nodes.remove(x)) {
-            ISetIterator nei = getNeighOf(x).iterator();
-            while (nei.hasNext()) {
-                neighbors[nei.nextInt()].remove(x);
-            }
-            neighbors[x].clear();
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add edge (x,y) to the graph
-     *
-     * @param x a node index
-     * @param y a node index
-     * @return true iff (x,y) was not already in the graph
-     */
     public boolean addEdge(int x, int y) {
-        if (x == y && !neighbors[x].contains(y)) {
-            neighbors[x].add(y);
-            return true;
-        }
-        if (!neighbors[x].contains(y)) {
-            assert (!neighbors[y].contains(x)) : "asymmetric adjacency matrix in an undirected graph";
-            neighbors[x].add(y);
-            neighbors[y].add(x);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * test whether edge (x,y) is in the graph or not
-     *
-     * @param x a node index
-     * @param y a node index
-     * @return true iff edge (x,y) is in the graph
-     */
     public boolean edgeExists(int x, int y) {
-        if (neighbors[x].contains(y)) {
-            assert (neighbors[y].contains(x)) : "asymmetric adjacency matrix in an undirected graph";
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isArcOrEdge(int x, int y) {
-        return edgeExists(x, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove edge (x,y) from the graph
-     *
-     * @param x a node index
-     * @param y a node index
-     * @return true iff (x,y) was in the graph
-     */
     public boolean removeEdge(int x, int y) {
-        if (x == y && neighbors[x].contains(y)) {
-            neighbors[y].remove(x);
-            return true;
-        }
-        if (neighbors[x].contains(y)) {
-            assert (neighbors[y].contains(x)) : "asymmetric adjacency matrix in an undirected graph";
-            neighbors[x].remove(y);
-            neighbors[y].remove(x);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get neighbors of node x
-     *
-     * @param x node index
-     * @return neighbors of x (predecessors and/or successors)
-     */
     public ISet getNeighOf(int x) {
-        return neighbors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ISet getPredOrNeighOf(int x) {
-        return neighbors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ISet getSuccOrNeighOf(int x) {
-        return neighbors[x];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDirected() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

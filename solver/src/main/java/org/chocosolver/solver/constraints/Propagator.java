@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.solver.constraints;
-
 
 import org.chocosolver.memory.structure.IOperation;
 import org.chocosolver.solver.ICause;
@@ -29,17 +28,14 @@ import org.chocosolver.util.objects.IntCircularQueue;
 import org.chocosolver.util.objects.ValueSortedMap;
 import org.chocosolver.util.objects.queues.CircularQueue;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeSet;
-
 import java.util.Arrays;
 import java.util.function.Consumer;
-
 import static java.lang.System.arraycopy;
 import static java.util.Arrays.copyOf;
 import static org.chocosolver.solver.constraints.PropagatorPriority.LINEAR;
 import static org.chocosolver.solver.variables.events.IEventType.ALL_EVENTS;
 import static org.chocosolver.solver.variables.events.PropagatorEventType.CUSTOM_PROPAGATION;
 import static org.chocosolver.util.objects.setDataStructures.iterable.IntIterableSetUtils.unionOf;
-
 
 /**
  * A <code>Propagator</code> class defines methods to react on a <code>Variable</code> objects modifications.
@@ -107,12 +103,12 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
      */
     @SuppressWarnings("WeakerAccess")
     public static boolean DEFAULT_EXPL = true;
+
     /**
      * Set to true to output the name of the constraint that use the default explanation schema
      */
     @SuppressWarnings("WeakerAccess")
     public static boolean OUTPUT_DEFAULT_EXPL = false;
-
 
     /**
      * Unique ID of this propagator.
@@ -178,19 +174,21 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // FOR PROPAGATION PURPOSE
     ////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * True if this is scheduled for propagation
      */
     private boolean scheduled;
+
     /**
      * This set of events (modified variables) to propagate next time
      */
     private IntCircularQueue eventsets;
+
     /**
      * This set of events' mask to propagate next time
      */
     private int[] eventmasks;
+
     /**
      * Position of this in the propgation engine
      */
@@ -199,14 +197,16 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
     /**
      * A bi-int-consumer
      */
-    private interface IntIntConsumer{
+    private interface IntIntConsumer {
+
         void accept(int a, int b);
     }
 
     /**
      * Default action to do on fine event : nothing
      */
-    private IntIntConsumer fineevt = (i, m) -> {};
+    private IntIntConsumer fineevt = (i, m) -> {
+    };
 
     /**
      * Denotes the reifying variable when this propagator is reified, null otherwise.
@@ -258,11 +258,9 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
         } else {
             operations = new IOperation[3];
         }
-
         operations[0] = () -> state = NEW;
         operations[1] = () -> state = REIFIED;
         operations[2] = () -> state = ACTIVE;
-
         // for propagation purpose
         eventmasks = new int[vars.length];
         if (reactToFineEvent()) {
@@ -309,118 +307,25 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
-    /**
-     * Enlarges the variable scope of this propagator
-     * Should not be called by the user.
-     *
-     * @param nvars variables to be added to this propagator
-     */
     @SafeVarargs
     protected final void addVariable(V... nvars) {
-        assert !swapOnPassivate:"Cannot add variable to a propagator that allows being swapped on passivate";
-        V[] tmp = vars;
-        vars = copyOf(vars, vars.length + nvars.length);
-        arraycopy(nvars, 0, vars, tmp.length, nvars.length);
-        int[] itmp = this.vindices;
-        vindices = new int[vars.length];
-        arraycopy(itmp, 0, vindices, 0, itmp.length);
-        for (int v = tmp.length; v < vars.length; v++) {
-            vindices[v] = vars[v].link(this, v);
-        }
-        if(reactToFineEvt) {
-            itmp = this.eventmasks;
-            eventmasks = new int[vars.length];
-            arraycopy(itmp, 0, eventmasks, 0, itmp.length);
-        }
-        if (model.getSolver().getEngine().isInitialized()) {
-            model.getSolver().getEngine().updateInvolvedVariables(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates links between this propagator and its variables.
-     * The propagator will then be referenced in each of its variables.
-     */
     public final void linkVariables() {
-        for (int v = 0; v < vars.length; v++) {
-            if (!vars[v].isAConstant()) {
-                vindices[v] = vars[v].link(this, v);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Destroy links between this propagator and its variables.
-     */
     public final void unlinkVariables() {
-        for (int v = 0; v < vars.length; v++) {
-            if (!vars[v].isAConstant()) {
-                vars[v].unlink(this, v);
-                vindices[v] = -1;
-                alive = false;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Informs this propagator the (unique) constraint it filters.
-     * The constraint reference will be overwritten in case of reification.
-     * Should not be called by the user.
-     *
-     * @param c the constraint containing this propagator
-     * @throws SolverException if the propagator is declared in more than one constraint
-     */
     void defineIn(Constraint c) throws SolverException {
-        if ((constraint != null && constraint.getStatus() != Constraint.Status.FREE)
-                || (c.getStatus() != Constraint.Status.FREE)) {
-            throw new SolverException("This propagator is already defined in a constraint. " +
-                    "This happens when a constraint is reified and posted.");
-        }
-        this.constraint = c;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the specific mask indicating the <b>variable events</b> on which this <code>Propagator</code> object can react.<br/>
-     * A mask is a bitwise OR operations over {@link IEventType} this can react on.
-     *
-     * For example, consider a propagator that can deduce filtering based on the lower bound of the integer variable X.
-     * Then, for this variable, the mask should be equal to :
-     * <pre>
-     *     int mask = IntEventType.INCLOW.getMask() | IntEventType.INSTANTIATE.getMask();
-     * </pre>
-     * or, in a more convenient way:
-     * <pre>
-     *     int mask = IntEvtType.combine(IntEventType.INCLOW,IntEventType.INSTANTIATE);
-     * </pre>
-     *
-     * That indicates the following behavior:
-     * <ol>
-     *     <li>if X is instantiated, this propagator will be executed,</li>
-     *     <li>if the lower bound of X is modified, this propagator will be executed,</li>
-     *     <li>if the lower bound of X is removed, the event is promoted from REMOVE to INCLOW and this propagator will NOT be executed,</li>
-     *     <li>otherwise, this propagator will NOT be executed</li>
-     * </ol>
-     *
-     * Some combinations are valid.
-     * For example, a propagator which reacts on REMOVE and INSTANTIATE should also declare INCLOW and DECUPP as conditions.
-     * Indeed INCLOW (resp. DECUPP), for efficiency purpose, removing the lower bound (resp. upper bound) of an integer variable
-     * will automatically be <i>promoted</i> into INCLOW (resp. DECUPP).
-     * So, ignoring INCLOW and/or DECUPP in that case may result in a lack of filtering.
-     *
-     * The same goes with events of other variable types, but most of the time, there are only few combinations.
-     *
-     * Reacts to any kind of event by default.
-     *
-     * Alternatively, this method can return {@link IntEventType#VOID} which states
-     * that this propagator should not be aware of modifications applied to the variable in position <i>vIdx</i>.
-     *
-     * @param vIdx index of the variable within the propagator
-     * @return an int composed of <code>REMOVE</code> and/or <code>INSTANTIATE</code>
-     * and/or <code>DECUPP</code> and/or <code>INCLOW</code>
-     */
     public int getPropagationConditions(int vIdx) {
-        return ALL_EVENTS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,134 +342,41 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
      */
     public abstract void propagate(int evtmask) throws ContradictionException;
 
-    /**
-     * Incremental filtering algorithm defined within the <code>Propagator</code>, called whenever the variable
-     * of index idxVarInProp has changed. This method calls a CUSTOM_PROPAGATION (coarse-grained) by default.
-     * <p>
-     * This method should be overridden if the argument <code>reactToFineEvt</code> is set to <code>true</code> in the constructor.
-     * Otherwise, it executes <code>propagate(PropagatorEventType.CUSTOM_PROPAGATION.getStrengthenedMask());</code>
-     *
-     * @param idxVarInProp index of the variable <code>var</code> in <code>this</code>
-     * @param mask         type of event
-     * @throws org.chocosolver.solver.exception.ContradictionException if a contradiction occurs
-     */
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        if (reactToFineEvt) {
-            throw new SolverException(this + " has been declared to ignore which variable is modified.\n" +
-                    "To change the configuration, consider:\n" +
-                    "- to set 'reactToFineEvt' to false or,\n" +
-                    "- to override the following method:\n" +
-                    "\t'public void propagate(int idxVarInProp, int mask) throws ContradictionException'." +
-                    "The latter enables incrementality but also to delay calls to complex filtering algorithm (see the method 'forcePropagate(EventType evt)'.");
-        }
-        propagate(CUSTOM_PROPAGATION.getMask());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Schedules a coarse propagation to filter all variables at once.
-     * <p>
-     * Add the coarse event recorder into the engine
-     *
-     * @param evt event type
-     * @throws ContradictionException if the propagation encounters inconsistency.
-     */
     public final void forcePropagate(PropagatorEventType evt) throws ContradictionException {
-        model.getSolver().getEngine().delayedPropagation(this, evt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * informs that this propagator is now active. Should not be called by the user.
-     * @throws SolverException if the propagator cannot be activated due to its current state
-     */
     public void setActive() throws SolverException {
-        if (isStateLess()) {
-            state = ACTIVE;
-            model.getEnvironment().save(operations[NEW]);
-        } else {
-            throw new SolverException("Try to activate a propagator already active, passive or reified.\n" +
-                    this + " of " + this.getConstraint());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setActive0() {
-        state = ACTIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * informs that this reified propagator must hold. Should not be called by the user.
-     * @throws SolverException if the propagator cannot be activated due to its current state
-     */
     public void setReifiedTrue() throws SolverException {
-        if (isReifiedAndSilent()) {
-            state = ACTIVE;
-            model.getEnvironment().save(operations[REIFIED]);
-        } else {
-            throw new SolverException("Reification process tries to force activation of a propagator already active or passive.\n" +
-                    this + " of " + this.getConstraint());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * informs that this reified propagator may not hold. Should not be called by the user.
-     * @param boolVar the reifying variable
-     * @throws SolverException if the propagator cannot be reified due to its current state
-     */
     public void setReifiedSilent(BoolVar boolVar) throws SolverException {
-        if (isStateLess() || isReifiedAndSilent()) {
-            state = REIFIED;
-            this.reifVar = boolVar;
-        } else {
-            throw new SolverException("Reification process try to reify a propagator already active or posted.\n" +
-                    this + " of " + this.getConstraint());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * informs that this propagator is now passive : it holds but no further filtering can occur,
-     * so it is useless to propagate it. Should not be called by the user.
-     * @throws SolverException if the propagator cannot be set passive due to its current state
-     */
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     public void setPassive() throws SolverException {
-        // Note: calling isCompletelyInstantiated() to avoid next steps may lead to error when
-        // dealing with reification and dynamic addition.
-        if (isActive()) {
-            state = PASSIVE;
-            model.getEnvironment().save(operations[ACTIVE]);
-            //TODO: update var mask back
-            model.getSolver().getEngine().desactivatePropagator(this);
-            if (swapOnPassivate) {
-                for (int i = 0; i < vars.length; i++) {
-                    if (!vars[i].isInstantiated()) {
-                        vindices[i] = vars[i].swapOnPassivate(this, i);
-                        assert vars[i].getPropagator(vindices[i]) == this;
-                        model.getEnvironment().save(operations[3 + i]);
-                    }
-                }
-            }
-        } else {
-            throw new SolverException("Try to passivate a propagator already passive or reified.\n" +
-                    this + " of " + this.getConstraint());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void doSwap(int i0){
+    private void doSwap(int i0) {
         vindices[i0] = vars[i0].swapOnActivate(this, i0);
     }
 
-    /**
-     * Call this method when either the propagator has to be awake on backtrack.
-     * This is helpful when:
-     * <ul>
-     *     <li>the scope of this propagator has changed on failures or solutions (eg. learning clauses)</li>
-     *     <li>this propagator's internal structure has changed (eg. this acts as a cut)</li>
-     * </ul>
-     */
     protected void forcePropagationOnBacktrack() {
-        if (isPassive()) { // force activation on backtrack, because something can have changed on our back
-            state = ACTIVE;
-        }
-        model.getSolver().getEngine().propagateOnBacktrack(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -575,372 +387,169 @@ public abstract class Propagator<V extends Variable> implements ICause, Identity
      */
     public abstract ESat isEntailed();
 
-    /**
-     * @return true iff all this propagator's variables are instantiated
-     */
     public boolean isCompletelyInstantiated() {
-        for (int i = 0; i < vars.length; i++) {
-            if (!vars[i].isInstantiated()) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of uninstantiated variables
-     */
     public int arity() {
-        int arity = 0;
-        for (int i = 0; i < vars.length; i++) {
-            arity += vars[i].isInstantiated() ? 0 : 1;
-        }
-        return arity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the dynamic priority of this propagator.
-     * It excludes from the arity variables instantiated.
-     * But may be time consuming.
-     * @return a more accurate priority excluding instantiated variables.
-     */
     @SuppressWarnings("unused")
     public int dynPriority() {
-        int arity = 0;
-        for (int i = 0; i < vars.length && arity <= 3; i++) {
-            arity += vars[i].isInstantiated() ? 0 : 1;
-        }
-        if (arity > 3) {
-            return priority.priority;
-        } else return arity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Throws a contradiction exception
-     *
-     * @throws org.chocosolver.solver.exception.ContradictionException expected behavior
-     */
     public void fails() throws ContradictionException {
-        model.getSolver().throwsException(this, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(Propagator o) {
-        return this.ID - o.ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the boolean variable that reifies this propagator, null otherwise.
-     */
     public BoolVar reifiedWith() {
-        return reifVar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return <i>true</i> if this is reified.
-     * Call {@link #reifiedWith()} to get the reifying variable.
-     */
-    public boolean isReified(){
-        return reifVar != null;
+    public boolean isReified() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // ACCESSORS
     //***********************************************************************************
-
     @Override
     public int getId() {
-        return ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the model this propagator is defined in
-     */
     public Model getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof Propagator && ((Propagator) o).ID == ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the element at the specified position in this internal list of <code>V</code> objects.
-     *
-     * @param i index of the element
-     * @return a <code>V</code> object
-     */
     public final V getVar(int i) {
-        return vars[i];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the variable set this propagator holds on.
-     * Note that variable multiple occurrence may have lead to variable duplications
-     * (i.e. the creation of new variable)
-     */
     public final V[] getVars() {
-        return vars;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the index of the propagator within its variables
-     */
     @SuppressWarnings("unused")
     public int[] getVIndices() {
-        return vindices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the index of the propagator within its idx^th variable
-     */
     @SuppressWarnings("unused")
     public int getVIndice(int idx) {
-        return vindices[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Changes the index of a variable in this propagator.
-     * This method should not be called by the user.
-     *
-     * @param idx old index
-     * @param val new index
-     */
     @SuppressWarnings("unused")
     public void setVIndices(int idx, int val) {
-        vindices[idx] = val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of variables involved in <code>this</code>.
-     */
     public final int getNbVars() {
-        return vars.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the constraint including this propagator
-     */
     public final Constraint getConstraint() {
-        return constraint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the priority of this propagator (may influence the order in which propagators are called)
-     */
     public final PropagatorPriority getPriority() {
-        return priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true iff this propagator is stateless: its initial propagation has not been performed yet
-     */
     public boolean isStateLess() {
-        return state == NEW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true iff this propagator is reified and it is not established yet whether it should hold or not
-     */
     public boolean isReifiedAndSilent() {
-        return state == REIFIED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true iff this propagator is active (it should filter)
-     */
     public boolean isActive() {
-        return state == ACTIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true iff this propagator is passive. This happens when it is entailed : the propagator still hold
-     * but no more filtering can occur
-     */
     @SuppressWarnings("WeakerAccess")
     public boolean isPassive() {
-        return state == PASSIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true iff the propagator reacts to fine event, that is,
-     * it needs to know which variable has been modified and the modification that happened.
-     */
     public final boolean reactToFineEvent() {
-        return reactToFineEvt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder();
-        st.append(getClass().getSimpleName()).append("(");
-        int i = 0;
-        if (vars.length >= 3) st.append(vars[i++].getName()).append(", ");
-        if (vars.length >= 2) st.append(vars[i++].getName()).append(", ");
-        if (vars.length >= 1) st.append(vars[i++].getName());
-        if (i < vars.length) {
-            if (vars.length > 4) {
-                st.append(", ...");
-            }
-            st.append(", ").append(vars[vars.length - 1].getName());
-        }
-        st.append(')');
-
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @implSpec
-     * Based on the scope of this propagator, domains of variables are extracted as they
-     * were just before propagation that leads to node <i>p</i>.
-     * <p>
-     *     Consider that v_1 has been modified by propagation of this.
-     *     Before the propagation, the domains were like:
-     * <pre>
-     *         (v1 &isin; D1 &and; v2 &isin; D2 &and; .... &and; vn &isin; D_n)
-     *     </pre>
-     * Then this propagates v1 &isin; D1', then:
-     * <pre>
-     *         (v1 &isin; D1 &and; v2 &isin; D2 &and; .... &and; vn &isin; D_n) &rarr; v1 &isin; D1'
-     *     </pre>
-     * Converting to DNF:
-     * <pre>
-     *         (v1 &isin; (U \ D1) &cup; D'1  &or; v2 &isin; (U \ D2) &or; .... &or; vn &isin; (U \ Dn))
-     *     </pre>
-     * </p>
-     */
     @Override
-    public void explain(ExplanationForSignedClause explanation,
-                        ValueSortedMap<IntVar> front,
-                        Implications ig, int p) {
-        if (DEFAULT_EXPL) {
-            if(OUTPUT_DEFAULT_EXPL)System.out.printf("-- default explain for %s \n",this.getClass().getSimpleName());
-            defaultExplain(this, explanation, front, ig, p);
-        } else {
-            ICause.super.explain(explanation, front, ig, p);
-        }
+    public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void defaultExplain(Propagator prop, ExplanationForSignedClause explanation,
-                                      @SuppressWarnings("unused") ValueSortedMap<IntVar> front,
-                                      Implications ig, int p) {
-        IntVar pivot = p > -1 ? ig.getIntVarAt(p) : null;
-        IntIterableRangeSet dom;
-        IntVar var;
-        boolean found = false;
-        for (int i = 0; i < prop.vars.length; i++) {
-            var = (IntVar) prop.vars[i];
-            if (var == pivot) {
-                if (!found) {
-                    dom = explanation.getComplementSet(var);
-                    // when a variable appears more than once AND is pivot : should be treated only once
-                    unionOf(dom, ig.getDomainAt(p));
-                    found = true;
-                    explanation.addLiteral(var, dom, true);
-                }
-            }else{
-                explanation.addLiteral(var, explanation.getComplementSet(var), false);
-            }
-        }
-        assert found || p == -1 : pivot + " not declared in scope of " + prop;
+    public static void defaultExplain(Propagator prop, ExplanationForSignedClause explanation, @SuppressWarnings("unused") ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachIntVar(Consumer<IntVar> action) {
-        for (int i = 0; i < vars.length; i++) {
-            action.accept((IntVar) vars[i]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // FOR PROPAGATION PURPOSE
     ////////////////////////////////////////////////////////////////////////////////////////////////
-
-    /**
-     * @return the position of this in the propagation engine
-     */
-    public int getPosition(){
-        return position;
+    public int getPosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the position of this in the propagation engine or -1 if removed.
-     * @param p position of this in the propagation engine or -1 if removed.
-     */
-    public void setPosition(int p){
-        this.position = p;
+    public void setPosition(int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set this as unscheduled
-     */
-    public final void unschedule(){
-        scheduled = false;
+    public final void unschedule() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void schedule(){
+    private void schedule() {
         scheduled = true;
     }
 
-    /**
-     * @return true if scheduled for propagation
-     */
     public final boolean isScheduled() {
-        return scheduled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Apply scheduling instruction
-     * @param queues array of queues in which this can be scheduled
-     * @return propagator priority
-     */
-    public int doSchedule(CircularQueue<Propagator>[] queues){
-        int prio = priority.priority;
-        if(!scheduled) {
-            queues[prio].addLast(this);
-            schedule();
-        }
-        return prio;
+    public int doSchedule(CircularQueue<Propagator>[] queues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void doScheduleEvent(int pindice, int mask){
-        fineevt.accept(pindice, mask);
+    public void doScheduleEvent(int pindice, int mask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply fine event propagation of this.
-     * It iterates over pending modified variables and run propagation on each of them.
-     * @throws ContradictionException if a contradiction occurred.
-     */
     public void doFinePropagation() throws ContradictionException {
-        while (eventsets.size() > 0) {
-            int v = eventsets.pollFirst();
-            assert isActive() : "propagator is not active:" + this;
-            // clear event
-            int mask = eventmasks[v];
-            eventmasks[v] = 0;
-            // run propagation on the specific event
-            propagate(v, mask);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Flush pending events
-     */
-    public void doFlush(){
-        if (reactToFineEvent()) {
-            while (eventsets.size() > 0) {
-                int v = eventsets.pollLast();
-                eventmasks[v] = 0;
-            }
-        }
-        unschedule();
+    public void doFlush() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

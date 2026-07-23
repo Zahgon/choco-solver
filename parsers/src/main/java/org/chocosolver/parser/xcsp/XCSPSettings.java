@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.parser.xcsp;
 
 import org.chocosolver.solver.DefaultSettings;
 import org.chocosolver.solver.Settings;
-
 import java.io.InputStream;
 import java.util.Properties;
 
@@ -31,7 +30,7 @@ public class XCSPSettings extends DefaultSettings {
 
     @Override
     protected String getPropertyName() {
-        return "XCSPSettings.properties";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadProperties() {
@@ -45,28 +44,20 @@ public class XCSPSettings extends DefaultSettings {
     }
 
     public boolean printConstraints() {
-        return print;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Settings setPrintConstraints(boolean print) {
-        this.print = print;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public Settings load(Properties properties) {
-        InputStream inStream = this.getClass().getClassLoader().getResourceAsStream("Assert.properties");
-        super.load(properties);
-        this.loadProperties();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Properties store() {
-        Properties properties = super.store();
-        properties.setProperty("constraints.print", Boolean.toString(print));
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

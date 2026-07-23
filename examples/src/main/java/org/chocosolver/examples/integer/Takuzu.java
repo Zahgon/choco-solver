@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,9 +18,7 @@ import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.ArrayUtils;
 import org.kohsuke.args4j.Option;
-
 import java.util.stream.IntStream;
-
 import static org.chocosolver.solver.search.strategy.Search.minDomLBSearch;
 import static org.chocosolver.util.tools.ArrayUtils.append;
 
@@ -34,6 +32,7 @@ public class Takuzu extends AbstractProblem {
 
     @Option(name = "-g", aliases = "--grid", usage = "Takuzu grid ID.")
     Takuzu.Data data = Takuzu.Data.g10x10;
+
     @Option(name = "-r3", aliases = "--rule3", usage = "How to encode rule 3 (1*: keySort, 2: allDifferent.", required = false)
     private int r3 = 1;
 
@@ -46,63 +45,17 @@ public class Takuzu extends AbstractProblem {
 
     @Override
     public void buildModel() {
-        model = new Model(new DefaultSettings().setEnableTableSubstitution(false));
-        int n = data.grid.length;
-        int m = data.grid[0].length;
-        cells = new BoolVar[n][m];
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                int cell = data.grid(i, j);
-                if (data.grid(i, j) < 2) {
-                    cells[i][j] = model.boolVar("c_" + i + "_" + j, cell == 1);
-                } else {
-                    cells[i][j] = model.boolVar("c_" + i + "_" + j);
-                }
-            }
-        }
-        // Rules on lines
-        rule1(cells);
-        rule2(cells);
-        switch (r3) {
-            case 2:
-                rule32(cells);
-                break;
-            default:
-                rule31(cells);
-                break;
-        }
-        // Rules on columns
-        BoolVar[][] tcells = ArrayUtils.transpose(cells);
-        rule1(tcells);
-        rule2(tcells);
-        switch (r3) {
-            case 2:
-                rule32(tcells);
-                break;
-            default:
-                rule31(tcells);
-                break;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(minDomLBSearch(append(cells)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        Solver solver = model.getSolver();
-        solver.showShortStatistics();
-        solver.showSolutions();
-        if (solver.solve()) {
-            for (int i = 0; i < cells.length; i++) {
-                for (int j = 0; j < cells[0].length; j++) {
-                    System.out.printf("%d ", cells[i][j].getValue());
-                }
-                System.out.printf("%n");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,53 +130,14 @@ public class Takuzu extends AbstractProblem {
         model.allDifferent(res).post();
     }
 
-
     public static void main(String[] args) {
-        new Takuzu().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     enum Data {
-        g4x4(
-                new int[][]{
-                        {2, 1, 2, 0},
-                        {2, 2, 0, 2},
-                        {2, 0, 2, 2},
-                        {1, 1, 2, 0}
-                }
-        ),
-        g10x10(
-                new int[][]{
-                        {2,2,1,2,2,2,0,2,2,0},
-                        {2,2,0,2,1,2,2,2,1,1},
-                        {2,2,2,2,2,2,1,2,1,2},
-                        {2,2,0,2,1,2,1,2,2,0},
-                        {2,2,2,2,2,2,2,2,2,2},
-                        {2,1,1,2,2,2,2,2,0,0},
-                        {2,2,2,2,2,2,2,2,2,2},
-                        {2,1,2,2,0,0,2,2,1,1},
-                        {0,2,2,2,2,2,2,2,2,1},
-                        {1,2,0,0,2,0,2,1,1,2},
-                }
-        ),
-        g14x14(
-                new int[][]{
-                        {2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 2, 0},
-                        {2, 2, 1, 1, 2, 2, 1, 2, 0, 2, 2, 2, 1, 0},
-                        {2, 2, 2, 1, 2, 2, 2, 2, 2, 0, 2, 2, 1, 2},
-                        {2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2, 0, 2, 2},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
-                        {2, 0, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2},
-                        {2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 0},
-                        {2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 2, 2},
-                        {2, 2, 0, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2},
-                        {0, 0, 2, 2, 0, 2, 2, 1, 1, 2, 2, 2, 1, 2},
-                        {0, 2, 2, 1, 2, 2, 0, 2, 1, 2, 2, 0, 2, 2},
-                        {2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 1, 2}
-                }
-        );
+
+        g4x4(new int[][] { { 2, 1, 2, 0 }, { 2, 2, 0, 2 }, { 2, 0, 2, 2 }, { 1, 1, 2, 0 } }), g10x10(new int[][] { { 2, 2, 1, 2, 2, 2, 0, 2, 2, 0 }, { 2, 2, 0, 2, 1, 2, 2, 2, 1, 1 }, { 2, 2, 2, 2, 2, 2, 1, 2, 1, 2 }, { 2, 2, 0, 2, 1, 2, 1, 2, 2, 0 }, { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 }, { 2, 1, 1, 2, 2, 2, 2, 2, 0, 0 }, { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 }, { 2, 1, 2, 2, 0, 0, 2, 2, 1, 1 }, { 0, 2, 2, 2, 2, 2, 2, 2, 2, 1 }, { 1, 2, 0, 0, 2, 0, 2, 1, 1, 2 } }), g14x14(new int[][] { { 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 2, 0 }, { 2, 2, 1, 1, 2, 2, 1, 2, 0, 2, 2, 2, 1, 0 }, { 2, 2, 2, 1, 2, 2, 2, 2, 2, 0, 2, 2, 1, 2 }, { 2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2, 0, 2, 2 }, { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 }, { 2, 0, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2 }, { 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 0 }, { 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 2, 2 }, { 2, 2, 0, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2 }, { 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2 }, { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2 }, { 0, 0, 2, 2, 0, 2, 2, 1, 1, 2, 2, 2, 1, 2 }, { 0, 2, 2, 1, 2, 2, 0, 2, 1, 2, 2, 0, 2, 2 }, { 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 1, 2 } });
+
         final int[][] grid;
 
         Data(int[][] grid) {
@@ -231,7 +145,7 @@ public class Takuzu extends AbstractProblem {
         }
 
         int grid(int i, int j) {
-            return grid[i][j];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

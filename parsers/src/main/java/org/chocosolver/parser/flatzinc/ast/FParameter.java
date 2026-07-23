@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,30 +29,7 @@ import org.chocosolver.solver.variables.Variable;
 public final class FParameter {
 
     public static void make_parameter(Datas datas, Declaration type, String identifier, Expression expression) {
-        switch (type.typeOf) {
-            case BOOL:
-                buildBool(identifier, (EBool) expression, datas);
-                break;
-            case INT:
-            case INT2:
-            case INTN:
-                buildInt(identifier, (EInt) expression, datas);
-                break;
-            case SET:
-            case SETOFINT:
-                buildSet(identifier, (ESet) expression, datas);
-                break;
-            case ARRAY:
-                DArray arr = (DArray) type;
-                if (arr.getDimension() == 1) {
-                    DInt2 index = (DInt2) arr.getIndex(0);
-                    buildArray(identifier, index, arr.getWhat(), (EArray) expression, datas);
-                } else {
-                    Exit.log("cannot handle more than one dimension!");
-                }
-                break;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +71,7 @@ public final class FParameter {
      */
     private static int[] buildSet(String name, ESet set, Datas datas) {
         final int[] s;
-        switch (set.getTypeOf()) {
+        switch(set.getTypeOf()) {
             case SET_B:
                 ESetBounds bset = (ESetBounds) set;
                 s = bset.enumVal();
@@ -107,7 +84,6 @@ public final class FParameter {
                 s = null;
                 Exit.log("Unknown expression");
                 break;
-
         }
         datas.register(name, s);
         return s;
@@ -125,7 +101,7 @@ public final class FParameter {
     private static void buildArray(String name, DInt2 index, Declaration what, EArray value, Datas datas) {
         // no need to get lowB, it is always 1 (see specification of FZN for more informations)
         int size = index.getUpp();
-        switch (what.typeOf) {
+        switch(what.typeOf) {
             case BOOL:
                 boolean[] barr = new boolean[size];
                 for (int i = 0; i < size; i++) {
@@ -142,25 +118,26 @@ public final class FParameter {
                 }
                 datas.register(name, iarr);
                 break;
-            case SET: {
-                int[][] sarr = new int[size][];
-                for (int i = 0; i < size; i++) {
-                    sarr[i] = ((ESet) value.getWhat_i(i)).enumVal();
+            case SET:
+                {
+                    int[][] sarr = new int[size][];
+                    for (int i = 0; i < size; i++) {
+                        sarr[i] = ((ESet) value.getWhat_i(i)).enumVal();
+                    }
+                    datas.register(name, sarr);
                 }
-                datas.register(name, sarr);
-            }
-            break;
-            case SETOFINT: {
-                int[][] sarr = new int[size][];
-                for (int i = 0; i < size; i++) {
-                    sarr[i] = ((ESet) value.getWhat_i(i)).enumVal();
+                break;
+            case SETOFINT:
+                {
+                    int[][] sarr = new int[size][];
+                    for (int i = 0; i < size; i++) {
+                        sarr[i] = ((ESet) value.getWhat_i(i)).enumVal();
+                    }
+                    datas.register(name, sarr);
                 }
-                datas.register(name, sarr);
-            }
-            break;
+                break;
             default:
                 throw new UnsupportedOperationException("Parameter#buildArray ARRAY: unexpected type for " + name);
         }
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,39 +29,13 @@ public class RestartHandler extends OneArgumentOptionHandler<ParserParameters.Re
         super(parser, option, setter);
     }
 
-    /**
-     * Returns {@code "STRING[]"}.
-     *
-     * @return return "STRING[]";
-     */
     @Override
     public String getDefaultMetaVariable() {
-        return "[String,int,double?,int]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     protected ParserParameters.ResConf parse(String argument) throws NumberFormatException, CmdLineException {
-        if (argument.startsWith("[")) argument = argument.substring(1);
-        if (argument.endsWith("]")) argument = argument.substring(0, argument.length() - 1);
-        String[] pars = argument.split(",");
-        switch (pars.length) {
-            case 3:
-                return new ParserParameters.ResConf(
-                        Search.Restarts.valueOf(pars[0].toUpperCase()),
-                        Integer.parseInt(pars[1]),
-                        Integer.parseInt(pars[2])
-                );
-            case 4:
-                return new ParserParameters.ResConf(
-                        Search.Restarts.valueOf(pars[0].toUpperCase()),
-                        Integer.parseInt(pars[1]),
-                        Double.parseDouble(pars[2]),
-                        Integer.parseInt(pars[3])
-                );
-            default:
-                throw new CmdLineException(owner,
-                        Messages.ILLEGAL_UUID, argument);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

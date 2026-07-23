@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -41,7 +41,6 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet
 import org.chocosolver.util.procedure.UnaryIntProcedure;
 import org.chocosolver.util.tools.ArrayUtils;
 import org.jgrapht.graph.DirectedMultigraph;
-
 
 /**
  * Created by IntelliJ IDEA.
@@ -85,7 +84,6 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
      * Lagrangian multiplier decreasing factor
      */
     public static final double RO = 0.7;
-
 
     /**
      * Map to retrieve rapidly the index of a given variable.
@@ -140,22 +138,27 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
      */
     private final int nbR;
 
-
     /**
      * Stack to store removed edges index, for delayed update
      */
     private final TIntStack toRemove;
 
     private final TIntStack[] toUpdateLeft;
+
     private final TIntStack[] toUpdateRight;
 
     private int lastWorld = -1;
+
     private long lastNbOfBacktracks = -1;
+
     private long lastNbOfRestarts = -1;
+
     private TIntHashSet boundUpdate;
+
     private boolean computed;
 
     private final IIntDeltaMonitor[] idms;
+
     private final RemProc rem_proc;
 
     public final double _MCR_DECIMAL_PREC;
@@ -176,16 +179,13 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
         this.offset = vs.length;
         this.z = Arrays.copyOfRange(vars, offset, vars.length);
         this.nbR = this.z.length - 1;
-
         this.idms = new IIntDeltaMonitor[this.vars.length];
         for (int i = 0; i < this.vars.length; i++) {
             idms[i] = this.vars[i].monitorDelta(this);
         }
-        this.modifiedBound = new boolean[]{true, true};
-
+        this.modifiedBound = new boolean[] { true, true };
         this.uUb = new double[2 * nbR];
         this.uLb = new double[2 * nbR];
-
         this.map = new TObjectIntHashMap<>();
         for (int i = 0; i < vars.length; i++) {
             this.map.put(vars[i], i);
@@ -193,7 +193,6 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
         this.toRemove = new TIntArrayStack();
         this.toUpdateLeft = new TIntArrayStack[nbR + 1];
         this.toUpdateRight = new TIntArrayStack[nbR + 1];
-
         for (int i = 0; i <= nbR; i++) {
             this.toUpdateLeft[i] = new TIntArrayStack();
             this.toUpdateRight[i] = new TIntArrayStack();
@@ -206,111 +205,64 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return (vIdx < vs.length ?
-                IntEventType.all() :
-                IntEventType.boundAndInst());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Build internal structure of the propagator, if necessary
-     *
-     * @throws org.chocosolver.solver.exception.ContradictionException if initialisation encounters a contradiction
-     */
     protected void initialize() throws ContradictionException {
-        checkBounds();
-        initGraph();
-        this.slp = graph.getPathFinder();
-        for (int i = 0; i < offset; i++) {
-            vrms.clear();
-            vrms.setOffset(vs[i].getLB());
-            for (int j = vs[i].getLB(); j <= vs[i].getUB(); j = vs[i].nextValue(j)) {
-                StoredIndexedBipartiteSet sup = graph.getUBport(i, j);
-                if (sup == null || sup.isEmpty()) {
-                    vrms.add(j);
-                }
-            }
-            vs[i].removeValues(vrms, this);//, false);
-        }
-        this.slp.computeShortestAndLongestPath(toRemove, z, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            initialize();
-        }
-        filter();
-		// added by JG: the propagator should be idempotent so it should not iterate over its own removals
-		for (int i = 0; i < idms.length; i++) {
-			idms[i].unfreeze();
-		}
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        if (varIdx < offset) {
-            checkWorld();
-            idms[varIdx].freeze();
-            idms[varIdx].forEachRemVal(rem_proc.set(varIdx));
-            idms[varIdx].unfreeze();
-        } else {// if (EventType.isInstantiate(mask) || EventType.isBound(mask)) {
-            boundUpdate.add(varIdx - offset);
-            computed = false;
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     private void initGraph() {
         int aid = 0;
         int nid = 0;
-
-
         int[] offsets = new int[offset];
         int[] sizes = new int[offset];
         int[] starts = new int[offset];
-
         int totalSizes = 0;
-
         starts[0] = 0;
         for (int i = 0; i < offset; i++) {
             offsets[i] = vs[i].getLB();
             sizes[i] = vs[i].getUB() - vs[i].getLB() + 1;
-            if (i > 0) starts[i] = sizes[i - 1] + starts[i - 1];
+            if (i > 0)
+                starts[i] = sizes[i - 1] + starts[i - 1];
             totalSizes += sizes[i];
         }
-
-
         DirectedMultigraph<Node, Arc> graph;
-
         int n = offset;
         graph = new DirectedMultigraph<>(null, null, false);
         ArrayList<HashSet<Arc>> tmp = new ArrayList<>(totalSizes);
         for (int i = 0; i < totalSizes; i++) {
             tmp.add(new HashSet<>());
         }
-
         int i, j, k;
         TIntIterator layerIter;
         TIntIterator qijIter;
-
         ArrayList<TIntHashSet> layer = new ArrayList<>();
         TIntHashSet[] tmpQ = new TIntHashSet[totalSizes];
         // DLList[vars.length+1];
-
         for (i = 0; i <= n; i++) {
-            layer.add(new TIntHashSet());// = new DLList(nbNodes);
+            // = new DLList(nbNodes);
+            layer.add(new TIntHashSet());
         }
-
         //forward pass, construct all paths described by the automaton for word of length nbVars.
         layer.get(0).add(pi.getInitialState());
         TIntHashSet nexts = new TIntHashSet();
-
         for (i = 0; i < n; i++) {
             int UB = vs[i].getUB();
             for (j = vs[i].getLB(); j <= UB; j = vs[i].nextValue(j)) {
-                layerIter = layer.get(i).iterator();//getIterator();
+                //getIterator();
+                layerIter = layer.get(i).iterator();
                 while (layerIter.hasNext()) {
                     k = layerIter.next();
                     nexts.clear();
@@ -324,14 +276,11 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
                         int idx = starts[i] + j - offsets[i];
                         if (tmpQ[idx] == null)
                             tmpQ[idx] = new TIntHashSet();
-
                         tmpQ[idx].add(k);
-
                     }
                 }
             }
         }
-
         //removing reachable non accepting states
         layerIter = layer.get(n).iterator();
         while (layerIter.hasNext()) {
@@ -339,17 +288,13 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
             if (pi.isNotFinal(k)) {
                 layerIter.remove();
             }
-
         }
-
         //backward pass, removing arcs that does not lead to an accepting state
         int nbNodes = pi.getNbStates();
         BitSet mark = new BitSet(nbNodes);
-
         Node[] in = new Node[pi.getNbStates() * (n + 1)];
         Node tink = new Node(pi.getNbStates() + 1, n + 1, nid++);
         graph.addVertex(tink);
-
         for (i = n - 1; i >= 0; i--) {
             mark.clear(0, nbNodes);
             int UB = vs[i].getUB();
@@ -367,7 +312,6 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
                         boolean added = false;
                         for (TIntIterator it = nexts.iterator(); it.hasNext(); ) {
                             int qn = it.next();
-
                             if (layer.get(i + 1).contains(qn)) {
                                 added = true;
                                 Node a = in[i * pi.getNbStates() + k];
@@ -376,19 +320,15 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
                                     in[i * pi.getNbStates() + k] = a;
                                     graph.addVertex(a);
                                 }
-
                                 Node b = in[(i + 1) * pi.getNbStates() + qn];
                                 if (b == null) {
                                     b = new Node(qn, i + 1, nid++);
                                     in[(i + 1) * pi.getNbStates() + qn] = b;
                                     graph.addVertex(b);
                                 }
-
-
                                 Arc arc = new Arc(a, b, j, aid++);
                                 graph.addEdge(a, b, arc);
                                 tmp.get(idx).add(arc);
-
                                 mark.set(k);
                             }
                         }
@@ -398,13 +338,10 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
                 }
             }
             layerIter = layer.get(i).iterator();
-
             // If no more arcs go out of a given state in the layer, then we remove the state from that layer
-            while (layerIter.hasNext())
-                if (!mark.get(layerIter.next()))
-                    layerIter.remove();
+            while (layerIter.hasNext()) if (!mark.get(layerIter.next()))
+                layerIter.remove();
         }
-
         TIntHashSet th = new TIntHashSet();
         int[][] intLayer = new int[n + 2][];
         for (k = 0; k < pi.getNbStates(); k++) {
@@ -416,8 +353,6 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
                 }
             }
         }
-
-
         for (i = 0; i <= n; i++) {
             th.clear();
             for (k = 0; k < pi.getNbStates(); k++) {
@@ -428,8 +363,7 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
             }
             intLayer[i] = th.toArray();
         }
-        intLayer[n + 1] = new int[]{tink.id};
-
+        intLayer[n + 1] = new int[] { tink.id };
         if (intLayer[0].length > 0) {
             IEnvironment environment = model.getEnvironment();
             this.graph = new StoredDirectedMultiGraph(environment, graph, intLayer, starts, offsets, totalSizes, pi, z);
@@ -449,329 +383,42 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
         assert (isGraphConsistent());
     }
 
-    /**
-     * Performs a lagrangian relaxation to compute a new Upper bound of the underlying RCSPP problem
-     * Each built subproblem is a longest path one can use to perform cost based filtering
-     *
-     * @throws ContradictionException if a domain becomes empty
-     */
     protected void updateUpperBound() throws ContradictionException {
-        int k = 0;
-        double uk;
-        double lp;
-        double axu;
-        double newLB;
-        double newLA;
-        boolean modif;
-        int[] P;
-        double coeff;
-        double bk = RO;
-        int nbNSig = 0;
-        int nbNSig2 = 0;
-        double bestVal = Double.POSITIVE_INFINITY;
-        //   Arrays.fill(uUb,0.0);
-        do {
-            coeff = 0.0;
-            for (int i = 0; i < nbR; i++) {
-                coeff += (uUb[i] * z[i + 1].getUB());
-                coeff -= (uUb[i + nbR] * z[i + 1].getLB());
-            }
-
-
-            modif = false;
-
-            slp.computeLongestPath(toRemove, z[0].getLB() - coeff, uUb, true, true, 0, this);
-
-            lp = slp.getLongestPathValue();
-            P = slp.getLongestPath();
-            filterUp(lp + coeff);
-
-            if (bestVal - (lp + coeff) < 1.0 / 2.0) {
-                nbNSig++;
-                nbNSig2++;
-            } else {
-                nbNSig = 0;
-                nbNSig2 = 0;
-
-            }
-            if (nbNSig == 3) {
-                bk *= 0.8;
-                nbNSig = 0;
-            }
-            if (lp + coeff < bestVal) {
-                bestVal = lp + coeff;
-            }
-
-            uk = U0 * Math.pow(bk, k);
-
-            for (int l = 0; l < uUb.length / 2; l++) {
-                axu = 0.0;
-                for (int e : P) {
-                    int i = graph.GNodes.layers[graph.GArcs.origs[e]];//  e.getOrigin().getLayer();
-                    //int j = graph.GArcs.values[e];//e.getLabel();
-                    if (i < offset)
-                        axu += graph.GArcs.originalCost[e][l + 1];//costs[i][j][l+1];
-                }
-                newLB = Math.max(uUb[l] - uk * (z[l + 1].getUB() - axu), 0);
-                newLA = Math.max(uUb[l + nbR] - uk * (axu - z[l + 1].getLB()), 0);
-                if (Math.abs(uUb[l] - newLB) >= _MCR_DECIMAL_PREC) {
-                    uUb[l] = newLB;
-                    modif = true;
-                }
-                if (Math.abs(uUb[l + nbR] - newLA) >= _MCR_DECIMAL_PREC) {
-                    uUb[l + nbR] = newLA;
-                    modif = true;
-                }
-            }
-            k++;
-
-        } while (modif && nbNSig2 < MAXNONIMPROVEITER && k < MAXBOUNDITER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Performs a lagrangian relaxation to compute a new Lower bound of the underlying RCSPP problem
-     * Each built subproblem is a shortest path one can use to perform cost based filtering
-     *
-     * @throws ContradictionException if a domain becomes empty
-     */
     protected void updateLowerBound() throws ContradictionException {
-
-
-        int k = 0;
-        boolean modif;
-        double sp;
-        double uk;
-        double axu;
-        double newLB;
-        double newLA;
-        int[] P;
-        double coeff;
-        double bk = RO;
-        double bestVal = Double.NEGATIVE_INFINITY;
-        int nbNSig = 0;
-        int nbNSig2 = 0;
-        //  Arrays.fill(uLb,0.0);
-        int[] bestPath = new int[offset + 1];
-        do {
-            coeff = 0.0;
-            for (int i = 0; i < nbR; i++) {
-                coeff += (uLb[i] * z[i + 1].getUB());
-                coeff -= (uLb[i + nbR] * z[i + 1].getLB());
-            }
-
-            modif = false;
-
-            slp.computeShortestPath(toRemove, z[0].getUB() + coeff, uLb, true, false, 0, this);
-
-
-            sp = slp.getShortestPathValue();
-            P = slp.getShortestPath();
-            filterDown(sp - coeff);
-
-
-            if ((sp - coeff) - bestVal < 1.0 / 2.0) {
-                nbNSig++;
-                nbNSig2++;
-            } else {
-                nbNSig = 0;
-                nbNSig2 = 0;
-            }
-            if (nbNSig == 3) {
-                bk *= 0.8;
-                nbNSig = 0;
-            }
-            if (sp - coeff > bestVal) {
-                bestVal = sp - coeff;
-                System.arraycopy(P, 0, bestPath, 0, P.length);
-            }
-
-
-            uk = U0 * Math.pow(bk, k);
-
-            for (int l = 0; l < uLb.length / 2; l++) {
-
-                axu = 0.0;
-                for (int e : P) {
-                    int i = graph.GNodes.layers[graph.GArcs.origs[e]];
-                    if (i < offset)
-                        axu += graph.GArcs.originalCost[e][l + 1];
-                }
-
-                newLB = Math.max(uLb[l] + uk * (axu - z[l + 1].getUB()), 0);
-                newLA = Math.max(uLb[l + nbR] + uk * (z[l + 1].getLB() - axu), 0);
-                if (Math.abs(uLb[l] - newLB) >= _MCR_DECIMAL_PREC) {
-                    uLb[l] = newLB;
-                    modif = true;
-                }
-                if (Math.abs(uLb[l + nbR] - newLA) >= _MCR_DECIMAL_PREC) {
-                    uLb[l + nbR] = newLA;
-                    modif = true;
-                }
-
-
-            }
-            k++;
-        } while (modif && nbNSig2 < MAXNONIMPROVEITER && k < MAXBOUNDITER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Performs cost based filtering w.r.t. each cost dimension.
-     *
-     * @throws ContradictionException if a domain is emptied
-     */
     protected boolean prefilter() throws ContradictionException {
-        FastPathFinder p = this.graph.getPathFinder();
-
-        boolean cont = true;
-        boolean[] modified;
-        while (cont) {
-            modified = p.computeShortestAndLongestPath(toRemove, z, this);
-            cont = toRemove.size() > 0;
-            modifiedBound[0] |= modified[0];
-            modifiedBound[1] |= modified[1];
-            this.delayedGraphUpdate();
-
-        }
-        return (modifiedBound[0] || modifiedBound[1]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Filters w.r.t. a given lower bound.
-     *
-     * @param realsp a given lower bound
-     * @throws ContradictionException if the cost variable domain is emptied
-     */
     protected void filterDown(final double realsp) throws ContradictionException {
-
-        if (realsp - z[0].getUB() >= _MCR_DECIMAL_PREC) {
-            // "cost variable domain is emptied"
-            fails();
-        }
-        if (realsp - z[0].getLB() >= _MCR_DECIMAL_PREC) {
-            double mr = Math.round(realsp);
-            double rsp = (realsp - mr <= _MCR_DECIMAL_PREC) ? mr : realsp;
-            z[0].updateLowerBound((int) Math.ceil(rsp), this);//, false);
-            modifiedBound[0] = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Filters w.r.t. a given upper bound.
-     *
-     * @param reallp a given upper bound
-     * @throws ContradictionException if the cost variable domain is emptied
-     */
     protected void filterUp(final double reallp) throws ContradictionException {
-        if (reallp - z[0].getLB() <= -_MCR_DECIMAL_PREC) {
-            // "cost variable domain is emptied"
-            fails();
-        }
-        if (reallp - z[0].getUB() <= -_MCR_DECIMAL_PREC) {
-            double mr = Math.round(reallp);
-            double rsp = (reallp - mr <= _MCR_DECIMAL_PREC) ? mr : reallp;
-            z[0].updateUpperBound((int) Math.floor(rsp), this);//, false);
-            modifiedBound[1] = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkWorld() throws ContradictionException {
-        int currentworld = model.getEnvironment().getWorldIndex();
-        long currentbt = model.getSolver().getBackTrackCount();
-        long currentrestart = model.getSolver().getRestartCount();
-        //System.err.println("TIME STAMP : "+currentbt+"   BT COUNT : "+solver.getBackTrackCount());
-        // assert (currentbt == model.getBackTrackCount());
-        if (currentworld < lastWorld || currentbt != lastNbOfBacktracks || currentrestart > lastNbOfRestarts) {
-
-            for (int i = 0; i <= nbR; i++) {
-                this.toUpdateLeft[i].clear();
-                this.toUpdateRight[i].clear();
-            }
-
-            this.toRemove.clear();
-            this.graph.inStack.clear();
-
-
-            this.getGraph().getPathFinder().computeShortestAndLongestPath(toRemove, z, this);
-            computed = true;
-            //assert(toRemove.size() == 0); // PAS SUR DE L'ASSERT
-            // this.graph.toUpdateLeft.reset();
-            //this.graph.toUpdateRight.reset();
-        }
-        lastWorld = currentworld;
-        lastNbOfBacktracks = currentbt;
-        lastNbOfRestarts = currentrestart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Updates the graphs w.r.t. the caught event during event-based propagation
-     *
-     * @throws ContradictionException if removing an edge causes a domain to be emptied
-     */
     protected void delayedGraphUpdate() throws ContradictionException {
-
-        try {
-            do
-            //while (toRemove.size() > 0)
-            {
-                while (toRemove.size() > 0) {
-                    int n = toRemove.pop();
-//                    needUpdate =
-                    this.graph.removeArc(n, toRemove, toUpdateLeft, toUpdateRight, this);
-                    // modifiedBound[0] = modifiedBound[1]  = true;
-                }
-                // if (needUpdate)
-                for (int k = 0; k <= nbR; k++) {
-                    while (this.toUpdateLeft[k].size() > 0) {
-                        this.graph.updateLeft(this.toUpdateLeft[k], toRemove, k, modifiedBound, this);
-                        if (toRemove.size() > 0) break;
-                    }
-                    while (this.toUpdateRight[k].size() > 0) {
-                        this.graph.updateRight(this.toUpdateRight[k], toRemove, k, modifiedBound, this);
-                        if (toRemove.size() > 0) break;
-                    }
-                }
-
-
-            } while (toRemove.size() > 0);
-        } catch (ArrayIndexOutOfBoundsException ignored) {
-        }
-        // System.err.println("MAX : "+max);
-        //  this.prefilter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Iteratively compute upper and lower bound for the underlying RCSPP
-     *
-     * @throws ContradictionException if a domain gets empty
-     */
     public void computeSharpBounds() throws ContradictionException {
-        // do
-        // {
-        while (modifiedBound[0] || modifiedBound[1]) {
-            if (modifiedBound[1]) {
-                modifiedBound[1] = false;
-                updateLowerBound();
-            }
-            if (modifiedBound[0]) {
-                modifiedBound[0] = false;
-                updateUpperBound();
-            }
-            /*if (!modifiedBound[0] && !modifiedBound[1]) */
-            this.delayedGraphUpdate();
-        }  // } while(this.prefilter());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private boolean remContains(int e) {
         int[] element = toRemove.toArray();
-        for (int i = 0; i < toRemove.size(); i++)
-            if (element[i] == e)
-                return true;
+        for (int i = 0; i < toRemove.size(); i++) if (element[i] == e)
+            return true;
         return false;
     }
 
@@ -781,8 +428,8 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
         for (int i = 0; i < nbCounters; i++) {
             IntVar z = this.z[i];
             Bounds bounds = counters.get(i).bounds();
-            z.updateBounds(bounds.min.value, bounds.max.value, this);//, false);
-
+            //, false);
+            z.updateBounds(bounds.min.value, bounds.max.value, this);
         }
     }
 
@@ -794,149 +441,66 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
     }
 
     public void rebuildCostRegInfo() throws ContradictionException {
-        checkWorld();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final boolean needPropagation() {
-        int currentworld = model.getEnvironment().getWorldIndex();
-        long currentbt = model.getSolver().getBackTrackCount();
-        long currentrestart = model.getSolver().getRestartCount();
-
-        return (currentworld < lastWorld || currentbt != lastNbOfBacktracks || currentrestart > lastNbOfRestarts);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     public boolean isGraphConsistent() {
-        for (int i = 0; i < offset; i++) {
-            DisposableIntIterator iter = this.graph.layers[i].getIterator();
-            while (iter.hasNext()) {
-                int n = iter.next();
-                DisposableIntIterator it = this.graph.GNodes.outArcs[n].getIterator();
-                while (it.hasNext()) {
-                    int arc = it.next();
-                    int val = this.graph.GArcs.values[arc];
-                    if (!vars[i].contains(val)) {
-                        System.err.println("Arc " + arc + " from node " + n + " to node" + this.graph.GArcs.dests[arc] + " with value " + val + " in layer " + i + " should not be here");
-                        return false;
-                    }
-                }
-            }
-            iter.dispose();
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public final StoredDirectedMultiGraph getGraph() {
-        return graph;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final int getRegret(int layer, int value, int... resources) {
-        return this.graph.getRegret(layer, value, resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            return ESat.eval(isSatisfied());
-        } else {
-            return ESat.UNDEFINED;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public boolean isSatisfied() {
-        for (IntVar var : this.vars) {
-            if (!var.isInstantiated())
-                return false;
-        }
-        return check();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean check(int[] word) {
-        if (!pi.run(word)) {
-            System.err.println("Word is not accepted by the automaton");
-            System.err.print("{" + word[0]);
-            for (int i = 1; i < word.length; i++)
-                System.err.print("," + word[i]);
-            System.err.println("}");
-
-            return false;
-        }
-        double[] gcost = new double[z.length];
-        for (int l = 0; l < graph.layers.length - 2; l++) {
-            DisposableIntIterator it = graph.layers[l].getIterator();
-            while (it.hasNext()) {
-                int orig = it.next();
-                DisposableIntIterator arcIter = graph.GNodes.outArcs[orig].getIterator();
-                while (arcIter.hasNext()) {
-                    int arc = arcIter.next();
-                    for (int i = 0; i < z.length; i++)
-                        gcost[i] += graph.GArcs.originalCost[arc][i];
-                }
-                arcIter.dispose();
-
-            }
-            it.dispose();
-        }
-        for (int i = 0; i < gcost.length; i++) {
-            if (!z[i].isInstantiated()) {
-                if(DEBUG) model.getSolver().getOut().print("z[" + i + "] in MCR should be instantiated : " + z[i]);
-                return false;
-            } else if (z[i].getValue() != (int)gcost[i]) {
-                if(DEBUG) model.getSolver().getOut().print("cost: " + gcost[i] + " != z:" + z[i].getValue());
-                return false;
-            }
-
-        }
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Necessary condition : checks whether the constraint is violted or not
-     *
-     * @return true if the constraint is not violated
-     */
     public boolean check() {
-        int[] word = new int[offset];
-        for (int i = 0; i < offset; i++) {
-            if (!vs[i].isInstantiated())
-                return true;
-            word[i] = vs[i].getValue();
-        }
-        for (IntVar aZ : z) {
-            if (!aZ.isInstantiated()) return true;
-        }
-        return check(word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMinPathCostForAssignment(int col, int val, int... resources) {
-        return this.graph.getMinPathCostForAssignment(col, val, resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int[] getMinMaxPathCostForAssignment(int col, int val, int... resources) {
-        return this.graph.getMinMaxPathCostForAssignment(col, val, resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMinPathCost(int... resources) {
-        return this.graph.getMinPathCost(resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double[] getInstantiatedLayerCosts(int layer) {
-        return this.graph.getInstantiatedLayerCosts(layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void forcePathRecomputation() throws ContradictionException {
-        lastWorld = Integer.MAX_VALUE;
-        checkWorld();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private static class RemProc implements UnaryIntProcedure<Integer> {
 
         private final PropMultiCostRegular p;
+
         private int idxVar;
 
         public RemProc(PropMultiCostRegular p) {
@@ -945,26 +509,12 @@ public final class PropMultiCostRegular extends Propagator<IntVar> {
 
         @Override
         public UnaryIntProcedure set(Integer idxVar) {
-            this.idxVar = idxVar;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void execute(int i) throws ContradictionException {
-            StoredIndexedBipartiteSet support = p.graph.getUBport(idxVar, i);
-            if (support != null) {
-                final int[] list = support._getStructure();
-                final int size = support.size();
-                for (int j = 0; j < size; j++) {
-                    int e = list[j];//t.next();
-                    assert (p.graph.isInStack(e) == p.remContains(e));
-                    if (!p.graph.isInStack(e)) {
-                        p.graph.setInStack(e);
-                        p.toRemove.push(e);
-                    }
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

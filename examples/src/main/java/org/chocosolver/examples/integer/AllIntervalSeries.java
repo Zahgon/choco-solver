@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,6 +31,7 @@ import org.kohsuke.args4j.Option;
  * @since 02/08/11
  */
 public class AllIntervalSeries extends AbstractProblem {
+
     @Option(name = "-o", usage = "All interval series size.", required = false)
     private int m = 1000;
 
@@ -38,58 +39,25 @@ public class AllIntervalSeries extends AbstractProblem {
     private boolean use_views = false;
 
     IntVar[] vars;
+
     IntVar[] dist;
 
     @Override
     public void buildModel() {
-        model = new Model("AllIntervalSeries");
-        vars = model.intVarArray("v", m, 0, m - 1, false);
-        dist = new IntVar[m - 1];
-
-        if (!use_views) {
-            dist = model.intVarArray("dist", m - 1, 1, m - 1, false);
-            for (int i = 0; i < m - 1; i++) {
-                model.distance(vars[i + 1], vars[i], "=", dist[i]).post();
-            }
-        } else {
-            for (int i = 0; i < m - 1; i++) {
-                IntVar k = model.intVar(model.generateName(), -20000, 20000, true);
-                model.sum(new IntVar[]{vars[i], k}, "=", vars[i + 1]).post();
-                dist[i] = model.intAbsView(k);
-                model.member(dist[i], 1, m - 1).post();
-            }
-        }
-
-        model.allDifferent(vars, "BC").post();
-        model.allDifferent(dist, "BC").post();
-
-        // break symetries
-        model.arithm(vars[1], ">", vars[0]).post();
-        model.arithm(dist[0], ">", dist[m - 2]).post();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(Search.minDomLBSearch(vars));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.getSolver().solve();
-        System.out.println(String.format("All interval series(%s)", m));
-        StringBuilder st = new StringBuilder();
-        st.append("\t");
-        for (int i = 0; i < m - 1; i++) {
-            st.append(String.format("%d <%d> ", vars[i].getValue(), dist[i].getValue()));
-            if (i % 10 == 9) {
-                st.append("\n\t");
-            }
-        }
-        st.append(String.format("%d", vars[m - 1].getValue()));
-        System.out.println(st.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new AllIntervalSeries().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

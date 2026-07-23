@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,9 +17,10 @@ package org.chocosolver.solver.constraints.nary.automata.structure;
  */
 public class Node implements Cloneable {
 
-
     public int id;
+
     public int state;
+
     public int layer;
 
     public Node(int state, int layer, int id) {
@@ -30,10 +31,6 @@ public class Node implements Cloneable {
 
     @Override
     public Node clone() throws CloneNotSupportedException {
-        Node node = (Node) super.clone();
-        node.id = id;
-        node.state = state;
-        node.layer = layer;
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

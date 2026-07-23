@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.solver.Solver;
 import org.chocosolver.solver.search.strategy.decision.Decision;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -31,6 +30,7 @@ public class MoveBinaryDFS implements Move {
      * Search strategy to extend the search tree
      */
     protected AbstractStrategy strategy;
+
     /**
      * Index, in the decision path, of the decision taken just before selecting this move.
      */
@@ -39,7 +39,7 @@ public class MoveBinaryDFS implements Move {
     /**
      * Create this move without any search strategy
      */
-    public MoveBinaryDFS(){
+    public MoveBinaryDFS() {
         this(null);
     }
 
@@ -53,95 +53,55 @@ public class MoveBinaryDFS implements Move {
 
     @Override
     public boolean init() {
-        return strategy.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean extend(Solver solver) {
-        boolean extended = false;
-        Decision current = strategy.getDecision();
-        if (current != null) { // null means there is no more decision
-            solver.getDecisionPath().pushDecision(current);
-            solver.getEnvironment().worldPush();
-            extended = true;
-        }
-        return extended;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean repair(Solver solver) {
-        solver.getMeasures().incBackTrackCount();
-        solver.getEnvironment().worldPop();
-        return rewind(solver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTopDecisionPosition(int position) {
-        this.topDecisionPosition = position;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <V extends Variable> AbstractStrategy<V> getStrategy() {
-        return strategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <V extends Variable> void setStrategy(AbstractStrategy<V> aStrategy) {
-        removeStrategy();
-        this.strategy = aStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeStrategy() {
-        if(this.strategy!=null){
-            this.strategy.remove();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Go back in the search tree. Either refute a decision, or backtrack.
-     * @param solver reference to the solver
-     * @return {@code true} if a reparation has been found
-     */
     protected boolean rewind(Solver solver) {
-        boolean repaired = false;
-        Decision head = solver.getDecisionPath().getLastDecision();
-        while (!repaired && head.getPosition() != topDecisionPosition) {
-            solver.setJumpTo(solver.getJumpTo()-1);
-            if (solver.getJumpTo() <= 0 && head.hasNext()) {
-                solver.getEnvironment().worldPush();
-                repaired = true;
-            } else {
-                prevDecision(solver);
-            }
-            head = solver.getDecisionPath().getLastDecision();
-        }
-        return repaired;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Backtrack in the search tree
-     * @param solver reference to the solver
-     */
     protected void prevDecision(Solver solver) {
-        solver.getDecisionPath().synchronize();
-        // goes up in the search tree and makes sure search monitors are correctly informed
-        solver.getSearchMonitors().afterUpBranch();
-        solver.getMeasures().incBackTrackCount();
-        solver.getEnvironment().worldPop();
-        solver.getSearchMonitors().beforeUpBranch();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Move> getChildMoves() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setChildMoves(List<Move> someMoves) {
-        if(someMoves.size() > 0) {
-            throw new UnsupportedOperationException("This is a terminal Move. No child move can be attached to it.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

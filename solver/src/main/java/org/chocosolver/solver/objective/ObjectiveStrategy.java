@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 25/05/12
  * Time: 15:39
  */
-
 package org.chocosolver.solver.objective;
 
 import org.chocosolver.solver.ICause;
@@ -25,7 +24,6 @@ import org.chocosolver.solver.search.strategy.decision.Decision;
 import org.chocosolver.solver.search.strategy.decision.IntDecision;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.IntVar;
-
 import static org.chocosolver.solver.objective.OptimizationPolicy.DICHOTOMIC;
 
 /**
@@ -39,20 +37,25 @@ public class ObjectiveStrategy extends AbstractStrategy<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int globalLB, globalUB;
+
     private int coefLB, coefUB;
+
     private IntVar obj;
+
     private long nbSols;
+
     private Model model;
+
     private boolean firstCall;
+
     private DecisionOperator<IntVar> decOperator;
+
     private OptimizationPolicy optPolicy;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Defines a branching strategy over the objective variable
      * BEWARE: only activated after a first solution
@@ -87,142 +90,105 @@ public class ObjectiveStrategy extends AbstractStrategy<IntVar> {
             throw new UnsupportedOperationException("coefLB<0, coefUB<0 and coefLB+coefUB==0 are forbidden");
         }
         if (coefLB + coefUB != 1 && policy != DICHOTOMIC) {
-            throw new UnsupportedOperationException("Invalid coefficients for BOTTOM_UP or TOP_DOWN optimization" +
-                    "\nuse signature public ObjectiveStrategy(IntVar obj, OptimizationPolicy policy, Model model) instead");
+            throw new UnsupportedOperationException("Invalid coefficients for BOTTOM_UP or TOP_DOWN optimization" + "\nuse signature public ObjectiveStrategy(IntVar obj, OptimizationPolicy policy, Model model) instead");
         }
     }
 
     private static int[] getCoefs(OptimizationPolicy policy) {
-        switch (policy) {
-        case BOTTOM_UP:
-            return new int[]{1, 0};
-        case TOP_DOWN:
-            return new int[]{0, 1};
-        case DICHOTOMIC:
-            return new int[]{1, 1};
-        default:
-            throw new UnsupportedOperationException("unknown OptimizationPolicy " + policy);
+        switch(policy) {
+            case BOTTOM_UP:
+                return new int[] { 1, 0 };
+            case TOP_DOWN:
+                return new int[] { 0, 1 };
+            case DICHOTOMIC:
+                return new int[] { 1, 1 };
+            default:
+                throw new UnsupportedOperationException("unknown OptimizationPolicy " + policy);
         }
     }
 
     private DecisionOperator<IntVar> getOperator(OptimizationPolicy optPolicy, ResolutionPolicy resoPolicy) {
-        switch (optPolicy) {
-        case BOTTOM_UP:
-            return decUB;
-        case TOP_DOWN:
-            return incLB;
-        case DICHOTOMIC:
-            switch (resoPolicy) {
-            case MINIMIZE:
+        switch(optPolicy) {
+            case BOTTOM_UP:
                 return decUB;
-            case MAXIMIZE:
+            case TOP_DOWN:
                 return incLB;
+            case DICHOTOMIC:
+                switch(resoPolicy) {
+                    case MINIMIZE:
+                        return decUB;
+                    case MAXIMIZE:
+                        return incLB;
+                    default:
+                        throw new UnsupportedOperationException("ObjectiveStrategy is not for " + resoPolicy + " ResolutionPolicy");
+                }
             default:
-                throw new UnsupportedOperationException("ObjectiveStrategy is not for "+resoPolicy+" ResolutionPolicy");
-            }
-        default:
-            throw new UnsupportedOperationException("unknown OptimizationPolicy " + optPolicy);
+                throw new UnsupportedOperationException("unknown OptimizationPolicy " + optPolicy);
         }
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     public boolean init() {
-        decOperator = getOperator(optPolicy, model.getSolver().getObjectiveManager().getPolicy());
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<IntVar> getDecision() {
-        if (model.getSolver().getSolutionCount() == 0
-                || (nbSols == model.getSolver().getSolutionCount() && optPolicy == DICHOTOMIC)) {
-            return null;
-        }
-        if (obj.isInstantiated()) {
-            return null;
-        }
-        if (firstCall) {
-            firstCall = false;
-            globalLB = obj.getLB();
-            globalUB = obj.getUB();
-        }
-        nbSols = model.getSolver().getSolutionCount();
-        globalLB = Math.max(globalLB, obj.getLB());//check
-        globalUB = Math.min(globalUB, obj.getUB());//check
-        //        ObjectiveManager man = model.getResolver().getObjectiveManager();
-        //        man.updateLB(globalLB);
-        //        man.updateUB(globalUB);
-        if (globalLB > globalUB) {
-            return null;
-        }
-
-        if(model.getSettings().warnUser()){
-            model.getSolver().getErr().print("- objective in [" + globalLB + ", " + globalUB + "]\n");
-        }
-        int target;
-        target = (globalLB * coefLB + globalUB * coefUB) / (coefLB + coefUB);
-        IntDecision dec = model.getSolver().getDecisionPath().makeIntDecision(obj, decOperator, target);
-        if(model.getSettings().warnUser()){
-            model.getSolver().getErr().print("- trying " + obj + " " + (decOperator == decUB ? "<=" : ">=") + " " + target + "\n");
-        }
-        return dec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DecisionOperator<IntVar> decUB = new DecisionOperator<IntVar>() {
-        //FIXME can not serialize decision 
 
+        //FIXME can not serialize decision
         @Override
         public boolean apply(IntVar var, int value, ICause cause) throws ContradictionException {
-            return var.updateUpperBound(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(IntVar var, int value, ICause cause) throws ContradictionException {
-            globalLB = value + 1;
-            //            model.getResolver().getObjectiveManager().updateLB(globalLB);
-            return var.updateLowerBound(globalLB, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " objective split(" + coefLB + "," + coefUB + "), decreases the upper bound first";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<IntVar> opposite() {
-            return incLB;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     private DecisionOperator<IntVar> incLB = new DecisionOperator<IntVar>() {
-        //FIXME can not serialize decision 
+
+        //FIXME can not serialize decision
         @Override
         public boolean apply(IntVar var, int value, ICause cause) throws ContradictionException {
-            return var.updateLowerBound(value, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean unapply(IntVar var, int value, ICause cause) throws ContradictionException {
-            globalUB = value - 1;
-            //            model.getResolver().getObjectiveManager().updateUB(globalUB);
-            return var.updateUpperBound(globalUB, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return " objective split(" + coefLB + "," + coefUB + "), increases the lower bound first";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public DecisionOperator<IntVar> opposite() {
-            return decUB;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import gnu.trove.set.hash.TIntHashSet;
 import org.chocosolver.util.objects.setDataStructures.ISet;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetType;
-
 import java.util.Arrays;
 
 /**
@@ -23,115 +22,85 @@ import java.util.Arrays;
  */
 public class Set_FixedArray implements ISet {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    protected final int size;
 
-	protected final int size;
-	protected final int[] values;
-	protected ISetIterator iter = newIterator();
+    protected final int[] values;
 
-	//***********************************************************************************
-	// CONSTRUCTOR
-	//***********************************************************************************
+    protected ISetIterator iter = newIterator();
 
-	/**
-	 * Creates an empty array of integers
-	 */
-	public Set_FixedArray(int[] vls){
-		values = new TIntHashSet(vls).toArray();
-		Arrays.sort(values);
-		size = values.length;
-	}
+    //***********************************************************************************
+    // CONSTRUCTOR
+    //***********************************************************************************
+    /**
+     * Creates an empty array of integers
+     */
+    public Set_FixedArray(int[] vls) {
+        values = new TIntHashSet(vls).toArray();
+        Arrays.sort(values);
+        size = values.length;
+    }
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    @Override
+    public boolean add(int element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean add(int element) {
-		if(contains(element))return false;
-		throw new UnsupportedOperationException("Cannot add element to Set_FixedArray");
-	}
+    @Override
+    public boolean remove(int element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean remove(int element) {
-		if(!contains(element))return false;
-		throw new UnsupportedOperationException("Cannot remove element from Set_FixedArray");
-	}
+    @Override
+    public boolean contains(int element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean contains(int element) {
-		return Arrays.binarySearch(values,element) >= 0;
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return size;
-	}
+    @Override
+    public void clear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void clear() {
-		if(size>0){
-			throw new UnsupportedOperationException("Cannot clear Set_FixedArray");
-		}
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		StringBuilder st = new StringBuilder("{");
-                ISetIterator iter = newIterator();
-                while (iter.hasNext()) {
-			st.append(iter.nextInt()).append(", ");
-		}
-		st.append("}");
-		return st.toString().replace(", }","}");
-	}
+    @Override
+    public SetType getSetType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public SetType getSetType(){
-		return SetType.FIXED_ARRAY;
-	}
+    @Override
+    public int min() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int min() {
-		if(isEmpty()) throw new IllegalStateException("cannot find minimum of an empty set");
-		return values[0];
-	}
+    @Override
+    public int max() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int max() {
-		if(isEmpty()) throw new IllegalStateException("cannot find maximum of an empty set");
-		return values[size-1];
-	}
+    //***********************************************************************************
+    // ITERATOR
+    //***********************************************************************************
+    @Override
+    public ISetIterator iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//***********************************************************************************
-	// ITERATOR
-	//***********************************************************************************
-
-	@Override
-	public ISetIterator iterator(){
-		iter.reset();
-		return iter;
-	}
-
-	@Override
-	public ISetIterator newIterator(){
-		return new ISetIterator() {
-			private int idx;
-			@Override
-			public void reset() {
-				idx = 0;
-			}
-			@Override
-			public boolean hasNext() {
-				return idx < size;
-			}
-			@Override
-			public int nextInt() {
-				idx ++;
-				return values[idx-1];
-			}
-		};
-	}
+    @Override
+    public ISetIterator newIterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

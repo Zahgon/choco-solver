@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,7 +21,6 @@ import org.chocosolver.solver.variables.view.IView;
 import org.chocosolver.util.iterators.EvtScheduler;
 
 /**
- *
  * To developers: any constructor of variable must pass in parameter
  * the back-end ISolver, that is, in decreasing order:
  * - the model portfolio,
@@ -210,10 +209,8 @@ public interface Variable extends Identity, Comparable<Variable> {
      *
      * @param propagator the propagator to remove
      * @param idxInProp  index of the variable in the propagator
-     *
      */
     void unlink(Propagator propagator, int idxInProp);
-
 
     /**
      * If <code>this</code> has changed, then notify all of its observers.<br/>
@@ -240,13 +237,13 @@ public interface Variable extends Identity, Comparable<Variable> {
      */
     int getNbViews();
 
-	/**
-	 * Get the view at position <i>p</i> in this variable views.
+    /**
+     * Get the view at position <i>p</i> in this variable views.
      * The array is filled from position 0 to position {@link #getNbViews()} excluded.
      * @param p position of the view to return
-	 * @return view observing this variable, at position <i>p</i>
-	 */
-	IView getView(int p);
+     * @return view observing this variable, at position <i>p</i>
+     */
+    IView getView(int p);
 
     /**
      * Notify monitors of observed variable modifications
@@ -271,11 +268,8 @@ public interface Variable extends Identity, Comparable<Variable> {
      */
     Model getModel();
 
-    /**
-     * @return the backtracking environment used for this variable
-     */
-    default IEnvironment getEnvironment(){
-        return getModel().getEnvironment();
+    default IEnvironment getEnvironment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

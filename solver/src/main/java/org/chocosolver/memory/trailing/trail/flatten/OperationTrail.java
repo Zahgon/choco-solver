@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,12 +29,10 @@ public class OperationTrail implements IOperationTrail {
      */
     private IOperation[] valueStack;
 
-
     /**
      * Points the level of the last entry.
      */
     private int currentLevel;
-
 
     /**
      * A stack of pointers (for each start of a world).
@@ -55,51 +53,20 @@ public class OperationTrail implements IOperationTrail {
         this.loadfactor = loadfactor;
     }
 
-
-    /**
-     * Moving up to the next world.
-     *
-     * @param worldIndex current world index
-     */
     public void worldPush(int worldIndex) {
-        worldStartLevels[worldIndex] = currentLevel;
-        if (worldIndex == worldStartLevels.length - 1) {
-            resizeWorldCapacity((int) (worldStartLevels.length * loadfactor));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Moving down to the previous world.
-     *
-     * @param worldIndex current world index
-     */
     public void worldPop(int worldIndex) {
-        final int wsl = worldStartLevels[worldIndex];
-        while (currentLevel > wsl) {
-            valueStack[--currentLevel].undo();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Comits a world: merging it with the previous one.
-     */
     public void worldCommit(int worldIndex) {
-        final int wsl = worldStartLevels[worldIndex];
-        while (currentLevel > wsl) {
-            valueStack[--currentLevel] = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reacts when a StoredInt is modified: push the former value & timestamp
-     * on the stacks.
-     */
     public void savePreviousState(IOperation oldValue) {
-        valueStack[currentLevel++] = oldValue;
-        if (currentLevel == valueStack.length) {
-            resizeUpdateCapacity();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void resizeUpdateCapacity() {

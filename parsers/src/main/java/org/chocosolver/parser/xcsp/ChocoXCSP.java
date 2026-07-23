@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,13 +16,6 @@ package org.chocosolver.parser.xcsp;
 public class ChocoXCSP {
 
     public static void main(String[] args) throws Exception {
-        XCSP xscp = new XCSP();
-        xscp.addListener(new BaseXCSPListener(xscp));
-        if(xscp.setUp(args)) {
-            xscp.createSolver();
-            xscp.buildModel();
-            xscp.configureSearch();
-            xscp.solve();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.solver.expression.discrete.arithmetic;
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.VariableUtils;
-
 import java.util.Map;
 
 /**
@@ -59,53 +58,35 @@ public class UnArExpression implements ArExpression {
 
     @Override
     public Model getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Operator getOp() {
-        return op;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNoChild() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ArExpression[] getExpressionChild() {
-        return new ArExpression[]{e};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar intVar() {
-        if (me == null) {
-            IntVar v = e.intVar();
-            switch (op){
-                case NEG:
-                    me = model.intMinusView(v);
-                    break;
-                case ABS:
-                    me = model.intAbsView(v);
-                    break;
-                case SQR:
-                    int[] bounds = VariableUtils.boundsForMultiplication(v, v);
-                    me = model.intVar(model.generateName("sqr_exp_"), bounds[0], bounds[1]);
-                    model.times(v, v, me).post();
-                    break;
-                default:
-                    throw new UnsupportedOperationException("Unary arithmetic expressions does not support "+op.name());
-            }
-        }
-        return me;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int ieval(int[] values, Map<IntVar, Integer> map) {
-        return op.eval(e.ieval(values, map));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return op.name() + "(" + e.toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

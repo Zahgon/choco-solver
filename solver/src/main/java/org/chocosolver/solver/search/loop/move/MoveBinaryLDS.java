@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -32,6 +32,7 @@ public class MoveBinaryLDS extends MoveBinaryDFS {
      * current discrepancy, maintained incrementally
      */
     protected IStateInt dis;
+
     /**
      * max discrepancy allowed
      */
@@ -52,41 +53,16 @@ public class MoveBinaryLDS extends MoveBinaryDFS {
 
     @Override
     public boolean init() {
-        dis.set(0);
-        return super.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean repair(Solver solver) {
-        solver.getMeasures().incBackTrackCount();
-        solver.getEnvironment().worldPop();
-        boolean repaired = rewind(solver);
-        // increase the discrepancy max, if allowed, when the root node is reached
-        Decision head = solver.getDecisionPath().getLastDecision();
-        if (head.getPosition() == topDecisionPosition && dis.get() < DIS) {
-            dis.add(1);
-            solver.restart();
-            repaired = true;
-        }
-        return repaired;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean rewind(Solver solver) {
-        boolean repaired = false;
-        DecisionPath path = solver.getDecisionPath();
-        Decision head = path.getLastDecision();
-        while (!repaired && head.getPosition() != topDecisionPosition) {
-            solver.setJumpTo(solver.getJumpTo()-1);
-            if (dis.get() > 0 && solver.getJumpTo() <= 0 && head.hasNext()) {
-                solver.getEnvironment().worldPush();
-                repaired = true;
-                dis.add(-1);
-            } else {
-                prevDecision(solver);
-            }
-            head = solver.getDecisionPath().getLastDecision();
-        }
-        return repaired;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

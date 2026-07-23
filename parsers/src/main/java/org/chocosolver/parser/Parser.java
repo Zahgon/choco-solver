@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,15 +29,11 @@ public class Parser {
     @Argument(required = true, metaVar = "file", usage = "File to parse.")
     private String instance;
 
-    @Option(name = "-pa", aliases = {"--parser"}, usage = "Parser to use:\n" +
-            "0: automatic -- based on file name extension (compression is allowed), " +
-            "1: FlatZinc (.fzn)," +
-            "2: XCSP3 (.xml)," +
-            "3: MPS (.mps)")
+    @Option(name = "-pa", aliases = { "--parser" }, usage = "Parser to use:\n" + "0: automatic -- based on file name extension (compression is allowed), " + "1: FlatZinc (.fzn)," + "2: XCSP3 (.xml)," + "3: MPS (.mps)")
     private int pa = 0;
 
     public static void main(String[] args) throws Exception {
-        new Parser().main0(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +47,7 @@ public class Parser {
             cmdparser.parseArgument(args);
         } catch (CmdLineException e) {
             // ignored exception here
-            if(instance == null) {
+            if (instance == null) {
                 System.err.println(e.getMessage());
                 System.err.println("Parser [options...] file");
                 cmdparser.printUsage(System.err);
@@ -76,7 +72,7 @@ public class Parser {
                     break;
                 }
             }
-            switch (pa) {
+            switch(pa) {
                 case 0:
                     System.err.println("Unknown file type.");
                     System.err.println("Expected file extensions: *.fzn, *.xml, *.mps");

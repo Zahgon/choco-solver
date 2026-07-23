@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -34,19 +34,20 @@ public class NogoodStealer {
      * A singleton that steals nothing
      */
     public static final NogoodStealer NONE = new NogoodStealer() {
+
         @Override
         public void add(Model model) {
-            // void
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public synchronized void nogoodStealing(Model model, NogoodFromRestarts caller) {
-            // void
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <V extends Variable> V getById(V var, Model model) {
-            return var;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -68,16 +69,11 @@ public class NogoodStealer {
      */
     public NogoodStealer() {
         this.models = new ArrayList<>();
-        this.id2pos = new TIntIntHashMap(10,.5f,-1,-1);
+        this.id2pos = new TIntIntHashMap(10, .5f, -1, -1);
     }
 
-    /**
-     * Add a model to steal nogood from (based on decision path)
-     * @param model
-     */
     public void add(Model model) {
-        assert valid(model): "Cannot share nogoods between non equivalent models";
-        this.models.add(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean valid(Model model) {
@@ -86,10 +82,7 @@ public class NogoodStealer {
             Variable[] vars1 = model.getVars();
             if (vars0.length == vars1.length) {
                 for (int i = 0; i < vars0.length; i++) {
-                    if (vars0[i].getId() != vars1[i].getId()
-                        || !vars0[i].getName().equals(vars1[i].getName())
-                        || vars0[i].getNbProps() != vars1[i].getNbProps()
-                    ) {
+                    if (vars0[i].getId() != vars1[i].getId() || !vars0[i].getName().equals(vars1[i].getName()) || vars0[i].getNbProps() != vars1[i].getNbProps()) {
                         return false;
                     }
                 }
@@ -100,33 +93,12 @@ public class NogoodStealer {
         return true;
     }
 
-    /**
-     * Extract nogoods from decision paths of all models but <i>model</i>.
-     * @param model the model to skip
-     * @param caller nogoods extractor
-     */
     public synchronized void nogoodStealing(Model model, NogoodFromRestarts caller) {
-        for (Model m : models) {
-            if (m != model) {
-                caller.extractNogoodFromPath(m.getSolver().getDecisionPath());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param <V> type of variable to find
-     * @param var variable to look for (based on its ID)
-     * @param model prop
-     * @return the variable equivalent to <i>var</i> to declared in <i>png</i>
-     * (ie, from another model)
-     */
     public <V extends Variable> V getById(V var, Model model) {
-        int p = id2pos.get(var.getId());
-        if(p == -1){
-            p = binarySearch(model, var.getId());
-        }
-        //noinspection unchecked
-        return (V) model.getVar(p);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +107,6 @@ public class NogoodStealer {
     private static <T> int binarySearch(Model model, int key) {
         int low = 0;
         int high = model.getNbVars();
-
         while (low <= high) {
             int mid = (low + high) >>> 1;
             Variable midVal = model.getVar(mid);
@@ -145,10 +116,11 @@ public class NogoodStealer {
             } else if (cmp > 0) {
                 high = mid - 1;
             } else {
-                return mid; // key found
+                // key found
+                return mid;
             }
         }
-        return -(low + 1);  // key not found.
+        // key not found.
+        return -(low + 1);
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -37,14 +36,13 @@ public class PropIntBoundedMemberSet extends Propagator<Variable> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private IntVar iv;
+
     private SetVar set;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Propagator for Member constraint
      * val(intVar) is in setVar
@@ -53,7 +51,7 @@ public class PropIntBoundedMemberSet extends Propagator<Variable> {
      * @param intVar an integer variable
      */
     public PropIntBoundedMemberSet(SetVar setVar, IntVar intVar) {
-        super(new Variable[]{setVar, intVar}, PropagatorPriority.BINARY, false);
+        super(new Variable[] { setVar, intVar }, PropagatorPriority.BINARY, false);
         assert !intVar.hasEnumeratedDomain();
         this.set = (SetVar) vars[0];
         this.iv = (IntVar) vars[1];
@@ -62,70 +60,18 @@ public class PropIntBoundedMemberSet extends Propagator<Variable> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vIdx == 0) {
-            return SetEventType.REMOVE_FROM_ENVELOPE.getMask();
-        } else {
-            return IntEventType.boundAndInst();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-		if (iv.isInstantiated()) {
-			set.force(iv.getValue(), this);
-			setPassive();
-		}else {
-			ISet ub = set.getUB();
-			if (ub.size() == 0) {
-				fails();
-			} else {
-				if(ub.contains(iv.getLB()) && ub.contains(iv.getUB())){
-					return;
-				}
-				iv.updateBounds(ub.min(), ub.max(), this);
-				if (iv.isInstantiated()) {
-					set.force(iv.getValue(), this);
-					setPassive();
-				}
-			}
-		}
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (iv.isInstantiated()) {
-            if (!set.getUB().contains(iv.getValue())) {
-                return ESat.FALSE;
-            } else {
-                if (set.getLB().contains(iv.getValue())) {
-                    return ESat.TRUE;
-                } else {
-                    return ESat.UNDEFINED;
-                }
-            }
-        } else {
-            int lb = iv.getLB();
-            int ub = iv.getUB();
-            boolean all = true;
-            for (int i = lb; i <= ub; i++) {
-                if (!set.getLB().contains(i)) {
-                    all = false;
-                    break;
-                }
-            }
-            if (all) {
-                return ESat.TRUE;
-            }
-            for (int i = lb; i <= ub; i++) {
-                if (set.getUB().contains(i)) {
-                    return ESat.UNDEFINED;
-                }
-            }
-            return ESat.FALSE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

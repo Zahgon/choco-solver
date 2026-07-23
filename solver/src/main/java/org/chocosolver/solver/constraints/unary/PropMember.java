@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -44,64 +44,36 @@ public class PropMember extends Propagator<IntVar> {
      * @param range  list of possible values
      */
     public PropMember(IntVar var, IntIterableRangeSet range) {
-        super(new IntVar[]{var}, PropagatorPriority.UNARY, false);
+        super(new IntVar[] { var }, PropagatorPriority.UNARY, false);
         this.range = range.duplicate();
     }
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if(enforce(vars[0], range, this)){
-            setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean enforce(IntVar var, IntIterableRangeSet fset, Propagator<IntVar> prop) throws ContradictionException {
-        return var.removeAllValuesBut(fset, prop)
-                && (var.hasEnumeratedDomain() || IntIterableSetUtils.includedIn(var, fset));
+        return var.removeAllValuesBut(fset, prop) && (var.hasEnumeratedDomain() || IntIterableSetUtils.includedIn(var, fset));
     }
 
     @Override
     public ESat isEntailed() {
-        if(IntIterableSetUtils.includedIn(vars[0], range)){
-            return ESat.TRUE;
-        }else if(IntIterableSetUtils.intersect(vars[0], range)){
-            return ESat.UNDEFINED;
-        }
-        return ESat.FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @implSpec
-     * <p>
-     *     Consider that v1 has been modified by propagation of this.
-     *     Before the propagation, the domains were like:
-     * <pre>
-     *         (v1 &isin; D1)
-     *     </pre>
-     * Then this propagates v1 &isin; S, then:
-     * <pre>
-     *         (v1 &isin; D1) &rarr; v1 &isin; S
-     *     </pre>
-     * Converting to DNF:
-     * <pre>
-     *         (v1 &isin; (U \ D1) &cup; S)
-     *     </pre>
-     * </p>
-     */
     @Override
-    public void explain(ExplanationForSignedClause explanation,
-                        ValueSortedMap<IntVar> front,
-                        Implications ig, int p) {
-        explanation.addLiteral(vars[0], explanation.getFreeSet().copyFrom(range), true);
+    public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return vars[0].getName() + " \u2208 " + range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -18,49 +18,45 @@ import org.chocosolver.util.iterators.EvtScheduler;
  */
 public class SetEvtScheduler implements EvtScheduler<SetEventType> {
 
-    private final int[] DIS = new int[]{
-            0, 1, 2, 3, -1, // ADD_TO_KER
-            1, 3, -1, // REM_FROM_ENV
-            0, 3, -1, // ADD_TO_KER and REM_FROM_ENV
-    };
+    private final int[] DIS = new int[] { // ADD_TO_KER
+    0, // ADD_TO_KER
+    1, // ADD_TO_KER
+    2, // ADD_TO_KER
+    3, // ADD_TO_KER
+    -1, // REM_FROM_ENV
+    1, // REM_FROM_ENV
+    3, // REM_FROM_ENV
+    -1, // ADD_TO_KER and REM_FROM_ENV
+    0, // ADD_TO_KER and REM_FROM_ENV
+    3, // ADD_TO_KER and REM_FROM_ENV
+    -1 };
+
     private int i = 0;
-    private static final int[] IDX = new int[]{-1, 0, 5, 8};
+
+    private static final int[] IDX = new int[] { -1, 0, 5, 8 };
 
     @Override
     public void init(int mask) {
-        assert mask > 0 && mask < 4;
-        i = IDX[mask];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int select(int mask) {
-        switch (mask) {
-            case 1: // instantiate
-                return 0;
-            case 2: // lb or more
-                return 1;
-            case 3:
-            case 255: // all
-                return 2;
-            case 0:
-                return 3;
-            default:
-                throw new UnsupportedOperationException("Unknown case");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNext() {
-        return DIS[i] > -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int next() {
-        return DIS[i++];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

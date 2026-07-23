@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,13 +16,14 @@ import org.chocosolver.solver.Solver;
  * Project: choco.
  */
 public class LearnNothing implements Learn {
+
     @Override
     public boolean record(Solver solver) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forget(Solver solver) {
-        // nothing to do by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.util.objects;
 
 import gnu.trove.map.hash.TObjectIntHashMap;
-
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
@@ -32,10 +31,12 @@ public class ValueSortedMap<E> {
      * Default value for no entry
      */
     private static final int NO_ENTRY = -1;
+
     /**
      * Set : values -> E
      */
     TObjectIntHashMap<E> map;
+
     /**
      * Ordered set : values -> E
      */
@@ -52,131 +53,47 @@ public class ValueSortedMap<E> {
         this.rmap = new TreeMap<>();
     }
 
-    /**
-     * Remove all entries from this map.
-     */
     public void clear() {
-        map.clear();
-        rmap.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Insert a key <i>k</i> with the value <i>v</i> in this.
-     * If the key already exists, it is replaced.
-     * @param k the key
-     * @param v the value
-     */
     public void put(E k, int v) {
-        if(map.containsKey(k)){
-            replace(k, v);
-        }else {
-            map.put(k, v);
-            rmap.put(v, k);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces the value attached with key <i>k</i> with <i>v</i>.
-     * @param k the key
-     * @param v the value
-     */
     public void replace(E k, int v) {
-        int cValue = map.get(k);
-        assert cValue != NO_ENTRY;
-        int amount = v - cValue;
-        if(amount != 0) {
-            map.adjustValue(k, amount);
-            rmap.remove(cValue);
-            rmap.put(v, k);
-        }
-        assert rmap.get(map.get(k)) == k;
-        assert map.get(rmap.get(v)) == v;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param k a key
-     * @return value attached to the key <i>k</i>, or {@link #NO_ENTRY} otherwise.
-     */
     public int getValue(E k) {
-        return map.get(k);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param k a key
-     * @param defaultValue  value to return if <i>k</i> is not known.
-     * @return value attached to the key <i>k</i>, or <i>defaultValue</i> otherwise.
-     */
     public int getValueOrDefault(E k, int defaultValue) {
-        int value = map.get(k);
-        if (value == NO_ENTRY) {
-            return defaultValue;
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * return the largest value stored in this
-     * @return the largest value stored in this
-     */
     public int getLastValue() {
-//        return rmap.lastValue();
-        return rmap.lastKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * return the lowest value stored in this
-     * @return the lowest value stored in this
-     */
-    public int getLowerValue(int value){
-        Integer low = rmap.lowerKey(value);
-        if(low == null){
-            low = -1;
-        }
-        return low;
+    public int getLowerValue(int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    /**
-     * return and remove the largest value stored in this
-     * @return  the largest value stored in this
-     */
+
     public int pollLastValue() {
-        Map.Entry<Integer, E> last = rmap.pollLastEntry();
-        map.remove(last.getValue());
-        return last.getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove the key <k>k</k> and its value from this
-     * @param k a key
-     */
-    public void remove(E k){
-        rmap.remove(map.remove(k));
+    public void remove(E k) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove any key and its value that matches the predicate <i>filter</i>
-     * @param filter predicate that satisfies (key,value) to remove
-     */
     public boolean removeIf(Predicate<? super E> filter) {
-        Objects.requireNonNull(filter);
-        boolean removed = false;
-        final Iterator<E> each = map.keySet().iterator();
-        while (each.hasNext()) {
-            E e = each.next();
-            if (filter.test(e)) {
-                int value = map.get(e);
-                each.remove();
-                rmap.remove(value);
-                removed = true;
-            }
-        }
-        return removed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return <i>true</i> if this is empty
-     */
     public boolean isEmpty() {
-        return map.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

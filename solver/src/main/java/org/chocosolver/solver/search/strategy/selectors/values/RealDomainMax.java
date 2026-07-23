@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,8 +22,6 @@ public class RealDomainMax implements RealValueSelector {
 
     @Override
     public double selectValue(RealVar var) {
-        double upp = var.getUB();
-        if (upp == Double.POSITIVE_INFINITY) upp = Double.MAX_VALUE;
-        return upp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

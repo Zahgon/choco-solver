@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,24 +20,15 @@ import org.chocosolver.solver.variables.Variable;
  * @author Charles Prud'homme
  * @since 2 juil. 2010
  */
-public class Occurrence<V extends Variable> implements VariableSelector<V>,VariableEvaluator<V> {
+public class Occurrence<V extends Variable> implements VariableSelector<V>, VariableEvaluator<V> {
 
     @Override
     public V getVariable(V[] variables) {
-        int large_idx = -1;
-        int large_nb_cstrs = Integer.MIN_VALUE;
-        for (int idx = 0; idx < variables.length; idx++) {
-            int nb_cstrs = variables[idx].getNbProps();
-            if (!variables[idx].isInstantiated() && nb_cstrs > large_nb_cstrs) {
-                large_nb_cstrs = nb_cstrs;
-                large_idx = idx;
-            }
-        }
-        return large_idx > -1 ? variables[large_idx] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double evaluate(V variable) {
-        return -(variable.getNbProps());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

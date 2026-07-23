@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -33,7 +33,7 @@ public class PropMaxBC extends Propagator<IntVar> {
     private IntVar BST, v1, v2;
 
     public PropMaxBC(IntVar X, IntVar Y, IntVar Z) {
-        super(new IntVar[]{X, Y, Z}, PropagatorPriority.TERNARY, false);
+        super(new IntVar[] { X, Y, Z }, PropagatorPriority.TERNARY, false);
         this.BST = vars[0];
         this.v1 = vars[1];
         this.v2 = vars[2];
@@ -41,54 +41,21 @@ public class PropMaxBC extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        boolean change;
-        do {
-            change = vars[0].updateLowerBound(Math.max(vars[1].getLB(), vars[2].getLB()), this);
-            change |= vars[0].updateUpperBound(Math.max(vars[1].getUB(), vars[2].getUB()), this);
-            change |= vars[1].updateUpperBound(vars[0].getUB(), this);
-            change |= vars[2].updateUpperBound(vars[0].getUB(), this);
-            if (vars[2].getUB() < vars[0].getLB()) {
-                change |= vars[1].updateLowerBound(vars[0].getLB(), this);
-            }
-            if (vars[1].getUB() < vars[0].getLB()) {
-                change |= vars[2].updateLowerBound(vars[0].getLB(), this);
-            }
-        } while (change);
-        if(vars[0].isInstantiated()){
-            int bst = vars[0].getValue();
-            if(vars[1].isInstantiatedTo(bst) || vars[2].isInstantiatedTo(bst)){
-                setPassive();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        int ub = vars[0].getUB();
-        if (vars[1].getLB() > ub || vars[2].getLB() > ub) {
-            return ESat.FALSE;
-        }
-        if (Math.max(vars[1].getUB(), vars[2].getUB()) < vars[0].getLB()) {
-            return ESat.FALSE;
-        }
-        if (vars[1].getUB() > ub || vars[2].getUB() > ub) {
-            return ESat.UNDEFINED;
-        }
-        if (vars[0].isInstantiated()
-                && (vars[1].isInstantiatedTo(ub) || vars[2].isInstantiatedTo(ub))) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return BST.toString() + ".MAX(" + v1.toString() + "," + v2.toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

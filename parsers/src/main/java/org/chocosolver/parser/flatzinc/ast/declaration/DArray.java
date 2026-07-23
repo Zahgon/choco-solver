@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,6 +22,7 @@ import java.util.List;
 public final class DArray extends Declaration {
 
     final List<Declaration> indices;
+
     final Declaration what;
 
     public DArray(List<Declaration> indices, Declaration what) {
@@ -31,19 +32,19 @@ public final class DArray extends Declaration {
     }
 
     public int getDimension() {
-        return indices.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Declaration getIndex(int i) {
-        return indices.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Declaration getWhat() {
-        return what;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "array [" + indices.toString() + "] of " + what.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.parser.flatzinc.ast.expression;
-
 
 import java.util.List;
 
@@ -23,6 +22,7 @@ import java.util.List;
 public final class EAnnotation extends Expression {
 
     public final EIdentifier id;
+
     public final List<Expression> exps;
 
     public EAnnotation(EIdentifier id, List<Expression> exps) {
@@ -33,14 +33,6 @@ public final class EAnnotation extends Expression {
 
     @Override
     public String toString() {
-        StringBuilder st = new StringBuilder(id.value);
-        if (exps != null && !exps.isEmpty()) {
-            st.append('(').append(exps.get(0).toString());
-            for (int i = 1; i < exps.size(); i++) {
-                st.append(',').append(exps.get(i).toString());
-            }
-            st.append(')');
-        }
-        return st.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

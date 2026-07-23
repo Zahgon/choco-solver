@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,17 +10,14 @@
 package org.chocosolver.solver.constraints.real;
 
 import gnu.trove.map.hash.TIntIntHashMap;
-
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.constraints.Constraint;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import static org.chocosolver.solver.constraints.ConstraintsName.REALCONSTRAINT;
 
 /**
@@ -32,12 +29,12 @@ import static org.chocosolver.solver.constraints.ConstraintsName.REALCONSTRAINT;
 public class RealConstraint extends Constraint {
 
     private static final Pattern p0 = Pattern.compile("\\{\\d*\\}");
+
     private static final Pattern p1 = Pattern.compile("\\{_");
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Make a new RealConstraint defined as a set of RealPropagators
      *
@@ -73,7 +70,6 @@ public class RealConstraint extends Constraint {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     /**
      * Creates a RealPropagator to propagate one or more continuous functions, separated with
      * semi-colon ";" Each function is set to a single propagator. <br/> A function is a string
@@ -113,9 +109,7 @@ public class RealConstraint extends Constraint {
             }
             // update the function
             for (int k : sidx.keys()) {
-                fct = fct.replaceAll(
-                        "\\{" + k + "\\}",
-                        "{_" + sidx.get(k) + "}");
+                fct = fct.replaceAll("\\{" + k + "\\}", "{_" + sidx.get(k) + "}");
             }
             fct = p1.matcher(fct).replaceAll("{");
             props[i] = new RealPropagator(fct, vars.toArray(new Variable[0]));
@@ -125,31 +119,7 @@ public class RealConstraint extends Constraint {
         return props;
     }
 
-    /**
-     * Reifies the constraint with a boolean variable
-     * If the reified boolean variable already exists, an additional (equality) constraint is automatically posted.
-     *
-     * @param bool the variable to reify with
-     */
     public void reifyWith(BoolVar bool) {
-        Model s = propagators[0].getModel();
-        getOpposite();
-        if (boolReif == null) {
-            this.post();
-            boolReif = bool;
-            if(propagators.length == 1) {
-                ((RealPropagator) propagators[0]).reify(bool);
-            }else {
-                BoolVar[] bvars = bool.getModel().boolVarArray(propagators.length);
-                for (int i = 0; i < propagators.length; i++) {
-                    ((RealPropagator) propagators[i]).reify(bvars[i]);
-                }
-                bool.getModel().addClausesBoolAndArrayEqVar(bvars, bool);
-            }
-        } else if (bool != boolReif) {
-            s.arithm(bool, "=", boolReif).post();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

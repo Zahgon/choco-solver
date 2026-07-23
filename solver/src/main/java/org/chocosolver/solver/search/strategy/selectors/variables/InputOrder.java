@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,26 +23,20 @@ import org.chocosolver.solver.variables.Variable;
  */
 public class InputOrder<V extends Variable> implements VariableSelector<V> {
 
-    private IStateInt lastIdx; // index of the last non-instantiated variable
+    // index of the last non-instantiated variable
+    private IStateInt lastIdx;
 
-	/**
+    /**
      * <b>Input order</b> variable selector.
      * It chooses variables in order they appears (instantiated variables are ignored).
      * @param model reference to the model (does not define the variable scope)
      */
-    public InputOrder(Model model){
+    public InputOrder(Model model) {
         lastIdx = model.getEnvironment().makeInt(0);
     }
 
     @Override
     public V getVariable(V[] variables) {
-        for (int idx = lastIdx.get(); idx < variables.length; idx++) {
-            if (!variables[idx].isInstantiated()) {
-                lastIdx.set(idx);
-                return variables[idx];
-            }
-        }
-        lastIdx.set(variables.length);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

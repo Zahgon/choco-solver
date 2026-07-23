@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,8 +17,20 @@ package org.chocosolver.solver.constraints;
  */
 public enum PropagatorPriority {
 
-    UNARY(1), BINARY(2), TERNARY(3), LINEAR(4), QUADRATIC(5), CUBIC(6), VERY_SLOW(7);// 8 = PROPAGATE;
-
+    // 8 = PROPAGATE;
+    UNARY(1),
+    // 8 = PROPAGATE;
+    BINARY(2),
+    // 8 = PROPAGATE;
+    TERNARY(3),
+    // 8 = PROPAGATE;
+    LINEAR(4),
+    // 8 = PROPAGATE;
+    QUADRATIC(5),
+    // 8 = PROPAGATE;
+    CUBIC(6),
+    // 8 = PROPAGATE;
+    VERY_SLOW(7);
 
     public final int priority;
 
@@ -27,25 +39,6 @@ public enum PropagatorPriority {
     }
 
     public static PropagatorPriority get(int prio) {
-        switch (prio) {
-            case 1:
-                return UNARY;
-            case 2:
-                return BINARY;
-            case 3:
-                return TERNARY;
-            case 4:
-                return LINEAR;
-            case 5:
-                return QUADRATIC;
-            case 6:
-                return CUBIC;
-            case 7:
-                return VERY_SLOW;
-            default:
-                return VERY_SLOW;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

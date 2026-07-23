@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,14 +26,17 @@ public class SequenceNeighborhood implements INeighbor {
      * neighbor currently selected
      */
     int who;
+
     /**
      * number of neighbors declared
      */
     protected int count;
+
     /**
      * neighbors declared
      */
     protected INeighbor[] neighbors;
+
     /**
      * Number of time each neighbor succeed in finding a solution
      */
@@ -49,51 +52,35 @@ public class SequenceNeighborhood implements INeighbor {
 
     @Override
     public void recordSolution() {
-        counters[who]++;
-        for (int i = 0; i < count; i++) {
-            neighbors[i].recordSolution();
-        }
-        who = count - 1; // forces to start with the first neighbor
-//        System.out.printf("%s %s\n", "% REPARTITION", Arrays.toString(counters));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void loadFromSolution(Solution solution) {
-        for (int i = 0; i < count; i++) {
-            neighbors[i].loadFromSolution(solution);
-        }
-        who = count - 1; // forces to start with the first neighbor
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void fixSomeVariables() throws ContradictionException {
-        nextNeighbor();
-        if (who == count) who = 0;
-        neighbors[who].fixSomeVariables();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void restrictLess() {
-        neighbors[who].restrictLess();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSearchComplete() {
-        boolean isComplete = false;
-        for (int i = 0; i < count; i++) {
-            isComplete |= neighbors[i].isSearchComplete();
-        }
-        return isComplete;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void init() {
-        for (int i = 0; i < count; i++) {
-            neighbors[i].init();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void nextNeighbor(){
-        who++;
+    protected void nextNeighbor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

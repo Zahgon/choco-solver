@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.solver.search.strategy.decision.Decision;
 import org.chocosolver.solver.search.strategy.selectors.values.RealValueSelector;
 import org.chocosolver.solver.search.strategy.selectors.variables.VariableSelector;
 import org.chocosolver.solver.variables.RealVar;
-
 import java.util.Arrays;
 
 /**
@@ -31,14 +30,17 @@ public class RealStrategy extends AbstractStrategy<RealVar> {
      * How a variable is selected
      */
     private VariableSelector<RealVar> varselector;
+
     /**
      * How a value is selected
      */
     private RealValueSelector valueIterator;
+
     /**
      * Gap when refuting a decision
      */
     private final double epsilon;
+
     /**
      * Select left range first
      */
@@ -60,16 +62,14 @@ public class RealStrategy extends AbstractStrategy<RealVar> {
      * @param epsilon gap value for refutation
      * @param leftFirst select left range first
      */
-    public RealStrategy(RealVar[] scope, VariableSelector<RealVar> varselector,
-                        RealValueSelector valueIterator,
-                        double epsilon, boolean leftFirst) {
+    public RealStrategy(RealVar[] scope, VariableSelector<RealVar> varselector, RealValueSelector valueIterator, double epsilon, boolean leftFirst) {
         super(scope);
         this.varselector = varselector;
         this.valueIterator = valueIterator;
-        if(Double.isNaN(epsilon)){
+        if (Double.isNaN(epsilon)) {
             double min = Arrays.stream(scope).mapToDouble(RealVar::getPrecision).min().getAsDouble();
             this.epsilon = min / 10;
-        }else {
+        } else {
             this.epsilon = epsilon;
         }
         this.leftFirst = leftFirst;
@@ -77,22 +77,17 @@ public class RealStrategy extends AbstractStrategy<RealVar> {
 
     @Override
     public boolean init() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<RealVar> computeDecision(RealVar variable) {
-        if (variable == null || variable.isInstantiated()) {
-            return null;
-        }
-        double value = valueIterator.selectValue(variable);
-        return variable.getModel().getSolver().getDecisionPath().makeRealDecision(variable, value, epsilon, leftFirst);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     @Override
     public Decision getDecision() {
-        RealVar variable = varselector.getVariable(vars);
-        return computeDecision(variable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

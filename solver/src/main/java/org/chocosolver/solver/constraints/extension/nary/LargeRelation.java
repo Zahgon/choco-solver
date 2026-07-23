@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,9 +12,7 @@ package org.chocosolver.solver.constraints.extension.nary;
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.variables.IntVar;
 
-
-
-public abstract class LargeRelation  {
+public abstract class LargeRelation {
 
     /**
      * return true if tuple is feasible according
@@ -31,11 +29,7 @@ public abstract class LargeRelation  {
     public abstract boolean isConsistent(int[] tuple);
 
     protected boolean valid(int[] tuple, IntVar[] vars) {
-        for (int i = 0; i < tuple.length; i++) {
-            if (!vars[i].contains(tuple[i]))
-                return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,33 +21,30 @@ package org.chocosolver.solver.variables.events;
  */
 public enum SetEventType implements IEventType {
 
-	VOID(0),
-	ADD_TO_KER(1),
-	REMOVE_FROM_ENVELOPE(2);
+    VOID(0), ADD_TO_KER(1), REMOVE_FROM_ENVELOPE(2);
 
-	private final int mask;
+    private final int mask;
 
-	SetEventType(int mask) {
-		this.mask = mask;
-	}
+    SetEventType(int mask) {
+        this.mask = mask;
+    }
 
-	@Override
-	public int getMask() {
-		return mask;
-	}
+    @Override
+    public int getMask() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//******************************************************************************************************************
-	//******************************************************************************************************************
+    //******************************************************************************************************************
+    //******************************************************************************************************************
+    public static int all() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static int all() {
-		return ADD_TO_KER.mask+REMOVE_FROM_ENVELOPE.mask;
-	}
+    public static boolean isKerAddition(int mask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static boolean isKerAddition(int mask) {
-		return (mask & ADD_TO_KER.mask) != 0;
-	}
-
-	public static boolean isEnvRemoval(int mask) {
-		return (mask & REMOVE_FROM_ENVELOPE.mask) != 0;
-	}
+    public static boolean isEnvRemoval(int mask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

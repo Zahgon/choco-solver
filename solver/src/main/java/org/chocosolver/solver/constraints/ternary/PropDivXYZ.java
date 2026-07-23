@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -30,13 +30,12 @@ public class PropDivXYZ extends Propagator<IntVar> {
     // Abs views of respectively X, Y and Z
     private final IntVar absX, absY, absZ;
 
-
     public PropDivXYZ(IntVar x, IntVar y, IntVar z) {
         this(x, y, z, x.getModel().intAbsView(x), x.getModel().intAbsView(y), x.getModel().intAbsView(z));
     }
 
     private PropDivXYZ(IntVar x, IntVar y, IntVar z, IntVar ax, IntVar ay, IntVar az) {
-        super(new IntVar[]{x, y, z, ax, ay, az}, PropagatorPriority.TERNARY, false);
+        super(new IntVar[] { x, y, z, ax, ay, az }, PropagatorPriority.TERNARY, false);
         this.X = x;
         this.Y = y;
         this.Z = z;
@@ -45,174 +44,15 @@ public class PropDivXYZ extends Propagator<IntVar> {
         this.absZ = az;
     }
 
-    /**
-     * The main propagation method that filters according to the constraint defintion
-     *
-     * @param evtmask   is it the initial propagation or not?
-     * @throws ContradictionException if failure occurs
-     */
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        boolean hasChanged;
-        int mask;
-        do {
-            mask = 0;
-            mask += X.isInstantiated() ? 1 : 0;
-            mask += Y.isInstantiated() ? 2 : 0;
-            mask += Z.isInstantiated() ? 4 : 0;
-
-            hasChanged = Y.removeValue(0, this);
-            if (outInterval(Y, 0, 0)) return;
-
-            int vx, vy, vz;
-            switch (mask) {
-                case 0: // nothing instanciated
-                    hasChanged |= updateAbsX();
-                    hasChanged |= updateAbsY();
-                    hasChanged |= updateAbsZ();
-                    break;
-                case 1: // X is instanciated
-                    hasChanged |= updateAbsY();
-                    hasChanged |= updateAbsZ();
-                    if (X.isInstantiatedTo(0)) {
-                        // sY!=0 && sX=0 => sZ=0
-                        hasChanged |= Z.instantiateTo(0, this);
-                    }
-                    break;
-                case 2: // Y is instanciated
-                    hasChanged |= updateAbsX();
-                    hasChanged |= updateAbsZ();
-                    break;
-                case 3: // X and Y are instanciated
-                    vx = X.getValue();
-                    vy = Y.getValue();
-                    hasChanged |= updateAbsX();
-                    hasChanged |= updateAbsY();
-                    vz = vx / vy;//(int) Math.floor((double) (vx + ((vx * vy < 0 ? 1 : 0) * (vy - 1))) / (double) vy);
-                    if (inInterval(Z, vz, vz)) return; // entail
-                    break;
-                case 4: // Z is instanciated
-                    hasChanged |= updateAbsX();
-                    hasChanged |= updateAbsY();
-                    // sZ = 0 && sX!=0 => |x| < |y|
-                    if (Z.isInstantiatedTo(0) && !X.contains(0)) {
-                        hasChanged |= absX.updateUpperBound(absY.getUB() - 1, this);
-                    }
-                    break;
-                case 5: // X and Z are instanciated
-                    vx = X.getValue();
-                    vz = Z.getValue();
-                    hasChanged |= updateAbsX();
-                    hasChanged |= updateAbsZ();
-                    if (vz != 0 && vx == 0) {
-                        fails(); // TODO: could be more precise, for explanation purpose
-                    }
-                    hasChanged |= updateAbsY();
-                    break;
-                case 6: // Y and Z are instanciated
-                    vy = Y.getValue();
-                    vz = Z.getValue();
-                    hasChanged |= updateAbsY();
-                    hasChanged |= updateAbsZ();
-                    if (vz == 0) {
-                        if (inInterval(X, -Math.abs(vy) + 1, Math.abs(vy) - 1)) return;
-                    } else { // Y*Z > 0  ou < 0
-                        hasChanged |= updateAbsX();
-                    }
-                    break;
-                case 7: // X, Y and Z are instanciated
-                    vx = X.getValue();
-                    vy = Y.getValue();
-                    vz = Z.getValue();
-                    int val = vx / vy;
-                    if ((vz != val)) {
-                        fails(); // TODO: could be more precise, for explanation purpose
-                    } else {
-                        return;
-                    }
-                    break;
-                default: throw new SolverException("Unexpected mask "+mask);
-            }
-            //------ update sign ---------
-            // at this step, Y != 0 => sY != 0
-            if (absX.getUB() < absY.getLB()) {
-                // sX!=0 && |X|<|Y| => sZ=0
-                hasChanged |= Z.instantiateTo(0, this);
-            } else if (X.getLB() > 0 && absX.getLB() >= absY.getUB()) {
-                // sX=1 && |X|>=|Y| => sZ=sY
-                hasChanged |= sameSign(Z, Y);
-                hasChanged |= sameSign(Y, Z);
-            } else if (X.getUB() < 0 && absX.getLB() >= absY.getUB()) {
-                // sX=-1 && |X|>=|Y| => sZ=-sY
-                hasChanged |= oppSign(Z, Y);
-                hasChanged |= oppSign(Y, Z);
-            } //*/
-        } while (hasChanged);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public ESat isEntailed() {
-        // forbid Y=0
-        if (Y.isInstantiatedTo(0)) {
-            return ESat.FALSE;
-        }
-        // X=0 => Z=0
-        if (X.isInstantiatedTo(0) && !Z.contains(0)) {
-            return ESat.FALSE;
-        }
-        // check sign
-        boolean pos = (X.getLB() >= 0 && Y.getLB() >= 0) || (X.getUB() < 0 && Y.getUB() < 0);
-        if (pos && Z.getUB() < 0) {
-            return ESat.FALSE;
-        }
-        boolean neg = (X.getLB() >= 0 && Y.getUB() < 0) || (X.getUB() < 0 && Y.getLB() >= 0);
-        if (neg && Z.getLB() > 0) {
-            return ESat.FALSE;
-        }
-        // compute absolute bounds
-        int minAbsX;
-        if (X.getLB() > 0) {
-            minAbsX = X.getLB();
-        } else if (X.getUB() < 0) {
-            minAbsX = -X.getUB();
-        } else {
-            minAbsX = 0;
-        }
-        int maxAbsX = Math.max(X.getUB(), -X.getLB());
-        int minAbsY;
-        if (Y.getLB() > 0) {
-            minAbsY = Y.getLB();
-        } else if (Y.getUB() < 0) {
-            minAbsY = -Y.getUB();
-        } else {
-            minAbsY = 1;
-        }
-        int maxAbsY = Math.max(Y.getUB(), -Y.getLB());
-        int minAbsZ;
-        if (Z.getLB() > 0) {
-            minAbsZ = Z.getLB();
-        } else if (Z.getUB() < 0) {
-            minAbsZ = -Z.getUB();
-        } else {
-            minAbsZ = 0;
-        }
-        int maxAbsZ = Math.max(Z.getUB(), -Z.getLB());
-        // check absolute bounds
-        if ((minAbsZ > maxAbsX / minAbsY) || (maxAbsZ < minAbsX / maxAbsY)) {
-            return ESat.FALSE;
-        }
-        // check case Z=0
-        if ((Z.isInstantiatedTo(0) && minAbsX > maxAbsY) || (maxAbsX < minAbsY && !Z.contains(0))) {
-            return ESat.FALSE;
-        }
-        // check tuple
-        if (isCompletelyInstantiated()) {
-            return ESat.eval(X.getValue() / Y.getValue() == Z.getValue());
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * ensure v is already included in [lb;ub]
@@ -224,11 +64,13 @@ public class PropDivXYZ extends Propagator<IntVar> {
      */
     private boolean inInterval(IntVar v, int lb, int ub) throws ContradictionException {
         if (v.getLB() >= lb && v.getUB() <= ub) {
-            setPassive(); // v is already included
+            // v is already included
+            setPassive();
             return true;
         } else {
             if (v.getLB() > ub || v.getUB() < lb) {
-                fails(); // TODO: could be more precise, for explanation purpose
+                // TODO: could be more precise, for explanation purpose
+                fails();
             } else {
                 v.updateBounds(lb, ub, this);
                 setPassive();
@@ -253,11 +95,13 @@ public class PropDivXYZ extends Propagator<IntVar> {
             return true;
         } else if (lb < ub) {
             if (v.getLB() > ub || v.getUB() < lb) {
-                setPassive(); // v is already disjoint from [lb;ub]
+                // v is already disjoint from [lb;ub]
+                setPassive();
                 return true;
             } else {
                 if (v.getLB() >= lb && v.getUB() <= ub) {
-                    fails(); // TODO: could be more precise, for explanation purpose
+                    // TODO: could be more precise, for explanation purpose
+                    fails();
                 } else {
                     if (v.getLB() >= lb) {
                         v.updateLowerBound(ub + 1, this);
@@ -281,8 +125,7 @@ public class PropDivXYZ extends Propagator<IntVar> {
      * @throws ContradictionException
      */
     private boolean updateAbsX() throws ContradictionException {
-        return absX.updateLowerBound(MathUtils.safeMultiply(absZ.getLB(), absY.getLB()), this)
-                | absX.updateUpperBound(MathUtils.safeAdd(MathUtils.safeMultiply(absZ.getUB(), absY.getUB()), absY.getUB() - 1), this);
+        return absX.updateLowerBound(MathUtils.safeMultiply(absZ.getLB(), absY.getLB()), this) | absX.updateUpperBound(MathUtils.safeAdd(MathUtils.safeMultiply(absZ.getUB(), absY.getUB()), absY.getUB() - 1), this);
     }
 
     /**
@@ -326,44 +169,11 @@ public class PropDivXYZ extends Propagator<IntVar> {
         return res;
     }
 
-    /**
-     * A take the signs of B
-     *
-     * @param a first var
-     * @param b second var
-     */
     protected boolean sameSign(IntVar a, IntVar b) throws ContradictionException {
-        boolean res = false;
-        if (b.getLB() >= 0) {
-            res = a.updateLowerBound(0, this);
-        }
-        if (b.getUB() <= 0) {
-            res |= a.updateUpperBound(0, this);
-        }
-        if (!b.contains(0)) {
-            res |= a.removeValue(0, this);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A take the opposite signs of B
-     *
-     * @param a first var
-     * @param b second var
-     */
     protected boolean oppSign(IntVar a, IntVar b) throws ContradictionException {
-        boolean res = false;
-        if (b.getLB() >= 0) {
-            res = a.updateUpperBound(0, this);
-        }
-        if (b.getUB() <= 0) {
-            res |= a.updateLowerBound(0, this);
-        }
-        if (b.contains(0)) {
-            res |= a.removeValue(0, this);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

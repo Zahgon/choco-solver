@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,14 +28,12 @@ import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeS
 import org.chocosolver.util.objects.tree.Interval;
 import org.chocosolver.util.objects.tree.IntervalTree;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Stack;
-
 import static org.chocosolver.util.ESat.FALSE;
 import static org.chocosolver.util.ESat.TRUE;
 import static org.chocosolver.util.ESat.UNDEFINED;
@@ -54,34 +52,41 @@ public class ClauseStore extends Propagator<IntVar> {
      * Signed clause unique ID -- for toString() mainly
      */
     private static int SID = 1;
+
     /**
      * Solver that handles the clauses
      */
     private Solver mSolver;
+
     /**
      * List of current sclauses
      */
     private List<SignedClause> clauses;
+
     /**
      * List of current sclauses
      */
     private List<SignedClause> learnts;
+
     /**
      * Number of learnts signed clauses to not exceed
      */
     private final int nbMaxLearnts;
+
     /**
      * Ratio of clauses to keep on removal
      */
     private final double ratio;
 
     private final int domPerimeter;
+
     /**
      * Reference to the last learnt signed clause, for checking routine
      */
     private SignedClause last;
 
     private HashMap<IntVar, IntervalTree<Container>> watches;
+
     /**
      * Amount to bump clause with.
      */
@@ -93,7 +98,7 @@ public class ClauseStore extends Propagator<IntVar> {
      * @param mModel model to be connected with
      */
     ClauseStore(Model mModel) {
-        super(new IntVar[]{mModel.intVar(0)}, PropagatorPriority.LINEAR, true, false);
+        super(new IntVar[] { mModel.intVar(0) }, PropagatorPriority.LINEAR, true, false);
         this.vars = new IntVar[0];
         this.mSolver = mModel.getSolver();
         this.nbMaxLearnts = model.getSettings().getNbMaxLearntClauses();
@@ -107,37 +112,15 @@ public class ClauseStore extends Propagator<IntVar> {
     }
 
     public int getNbClauses() {
-        return clauses.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNbLearntClauses() {
-        return learnts.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Declare a new signed clause in this store
-     */
     public void add(IntVar[] vars, IntIterableRangeSet[] ranges) {
-        if (XParameters.INTERVAL_TREE) {
-            SignedClause cl = new SignedClause(vars, ranges);
-            attach(new Watcher(cl.pos[0], cl));
-            attach(new Watcher(cl.pos[1], cl));
-            if (model.getSolver().getEngine().isInitialized()) {
-                this.learnts.add(cl);
-                last = cl;
-                last.activity = clauseInc;
-                last.rawActivity = 1;
-                if (XParameters.PRINT_CLAUSE) System.out.printf("learn: %s\n", cl);
-            } else {
-                if (XParameters.PRINT_CLAUSE) System.out.printf("add: %s\n", cl);
-                this.clauses.add(cl);
-            }
-            mSolver.getEngine().dynamicAddition(true, cl);
-        } else {
-            PropSignedClause cl = PropSignedClause.makeFromIn(vars, ranges);
-            if (XParameters.PRINT_CLAUSE) System.out.printf("learn: %s\n", cl);
-            new Constraint("SC", cl).post();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void attach(Watcher w) {
@@ -164,18 +147,20 @@ public class ClauseStore extends Propagator<IntVar> {
     private void remove(int idx) {
         SignedClause ng = learnts.remove(idx);
         mSolver.getEngine().dynamicDeletion(ng);
-        ng.pos[0] = ng.pos[1] = -1; // to remove it from watchers
+        // to remove it from watchers
+        ng.pos[0] = ng.pos[1] = -1;
     }
 
     private void check(SignedClause ng) {
-        if (mSolver.getDecisionPath().size() > 1) { // if at root node)
+        if (mSolver.getDecisionPath().size() > 1) {
+            // if at root node)
             // collect variables related to UNDEF lits.
             // If only one variable is concerned, then we can force the clause to filter.
             IntVar uni = null;
             int usl = 0;
             int fsl = 0;
             for (int i = 0; i < ng.pos.length; i++) {
-                switch (ng.check(i)) {
+                switch(ng.check(i)) {
                     case TRUE:
                         throw new SolverException("Learn a satisfied signed clause: " + ng);
                     case FALSE:
@@ -202,22 +187,8 @@ public class ClauseStore extends Propagator<IntVar> {
         }
     }
 
-    /**
-     * Try to delete signed clauses from this nogood store.
-     */
     public void forget() {
-        decayActivity();
-        if (mSolver.getDecisionPath().size() == 1) { // at root node
-            simplifyDB();
-        } else if (last != null) {
-            if (XParameters.ASSERT_UNIT_PROP) {
-                check(last);
-            }
-            detectDominance();
-        }
-        // 2. reduce database
-        reduceDB();
-        last = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void decayActivity() {
@@ -233,7 +204,6 @@ public class ClauseStore extends Propagator<IntVar> {
             }
         }
     }
-
 
     /**
      * Top level clean up. At root node, remove clauses entailed to true.
@@ -273,11 +243,11 @@ public class ClauseStore extends Propagator<IntVar> {
                 Stack<Container> del = new Stack<>();
                 for (Container c : t) {
                     c.watchers.removeIf(w -> !w.c.isConnected());
-                    if(c.watchers.isEmpty()){
+                    if (c.watchers.isEmpty()) {
                         del.push(c);
                     }
                 }
-                while(!del.isEmpty()){
+                while (!del.isEmpty()) {
                     t.delete(del.pop());
                 }
             }
@@ -298,51 +268,24 @@ public class ClauseStore extends Propagator<IntVar> {
         }
     }
 
-
     public void printStatistics() {
-        learnts.sort(Comparator.comparingInt(c -> -c.rawActivity));
-        System.out.print("Top ten clauses:\n");
-        for (int i = 0; i < 10 && i < learnts.size(); i++) {
-            System.out.printf("%d : %d %s\n", i, learnts.get(i).rawActivity, learnts.get(i));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        // nothing is done here
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        // iterate over clauses that needs to be propagator
-        IntVar var = vars[idxVarInProp];
-        IntervalTree<Container> wm = watches.get(var);
-        int lb = var.getLB();
-        int ub = var.getUB();
-        if (IntEventType.isInstantiate(mask) || IntEventType.isRemove(mask)) {
-            sweep(wm.iterator(), var, lb, ub);
-        } else {
-            if (IntEventType.isInclow(mask)) {
-                wm.forAllBelow(lb, c -> checkCont(c, var, lb, ub));
-            }
-            if (IntEventType.isDecupp(mask)) {
-                wm.forAllAbove(ub, c -> checkCont(c, var, lb, ub));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        ESat sat = ESat.TRUE;
-        for (int i = 0; i < clauses.size() && sat == TRUE; i++) {
-            sat = clauses.get(i).isEntailed();
-        }
-        for (int i = 0; i < learnts.size() && sat == TRUE; i++) {
-            sat = learnts.get(i).isEntailed();
-        }
-        return sat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void sweep(Iterator<Container> it, IntVar v, int lb, int ub) {
         while (it.hasNext()) {
@@ -351,7 +294,8 @@ public class ClauseStore extends Propagator<IntVar> {
     }
 
     private void checkCont(Container ct, IntVar v, int lb, int ub) {
-        if (!ct.isActive()) return;
+        if (!ct.isActive())
+            return;
         ESat check = check(lb, ub, ct.s, ct.e, v);
         if (check != UNDEFINED) {
             if (check == FALSE) {
@@ -367,7 +311,9 @@ public class ClauseStore extends Propagator<IntVar> {
     private final class Container implements Interval {
 
         int s, e;
+
         ShrinkableList<Watcher> watchers;
+
         boolean active = true;
 
         Container(int s, int e) {
@@ -378,89 +324,50 @@ public class ClauseStore extends Propagator<IntVar> {
 
         @Override
         public int start() {
-            return s;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int end() {
-            return e;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void add(Watcher w) {
-            this.watchers.add(w);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean isActive() {
-            return active;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void setPassive() {
-            active = false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void setActive() {
-            active = true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void sweepOnFalse() {
-            int i = 0;
-            int j = i;
-            int p;
-            int s = watchers.size();
-            while (i < s) {
-                Watcher w = watchers.get(i++);
-                SignedClause c = w.c;
-                if (w.p != c.pos[p = 0] && w.p != c.pos[++p]) {
-                    // watched literal loss, forget it
-                    continue;
-                }
-                if (w.c.isScheduled()) { // clause already scheduled, skip it
-                    watchers.set(j++, w);
-                    continue;
-                }
-                if (!w.c.isActive()) {
-                    // clause passive, forget it
-                    model.getEnvironment().save(() -> {
-                        if (w.c.isConnected()) {
-                            attach(w);
-                        }
-                    });
-                    continue;
-                }/*else*/
-                {
-                    watchers.set(j++, w); // keep it, even it is false, since propagation may change the other WL
-                    mSolver.getEngine().schedule(w.c, p, 1);
-                }
-            }
-            // shrink
-            watchers.removeRange(j, i);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void sweepOnTrue() {
-            int i = 0;
-            int j = 0;
-            int s = watchers.size();
-            while (i < s) {
-                Watcher w = watchers.get(i++);
-                SignedClause c = w.c;
-                if (w.p == c.pos[0] || w.p == c.pos[1]) {
-                    watchers.set(j++, w);
-                }// watched literal loss due to initial propagation
-            }
-            // shrink
-            watchers.removeRange(j, i);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return String.format("[%d,%d]", start(), end());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-
     private static final class Watcher {
+
         int p;
-        SignedClause c; // clause watch by c.mvars[p]
+
+        // clause watch by c.mvars[p]
+        SignedClause c;
 
         Watcher(int p, SignedClause c) {
             this.p = p;
@@ -469,7 +376,7 @@ public class ClauseStore extends Propagator<IntVar> {
 
         @Override
         public String toString() {
-            return c.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -484,9 +391,11 @@ public class ClauseStore extends Propagator<IntVar> {
     }
 
     private static ESat check(int lv, int uv, int l, int u, IntVar v) {
-        if (l <= lv && uv <= u) { // v in [l,u]
+        if (l <= lv && uv <= u) {
+            // v in [l,u]
             return ESat.TRUE;
-        } else if (l > uv || lv > u || (v.hasEnumeratedDomain() && v.nextValue(l - 1) > u)) {  // v does not intersect [l,u]
+        } else if (l > uv || lv > u || (v.hasEnumeratedDomain() && v.nextValue(l - 1) > u)) {
+            // v does not intersect [l,u]
             return ESat.FALSE;
         }
         return ESat.UNDEFINED;
@@ -495,28 +404,34 @@ public class ClauseStore extends Propagator<IntVar> {
     public class SignedClause extends Propagator<IntVar> {
 
         static final short LOCK = 4;
+
         /**
          * Free mask
          */
         private static final byte F0 = 0b00;
+
         /**
          * Mask that indicates pos[0] as false
          */
         private static final byte F1 = 0b01;
+
         /**
          * Mask that indicates pos[1] as false
          */
         protected static final byte F2 = 0b10;
+
         /**
          * Store which pos, among 0 and 1, are false
          */
         private byte FL;
+
         /**
          * List of variables this propagators deal with.
          */
         private final IntVar[] mvars;
 
         private final int[] bounds;
+
         /**
          * Literals of the clauses. Use to always get at position 0 a free literal.
          */
@@ -529,7 +444,7 @@ public class ClauseStore extends Propagator<IntVar> {
         private int id;
 
         SignedClause(IntVar[] vars, IntIterableRangeSet[] ranges) {
-            super(new IntVar[]{vars[0], vars[0]}, computePriority(vars.length), false, false);
+            super(new IntVar[] { vars[0], vars[0] }, computePriority(vars.length), false, false);
             this.vars = new IntVar[0];
             setActive0();
             this.id = SID++;
@@ -549,7 +464,7 @@ public class ClauseStore extends Propagator<IntVar> {
                 }
             }
             if (ranges[0].getNbRanges() > 1) {
-//                 synchronize positions of var[0] and var[1]
+                //                 synchronize positions of var[0] and var[1]
                 int nbr = ranges[0].getNbRanges();
                 int p = this.pos[1];
                 this.pos[1] = this.pos[nbr];
@@ -557,12 +472,8 @@ public class ClauseStore extends Propagator<IntVar> {
             }
         }
 
-
-        /**
-         * @return the number of literals in this
-         */
         public final int cardinality() {
-            return mvars.length;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ESat check(int p) {
@@ -574,45 +485,12 @@ public class ClauseStore extends Propagator<IntVar> {
         }
 
         public final boolean isConnected() {
-            return pos[0] > -1 && pos[1] > -1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("Duplicates")
         public final void propagate(int evtmask) throws ContradictionException {
-            if (evtmask == 2) {
-                if (!isConnected()) {
-                    // this was removed from ClauseStore, to ignore
-                    return;
-                }
-                switch (check(pos[0])) {
-                    case TRUE:
-                        FL = F0;
-                        setPassive();
-                        return;
-                    case FALSE:
-                        FL |= F1;
-                        break;
-                    case UNDEFINED:
-                        break;
-                }
-                switch (check(pos[1])) {
-                    case TRUE:
-                        FL = F0;
-                        setPassive();
-                        return;
-                    case FALSE:
-                        FL |= F2;
-                        break;
-                    case UNDEFINED:
-                        break;
-                }
-            }
-            if (FL != F0) {
-                propagateClause();
-            }
-            if (evtmask == 2 && this.isActive()) {
-                detectHiddenUUA();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -625,9 +503,8 @@ public class ClauseStore extends Propagator<IntVar> {
         private void detectHiddenUUA() throws ContradictionException {
             IntVar one = null;
             IntIterableRangeSet set = new IntIterableRangeSet();
-            fl:
-            for (int i = 0; i < pos.length; i++) {
-                switch (check(i)) {
+            fl: for (int i = 0; i < pos.length; i++) {
+                switch(check(i)) {
                     case UNDEFINED:
                         if (one == null || one == mvars[i]) {
                             one = mvars[i];
@@ -645,7 +522,8 @@ public class ClauseStore extends Propagator<IntVar> {
             if (one != null) {
                 if (one.removeAllValuesBut(set, this)) {
                     setPassiveAndLock();
-                } else setPassive();
+                } else
+                    setPassive();
             }
         }
 
@@ -681,7 +559,7 @@ public class ClauseStore extends Propagator<IntVar> {
                     if (b != FALSE) {
                         // update watcher -- preserve the operations order
                         // remove current watcher
-//                        detach(this, pos[1]); // useless, will be removed later on
+                        //                        detach(this, pos[1]); // useless, will be removed later on
                         pos[1] = l;
                         pos[k] = pos[--to];
                         pos[to] = l1;
@@ -716,63 +594,31 @@ public class ClauseStore extends Propagator<IntVar> {
         }
 
         int getNbFalsified() {
-            int count = 0;
-            for (int i = 0; i < pos.length; i++) {
-                ESat b = check(i);
-                if (b == FALSE) {
-                    count++;
-                }
-            }
-            return count;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-
         int getNbSatisfied() {
-            int count = 0;
-            for (int i = 0; i < pos.length; i++) {
-                ESat b = check(i);
-                if (b == TRUE) {
-                    count++;
-                }
-            }
-            return count;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean isNotLocked() {
-            return state != 4;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         IntVar v(int i) {
-            return mvars[i];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int l(int i) {
-            return bounds[i << 1];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int u(int i) {
-            return bounds[(i << 1) + 1];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Test if one clause outshines another one or is incomparable with it. A clause ci
-         * outshines a clause cj iff: <ul> <li>var(ci) &sube; var(cj) and</li> <li>for each v in
-         * var(ci), rang(v, ci) &sube; rang(v, cj)</li> </ul>
-         *
-         * @param cj another clause
-         * @return negative integer, zero, or a positive integer as ci outshines, is not comparable
-         * with or is outshone by cj.
-         * @implSpec vars in each clause is supposed to be sorted wrt the var ID. Otherwise, this
-         * method can return incorrect results.
-         */
         final int dominate(SignedClause cj) {
-            if (this.mvars.length < cj.mvars.length) {
-                return outhsine0(this, cj);
-            } else if (this.mvars.length > cj.mvars.length) {
-                return -outhsine0(cj, this);
-            } else {
-                return outhsine1(this, cj);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -784,7 +630,7 @@ public class ClauseStore extends Propagator<IntVar> {
          * @implSpec variables, in each clause, are supposed to be sorted wrt to increasing ID.
          */
         private int outhsine0(SignedClause ci, SignedClause cj) {
-            int[] idx = {0, 0};
+            int[] idx = { 0, 0 };
             boolean outs = true;
             while (idx[0] <= ci.mvars.length - 1 && idx[1] <= cj.mvars.length - 1 && outs) {
                 int idi = ci.mvars[idx[0]].getId();
@@ -823,14 +669,15 @@ public class ClauseStore extends Propagator<IntVar> {
                     } else {
                         skip |= 0b01;
                     }
-                    if (outj >= outi - 1 /* -1: because of previous condition */ &&
-                            ci.l(k) <= cj.l(k) && cj.u(k) <= ci.u(k)) {
+                    if (outj >= outi - 1 && /* -1: because of previous condition */
+                    ci.l(k) <= cj.l(k) && cj.u(k) <= ci.u(k)) {
                         outj++;
                     } else {
                         skip |= 0b10;
                     }
                     k--;
-                } else break;
+                } else
+                    break;
             }
             if (outi == ci.mvars.length) {
                 return 1;
@@ -841,79 +688,20 @@ public class ClauseStore extends Propagator<IntVar> {
         }
 
         boolean includedIn(SignedClause ci, SignedClause cj, int idi, int idj, int[] idx) {
-            int lbi = ci.l(idx[0]);
-            int ubi = ci.u(idx[0]);
-            int lbj = cj.l(idx[1]);
-            int ubj = cj.u(idx[1]);
-            while (idx[0] <= ci.mvars.length - 1 && idi == ci.mvars[idx[0]].getId()
-                    && idx[1] <= cj.mvars.length - 1 && idj == cj.mvars[idx[1]].getId()) {
-                if (ubj < lbi && ++idx[1] <= cj.mvars.length - 1 && idj == cj.mvars[idx[1]].getId()) {
-                    lbj = cj.l(idx[1]);
-                    ubj = cj.u(idx[1]);
-                } else if (lbj <= lbi && ubi <= ubj) {
-                    if (++idx[0] <= ci.mvars.length - 1 && idi == ci.mvars[idx[0]].getId()) {
-                        lbi = ci.l(idx[0]);
-                        ubi = ci.u(idx[0]);
-                    }
-                } else {
-                    return false;
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-
         public final ESat isEntailed() {
-            int i = 0;
-            boolean u = false;
-            while (i < pos.length) {
-                ESat b = check(i);
-                if (b == TRUE) {
-                    return TRUE;
-                } else if (b == UNDEFINED) {
-                    u = true;
-                }
-                i++;
-            }
-            return u ? UNDEFINED : FALSE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
-            IntVar pivot = ig.getIntVarAt(p);
-            IntIterableRangeSet set;
-            activity += clauseInc;
-            rawActivity += 1;
-            int i = 0;
-            while (i < mvars.length) {
-                IntVar v = mvars[i];
-                if (front.getValueOrDefault(v, -1) == -1) { // see javadoc for motivation of these two lines
-                    ig.findPredecessor(front, v, p);
-                }
-                set = explanation.getFreeSet();
-                do {
-                    set.addBetween(bounds[i << 1], bounds[(i << 1) + 1]);
-                    i++;
-                } while (i < mvars.length && mvars[i - 1] == mvars[i]);
-                explanation.addLiteral(v, set, (v == pivot));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder st = new StringBuilder();
-            st.append("#").append(id).append(" : ");
-            st.append("?").append(isEntailed()).append(" : ");
-            st.append('(').append(mvars[pos[0]]).append(" \u2208 [")
-                    .append(bounds[pos[0] << 1]).append(',').append(bounds[(pos[0] << 1) + 1]).append(']');
-            st.append(':').append(check(pos[0]));
-            for (int i = 1; i < pos.length; i++) {
-                st.append(") \u2228 (");
-                st.append(mvars[pos[i]]).append(" \u2208 [").append(bounds[pos[i] << 1])
-                        .append(',').append(bounds[(pos[i] << 1) + 1]).append(']');
-                st.append(':').append(check(pos[i]));
-            }
-            st.append(')');
-            return st.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

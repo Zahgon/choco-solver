@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,59 +20,66 @@ import org.chocosolver.solver.exception.SolverException;
  * @since 10/02/11
  */
 public enum NoDelta implements IEnumDelta, IIntervalDelta, ISetDelta {
+
     singleton;
 
     @Override
-    public void add(int value, ICause cause) {}
-
-    @Override
-    public void lazyClear() {}
-
-    @Override
-    public IEnvironment getEnvironment() {
-        throw new SolverException("NoDelta#getEnvironment(): forbidden call!");
+    public void add(int value, ICause cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void add(int lb, int ub, ICause cause) {}
+    public void lazyClear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public IEnvironment getEnvironment() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void add(int lb, int ub, ICause cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int getLB(int idx) throws IndexOutOfBoundsException {
-        throw new IndexOutOfBoundsException("NoDelta#getLB(): forbidden call, size must be checked before!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getUB(int idx) throws IndexOutOfBoundsException {
-        throw new IndexOutOfBoundsException("NoDelta#getUB(): forbidden call, size must be checked before!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int get(int idx) {
-        throw new IndexOutOfBoundsException("NoDelta#get(): forbidden call, size must be checked before!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ICause getCause(int idx) {
-        throw new IndexOutOfBoundsException("NoDelta#getCause(): forbidden call, size must be checked before!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public int getSize(int kerOrEnv) {
-		return 0;
-	}
+    @Override
+    public int getSize(int kerOrEnv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int get(int index, int kerOrEnv) {
-		throw new IndexOutOfBoundsException("NoDelta#get(): forbidden call, size must be checked before!");
-	}
+    @Override
+    public int get(int index, int kerOrEnv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ICause getCause(int index, int kerOrEnv) {
-		throw new IndexOutOfBoundsException("NoDelta#getCause(): forbidden call, size must be checked before!");
-	}
+    @Override
+    public ICause getCause(int index, int kerOrEnv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

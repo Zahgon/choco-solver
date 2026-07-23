@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.util.objects;
-
 
 import java.util.Arrays;
 
@@ -69,7 +68,7 @@ public class IntList {
     }
 
     private void ensureCapacity(int minCapacity) {
-        if (minCapacity - elements.length > 0){
+        if (minCapacity - elements.length > 0) {
             int oldCapacity = elements.length;
             int newCapacity = oldCapacity + (oldCapacity >> 1);
             if (newCapacity - minCapacity < 0)
@@ -81,195 +80,59 @@ public class IntList {
         }
     }
 
-    /**
-     * Returns the number of elements in this list.
-     *
-     * @return the number of elements in this list.
-     */
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns <tt>true</tt> if this list contains no elements.
-     *
-     * @return <tt>true</tt> if this list contains no elements.
-     */
     public boolean isEmpty() {
-        return size == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the element at the specified position in this list.
-     *
-     * @param index index of the element to return
-     * @return the element at the specified position in this list.
-     * @throws IndexOutOfBoundsException if the index is out of range
-     *                                   (<tt>index &lt; 0 || index &gt;= size()</tt>)
-     */
     public int get(int index) {
-        if (index < 0 || index >= size) {
-            throw new ArrayIndexOutOfBoundsException(index);
-        }
-        return getQuick(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the element at the specified position in this list without doing any bounds checking.
-     *
-     * @param index index of the element to return
-     * @return the element at the specified position in this list.
-     */
     public int getQuick(int index) {
-        return elements[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces the element at the specified position in this list with
-     * the specified element.
-     *
-     * @param index   index of the element to replace
-     * @param element element to be stored at the specified position
-     * @return the element previously at the specified position
-     * @throws IndexOutOfBoundsException if the index is out of range
-     *                                   (<tt>index &lt; 0 || index &gt;= size()</tt>)
-     */
     public void replace(int index, int element) {
-        if (index < 0 || index >= size) {
-            throw new ArrayIndexOutOfBoundsException(index);
-        }
-        replaceQuick(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces the element at the specified position in this list with
-     * the specified element without doing any bounds checking.
-     *
-     * @param index   index of the element to replace
-     * @param element element to be stored at the specified position
-     * @return the element previously at the specified position
-     * @throws IndexOutOfBoundsException if the index is out of range
-     *                                   (<tt>index &lt; 0 || index &gt;= size()</tt>)
-     */
     public void replaceQuick(int index, int element) {
-        elements[index] = element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends the specified element to the end of this list.
-     *
-     * @param element element to be appended to this list
-     * @return <tt>true</tt> if this list changed as a result of the call
-     */
     public boolean add(int element) {
-        ensureCapacity(size + 1);
-        elements[size++] = element;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add the element at the specified position in this list.
-     *
-     * @param index   index of the element to put
-     * @param element element to be stored at the specified position
-     */
     public boolean addAt(int index, int element) {
-        ensureCapacity(index);
-        elements[index] = element;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends the elements of the specified list to the end of this list.
-     *
-     * @param list elements to be appended to this list
-     * @return <tt>true</tt> if this list changed as a result of the call
-     */
     public boolean addAll(IntList list) {
-        ensureCapacity(size + list.size);
-        System.arraycopy(list.elements, 0, elements, size, list.size);
-        size += list.size;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes the first occurrence of the specified element from this list,
-     * if it is present.  If the list does not contain the element, it is
-     * unchanged.
-     *
-     * @param value element to be removed from this list, if present
-     * @return <tt>true</tt> if this list contained the specified element
-     */
     public boolean remove(int value) {
-        boolean removed = false;
-        for (int index = 0; index < size && !removed; index++) {
-            if (value == elements[index]) {
-                removeAt(index);
-                removed = true;
-            }
-        }
-        return removed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Removes the element at the specified position in this list.
-     * Shifts any subsequent elements to the left (subtracts one from their
-     * indices).
-     *
-     * @param index the index of the element to be removed
-     * @return the element that was removed from the list
-     * @throws IndexOutOfBoundsException if the index is out of range
-     *                                   (<tt>index &lt; 0 || index &gt;= size()</tt>)
-     */
     public void removeAt(int index) {
-        int numMoved = size - index - 1;
-        if (numMoved > 0)
-            System.arraycopy(elements, index+1, elements, index, numMoved);
-        size--;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes from this list all of the elements whose index is between
-     * {@code fromIndex}, inclusive, and {@code toIndex}, exclusive.
-     * Shifts any succeeding elements to the left (reduces their index).
-     * This call shortens the list by {@code (toIndex - fromIndex)} elements.
-     * (If {@code toIndex==fromIndex}, this operation has no effect.)
-     *
-     * @throws IndexOutOfBoundsException if {@code fromIndex} or
-     *         {@code toIndex} is out of range
-     *         ({@code fromIndex < 0 ||
-     *          fromIndex >= size() ||
-     *          toIndex > size() ||
-     *          toIndex < fromIndex})
-     */
     public void removeRange(int fromIndex, int toIndex) {
-        int numMoved = size - toIndex;
-        System.arraycopy(elements, toIndex, elements, fromIndex, numMoved);
-        size -= (toIndex-fromIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The list will be empty after this call returns.
-     * But no value is removed, only the size is reset to 0.
-     */
     public void clear() {
-        size = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an array containing all of the elements in this list
-     * in proper sequence (from first to last element).
-     * <p>
-     * <p>The returned array will be "safe" in that no references to it are
-     * maintained by this list.  (In other words, this method must allocate
-     * a new array).  The caller is thus free to modify the returned array.
-     *
-     * @return an array containing all of the elements in this list in
-     * proper sequence
-     */
     public int[] toArray() {
-        return Arrays.copyOf(elements, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

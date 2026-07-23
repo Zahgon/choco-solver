@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,6 +21,7 @@ import org.chocosolver.solver.search.measure.IMeasures;
 public abstract class ACounter implements ICounter {
 
     protected IMeasures measures;
+
     protected long max;
 
     public ACounter(IMeasures measures, long limit) {
@@ -30,33 +31,31 @@ public abstract class ACounter implements ICounter {
 
     @Override
     public void init() {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void update() {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMet() {
-        return isMet(max);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMet(long value) {
-        update();
-        return currentValue()>= value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void overrideLimit(long newLimit) {
-        max = newLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public long getLimitValue() {
-        return max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

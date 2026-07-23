@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -20,30 +20,26 @@ public class Bounds {
     public MinMax min, max;
 
     public class MinMax {
+
         public int value = Integer.MIN_VALUE;
+
         public int prefered = Integer.MIN_VALUE;
     }
 
     private Bounds(int minValue, int minPrefered, int maxValue, int maxPrefered) {
         min = new MinMax();
         max = new MinMax();
-
         min.value = minValue;
         min.prefered = minPrefered;
-
         max.value = maxValue;
         max.prefered = maxPrefered;
     }
 
     public static Bounds makeBounds(int minValue, int minPrefered, int maxValue, int maxPrefered) {
-        return new Bounds(minValue, minPrefered, maxValue, maxPrefered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        Bounds a = new Bounds(0, 0, 0, 0);
-        Bounds b = new Bounds(9, 9, 9, 9);
-
-        System.out.println(b.min.prefered);
-        System.out.println(a.min.prefered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

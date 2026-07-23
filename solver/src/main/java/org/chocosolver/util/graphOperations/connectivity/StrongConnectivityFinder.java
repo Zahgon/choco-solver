@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,195 +11,173 @@ package org.chocosolver.util.graphOperations.connectivity;
 
 import org.chocosolver.util.objects.graphs.DirectedGraph;
 import org.chocosolver.util.objects.setDataStructures.ISet;
-
 import java.util.BitSet;
 import java.util.Iterator;
 
-public class StrongConnectivityFinder  {
+public class StrongConnectivityFinder {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    // input
+    private DirectedGraph graph;
 
-	// input
-	private DirectedGraph graph;
-	private BitSet restriction;
-	private int n;
-	// output
-	private int[] sccFirstNode, nextNode, nodeSCC;
-	private int nbSCC;
+    private BitSet restriction;
 
-	// util
-	private int[] stack, p, inf, nodeOfDfsNum, dfsNumOfNode;
-	private Iterator<Integer>[] iterator;
-	private BitSet inStack;
+    private int n;
 
-	//***********************************************************************************
-	// CONSTRUCTOR
-	//***********************************************************************************
+    // output
+    private int[] sccFirstNode, nextNode, nodeSCC;
 
-	public StrongConnectivityFinder(DirectedGraph graph) {
-		this.graph = graph;
-		this.n = graph.getNbMaxNodes();
-		//
-		stack = new int[n];
-		p = new int[n];
-		inf = new int[n];
-		nodeOfDfsNum = new int[n];
-		dfsNumOfNode = new int[n];
-		inStack = new BitSet(n);
-		restriction = new BitSet(n);
-		sccFirstNode = new int[n];
-		nextNode = new int[n];
-		nodeSCC = new int[n];
-		nbSCC = 0;
-		//noinspection unchecked
-		iterator = new Iterator[n];
-	}
+    private int nbSCC;
 
-	//***********************************************************************************
-	// ALGORITHM
-	//***********************************************************************************
+    // util
+    private int[] stack, p, inf, nodeOfDfsNum, dfsNumOfNode;
 
-	public void findAllSCC() {
-		ISet nodes = graph.getNodes();
-		for (int i = 0; i < n; i++) {
-			restriction.set(i, nodes.contains(i));
-		}
-		findAllSCCOf(restriction);
-	}
+    private Iterator<Integer>[] iterator;
 
-	// exception is a set of nodes that do not need to be found SCC
-	public void findAllSCC(BitSet exception) {
-		ISet nodes = graph.getNodes();
-		for (int i = exception.nextClearBit(0); i >= 0 && i < n; i = exception.nextClearBit(i + 1)) {
-			restriction.set(i, nodes.contains(i));
-		}
-		findAllSCCOf(restriction);
-	}
+    private BitSet inStack;
 
-	public void findAllSCCOf(BitSet restriction) {
-		inStack.clear();
-		for (int i = 0; i < n; i++) {
-			dfsNumOfNode[i] = 0;
-			inf[i] = n + 2;
-			nextNode[i] = -1;
-			sccFirstNode[i] = -1;
-			nodeSCC[i] = -1;
-		}
-		nbSCC = 0;
-		findSingletons(restriction);
-		int first = restriction.nextSetBit(0);
-		while (first >= 0) {
-			findSCC(first, restriction, stack, p, inf, nodeOfDfsNum, dfsNumOfNode, inStack);
-			first = restriction.nextSetBit(first);
-		}
-	}
+    //***********************************************************************************
+    // CONSTRUCTOR
+    //***********************************************************************************
+    public StrongConnectivityFinder(DirectedGraph graph) {
+        this.graph = graph;
+        this.n = graph.getNbMaxNodes();
+        //
+        stack = new int[n];
+        p = new int[n];
+        inf = new int[n];
+        nodeOfDfsNum = new int[n];
+        dfsNumOfNode = new int[n];
+        inStack = new BitSet(n);
+        restriction = new BitSet(n);
+        sccFirstNode = new int[n];
+        nextNode = new int[n];
+        nodeSCC = new int[n];
+        nbSCC = 0;
+        //noinspection unchecked
+        iterator = new Iterator[n];
+    }
 
-	private void findSingletons(BitSet restriction) {
-		ISet nodes = graph.getNodes();
-		for (int i = restriction.nextSetBit(0); i >= 0; i = restriction.nextSetBit(i + 1)) {
-			if (nodes.contains(i) && graph.getPredOf(i).size() * graph.getSuccOf(i).size() == 0) {
-				nodeSCC[i] = nbSCC;
-				sccFirstNode[nbSCC++] = i;
-				restriction.clear(i);
-			}
-		}
-	}
+    //***********************************************************************************
+    // ALGORITHM
+    //***********************************************************************************
+    public void findAllSCC() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void findSCC(int start, BitSet restriction, int[] stack, int[] p, int[] inf, int[] nodeOfDfsNum, int[] dfsNumOfNode, BitSet inStack) {
-		int nb = restriction.cardinality();
-		// trivial case
-		if (nb == 1) {
-			nodeSCC[start] = nbSCC;
-			sccFirstNode[nbSCC++] = start;
-			restriction.clear(start);
-			return;
-		}
-		//initialization
-		int stackIdx = 0;
-		int k = 0;
-		int i = k;
-		dfsNumOfNode[start] = k;
-		nodeOfDfsNum[k] = start;
-		stack[stackIdx++] = i;
-		inStack.set(i);
-		p[k] = k;
-		iterator[k] = graph.getSuccOf(start).iterator();
-		int j;
-		// algo
-		while (true) {
-			if (iterator[i].hasNext()) {
-				j = iterator[i].next();
-				if (restriction.get(j)) {
-					if (dfsNumOfNode[j] == 0 && j != start) {
-						k++;
-						nodeOfDfsNum[k] = j;
-						dfsNumOfNode[j] = k;
-						p[k] = i;
-						i = k;
-						iterator[i] = graph.getSuccOf(j).iterator();
-						stack[stackIdx++] = i;
-						inStack.set(i);
-						inf[i] = i;
-					} else if (inStack.get(dfsNumOfNode[j])) {
-						inf[i] = Math.min(inf[i], dfsNumOfNode[j]);
-					}
-				}
-			} else {
-				if (i == 0) {
-					break;
-				}
-				if (inf[i] >= i) {
-					int y, z;
-					do {
-						z = stack[--stackIdx];
-						inStack.clear(z);
-						y = nodeOfDfsNum[z];
-						restriction.clear(y);
-						sccAdd(y);
-					} while (z != i);
-					nbSCC++;
-				}
-				inf[p[i]] = Math.min(inf[p[i]], inf[i]);
-				i = p[i];
-			}
-		}
-		if (inStack.cardinality() > 0) {
-			int y;
-			do {
-				y = nodeOfDfsNum[stack[--stackIdx]];
-				restriction.clear(y);
-				sccAdd(y);
-			} while (y != start);
-			nbSCC++;
-		}
-	}
+    // exception is a set of nodes that do not need to be found SCC
+    public void findAllSCC(BitSet exception) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void sccAdd(int y) {
-		nodeSCC[y] = nbSCC;
-		nextNode[y] = sccFirstNode[nbSCC];
-		sccFirstNode[nbSCC] = y;
-	}
+    public void findAllSCCOf(BitSet restriction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//***********************************************************************************
-	// ACCESSORS
-	//***********************************************************************************
+    private void findSingletons(BitSet restriction) {
+        ISet nodes = graph.getNodes();
+        for (int i = restriction.nextSetBit(0); i >= 0; i = restriction.nextSetBit(i + 1)) {
+            if (nodes.contains(i) && graph.getPredOf(i).size() * graph.getSuccOf(i).size() == 0) {
+                nodeSCC[i] = nbSCC;
+                sccFirstNode[nbSCC++] = i;
+                restriction.clear(i);
+            }
+        }
+    }
 
-	public int getNbSCC() {
-		return nbSCC;
-	}
+    private void findSCC(int start, BitSet restriction, int[] stack, int[] p, int[] inf, int[] nodeOfDfsNum, int[] dfsNumOfNode, BitSet inStack) {
+        int nb = restriction.cardinality();
+        // trivial case
+        if (nb == 1) {
+            nodeSCC[start] = nbSCC;
+            sccFirstNode[nbSCC++] = start;
+            restriction.clear(start);
+            return;
+        }
+        //initialization
+        int stackIdx = 0;
+        int k = 0;
+        int i = k;
+        dfsNumOfNode[start] = k;
+        nodeOfDfsNum[k] = start;
+        stack[stackIdx++] = i;
+        inStack.set(i);
+        p[k] = k;
+        iterator[k] = graph.getSuccOf(start).iterator();
+        int j;
+        // algo
+        while (true) {
+            if (iterator[i].hasNext()) {
+                j = iterator[i].next();
+                if (restriction.get(j)) {
+                    if (dfsNumOfNode[j] == 0 && j != start) {
+                        k++;
+                        nodeOfDfsNum[k] = j;
+                        dfsNumOfNode[j] = k;
+                        p[k] = i;
+                        i = k;
+                        iterator[i] = graph.getSuccOf(j).iterator();
+                        stack[stackIdx++] = i;
+                        inStack.set(i);
+                        inf[i] = i;
+                    } else if (inStack.get(dfsNumOfNode[j])) {
+                        inf[i] = Math.min(inf[i], dfsNumOfNode[j]);
+                    }
+                }
+            } else {
+                if (i == 0) {
+                    break;
+                }
+                if (inf[i] >= i) {
+                    int y, z;
+                    do {
+                        z = stack[--stackIdx];
+                        inStack.clear(z);
+                        y = nodeOfDfsNum[z];
+                        restriction.clear(y);
+                        sccAdd(y);
+                    } while (z != i);
+                    nbSCC++;
+                }
+                inf[p[i]] = Math.min(inf[p[i]], inf[i]);
+                i = p[i];
+            }
+        }
+        if (inStack.cardinality() > 0) {
+            int y;
+            do {
+                y = nodeOfDfsNum[stack[--stackIdx]];
+                restriction.clear(y);
+                sccAdd(y);
+            } while (y != start);
+            nbSCC++;
+        }
+    }
 
-	public int[] getNodesSCC() {
-		return nodeSCC;
-	}
+    private void sccAdd(int y) {
+        nodeSCC[y] = nbSCC;
+        nextNode[y] = sccFirstNode[nbSCC];
+        sccFirstNode[nbSCC] = y;
+    }
 
-	public int getSCCFirstNode(int i) {
-		return sccFirstNode[i];
-	}
+    //***********************************************************************************
+    // ACCESSORS
+    //***********************************************************************************
+    public int getNbSCC() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int getNextNode(int j) {
-		return nextNode[j];
-	}
+    public int[] getNodesSCC() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int getSCCFirstNode(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getNextNode(int j) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

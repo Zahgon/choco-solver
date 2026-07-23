@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -22,13 +22,6 @@ public class SetDomainMin implements SetValueSelector {
 
     @Override
     public int selectValue(SetVar s) {
-        ISetIterator iter = s.getUB().iterator();
-        while (iter.hasNext()) {
-            int i = iter.nextInt();
-            if (!s.getLB().contains(i)) {
-                return i;
-            }
-        }
-        throw new UnsupportedOperationException(s + " is already instantiated. Cannot compute a decision on it");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

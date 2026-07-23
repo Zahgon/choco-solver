@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,77 +17,74 @@ package org.chocosolver.util.objects.setDataStructures;
  */
 public class Set_ReadOnly implements ISet {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
-
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
     private ISet set;
 
-	//***********************************************************************************
-	// CONSTRUCTOR
-	//***********************************************************************************
-
+    //***********************************************************************************
+    // CONSTRUCTOR
+    //***********************************************************************************
     public Set_ReadOnly(ISet set) {
         super();
         this.set = set;
     }
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
-
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
     @Override
     public ISetIterator newIterator() {
-        return set.newIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-    public ISetIterator iterator(){
-		return set.iterator();
-	}
+    @Override
+    public ISetIterator iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public boolean add(int element) {
-        throw new UnsupportedOperationException("this set is read-only");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(int element) {
-        throw new UnsupportedOperationException("this set is read-only");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(int element) {
-        return set.contains(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return set.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-		throw new UnsupportedOperationException("this set is read-only");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return set.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-	@Override
-	public SetType getSetType(){
-		return set.getSetType();
-	}
+    @Override
+    public SetType getSetType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int min() {
-		return set.min();
-	}
+    @Override
+    public int min() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int max() {
-		return set.max();
-	}
+    @Override
+    public int max() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

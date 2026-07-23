@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,7 @@ import org.chocosolver.util.PoolManager;
 /**
  * A decision based on a {@link RealVar} that splits the domain in two ranges.
  * The lower range is evaluated first, then the upper range.
-
+ *
  * <br/>
  *
  * @author Charles Prud'homme
@@ -25,18 +25,22 @@ import org.chocosolver.util.PoolManager;
 public class RealDecision extends Decision<RealVar> {
 
     private static final long serialVersionUID = -4723411613242027280L;
+
     /**
      * The decision value
      */
     private double value;
+
     /**
      * The step value
      */
     private double epsilon;
+
     /**
      * Select left range first
      */
     private boolean leftFirst;
+
     /**
      * Decision pool manager, to recycle decisions
      */
@@ -53,50 +57,25 @@ public class RealDecision extends Decision<RealVar> {
 
     @Override
     public Double getDecisionValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void apply() throws ContradictionException {
-        if (branch == 1) {
-            boolean modif;
-            if(leftFirst){
-                modif = var.updateUpperBound(value, this);
-            }else{
-                modif = var.updateLowerBound(value, this);
-            }
-            assert modif : "applying decision " + this + " does not modify the variable's domain.";
-        } else if (branch == 2) {
-            if(leftFirst) {
-                var.updateLowerBound(value + epsilon, this);
-            }else{
-                var.updateUpperBound(value - epsilon, this);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Instantiate this decision with the parameters
-     * @param v a variable
-     * @param value a value
-     * @param epsilon gap between value as upper bound and as lower bound (to simulate strictness)
-     * @param leftFirst select left range first
-     */
     public void set(RealVar v, double value, double epsilon, boolean leftFirst) {
-        assert epsilon >= Double.MIN_VALUE : "epsilon should be greater or equal to Double.MIN_VALUE";
-        super.set(v);
-        this.value = value;
-        this.epsilon = epsilon;
-        this.leftFirst = leftFirst;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void free() {
-        poolManager.returnE(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s%s %s %s", (branch < 2 ? "" : "!"), var.getName(), "<=", value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

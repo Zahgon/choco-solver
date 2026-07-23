@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.expression.discrete.arithmetic.ArExpression;
 import org.chocosolver.solver.variables.BoolVar;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
@@ -59,7 +58,7 @@ public class NaReExpression implements ReExpression {
      * @param es some expressions
      */
     public NaReExpression(Operator op, ArExpression e, ArExpression... es) {
-        this(op, ArrayUtils.append(new ArExpression[]{e}, es));
+        this(op, ArrayUtils.append(new ArExpression[] { e }, es));
     }
 
     /**
@@ -76,60 +75,31 @@ public class NaReExpression implements ReExpression {
 
     @Override
     public Model getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar boolVar() {
-        if (me == null) {
-            IntVar[] vs = Arrays.stream(es).map(ArExpression::intVar).toArray(IntVar[]::new);
-            me = model.boolVar(model.generateName(op+"_exp_"));
-            if (op == Operator.EQ) {
-                if (vs.length == 2) {
-                    model.reifyXeqY(vs[0], vs[1], me);
-                } else {
-                    IntVar count = model.intVar(op + "_count_", 1, vs.length);
-                    model.atMostNValues(vs, count, false).post();
-                    model.reifyXltC(count, 2, me);
-                }
-            } else {
-                throw new UnsupportedOperationException(
-                    "Binary arithmetic expressions does not support " + op.name());
-            }
-        }
-        return me;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void extractVar(HashSet<IntVar> variables) {
-        Arrays.stream(es).forEach(e -> e.extractVar(variables));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Constraint decompose() {
-        IntVar[] vs = Arrays.stream(es).map(ArExpression::intVar).toArray(IntVar[]::new);
-        switch (op) {
-            case EQ:
-                if(vs.length == 2){
-                    return model.arithm(vs[0], "=", vs[1]);
-                }else {
-                    return model.allEqual(vs);
-                }
-        }
-        throw new SolverException("Unexpected case");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean beval(int[] values, Map<IntVar, Integer> map) {
-        boolean eval = true;
-        for(int i = 1; i < es.length; i++){
-            eval &= op.eval(es[0].ieval(values, map), es[i].ieval(values, map));
-        }
-        return eval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return op.name() + "(" + es[0].toString() + ", ...," + es[es.length - 1].toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

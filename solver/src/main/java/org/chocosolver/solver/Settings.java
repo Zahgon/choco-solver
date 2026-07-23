@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.constraints.nary.automata.FA.ICostAutomaton;
 import org.chocosolver.solver.search.strategy.Search;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.IntVar;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -24,7 +23,6 @@ import java.util.Properties;
 import java.util.function.Function;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
-
 
 /**
  * Settings for {@link Model}.
@@ -36,150 +34,20 @@ import java.util.function.Predicate;
  */
 public interface Settings {
 
-    /**
-     * Load <b>some</b> settings from a property file.
-     * The following settings cannot be loaded from a property file:
-     * <ul>
-     *    <li>{@link #setModelChecker(Predicate)}</li>
-     *    <li>{@link #setDefaultSearch(Function)}</li>
-     *    <li>{@link #setInitSolver(Function)}        </li>
-     *    <li>{@link #setEnvironmentHistorySimulationCondition(ICondition)}</li>
-     *    <li>{@link #setEnableIncrementalityOnBoolSum(IntPredicate)}           </li>
-     * </ul>
-     * @param properties a property file to load setting from.
-     * @return the current instance
-     */
     default Settings load(Properties properties) {
-        this.setWelcomeMessage((String) properties.getOrDefault(
-                "welcome.message", this.getWelcomeMessage()));
-        this.setEnableViews(Boolean.valueOf(properties.getOrDefault(
-                "views.activate", this.enableViews()).toString()));
-        this.setMaxDomSizeForEnumerated(Integer.valueOf(properties.getOrDefault(
-                "enumerated.threshold", this.getMaxDomSizeForEnumerated()).toString()));
-        this.setMinCardinalityForSumDecomposition(Integer.valueOf(properties.getOrDefault(
-                "sum.decomposition.threshold", this.getMinCardForSumDecomposition()).toString()));
-        this.setEnableTableSubstitution(Boolean.valueOf(properties.getOrDefault(
-                "table.substitution", enableTableSubstitution()).toString()));
-        this.setMCRDecimalPrecision(Double.valueOf(properties.getOrDefault(
-                "MCR.precision", this.getMCRDecimalPrecision()).toString()));
-        this.setMaxTupleSizeForSubstitution(Integer.valueOf(properties.getOrDefault(
-                "tuple.threshold", this.getMaxTupleSizeForSubstitution()).toString()));
-        this.setSortPropagatorActivationWRTPriority(Boolean.valueOf(properties.getOrDefault(
-                "propagators.sort", this.sortPropagatorActivationWRTPriority()).toString()));
-        this.setWarnUser(Boolean.valueOf(properties.getOrDefault(
-                "user.warn", this.warnUser()).toString()));
-        this.setEnableDecompositionOfBooleanSum(Boolean.valueOf(properties.getOrDefault(
-                "boolsum.decomposition", this.enableDecompositionOfBooleanSum()).toString()));
-        this.setCloneVariableArrayInPropagator(Boolean.valueOf(properties.getOrDefault(
-                "propagators.clonevars", this.cloneVariableArrayInPropagator()).toString()));
-        this.setEnableACOnTernarySum(Boolean.valueOf(properties.getOrDefault(
-                "sum.AConTernary", this.enableACOnTernarySum()).toString()));
-        this.setDefaultPrefix((String) properties.getOrDefault(
-                "variables.prefix", this.defaultPrefix()));
-        this.setEnableSAT(Boolean.valueOf(properties.getOrDefault(
-                "satsolver.activate", this.enableSAT()).toString()));
-        this.setSwapOnPassivate(Boolean.valueOf(properties.getOrDefault(
-                "propagators.swap", this.swapOnPassivate()).toString()));
-        this.setCheckDeclaredConstraints(Boolean.valueOf(properties.getOrDefault(
-                "constraints.check", this.checkDeclaredConstraints()).toString()));
-        this.setHybridizationOfPropagationEngine(Byte.valueOf(properties.getOrDefault(
-                "propagationEngine.hybridization", this.enableHybridizationOfPropagationEngine()).toString()));
-        this.setNbMaxLearntClauses(Integer.valueOf(properties.getOrDefault(
-                "learnt.nbMax", this.getNbMaxLearntClauses()).toString()));
-        this.setRatioForClauseStoreReduction(Float.valueOf(properties.getOrDefault(
-                "learnt.ratio", this.getRatioForClauseStoreReduction()).toString()));
-        this.setMaxLearntClauseCardinality(Integer.valueOf(properties.getOrDefault(
-                "learnt.maxCard", this.getMaxLearntClauseCardinality()).toString()));
-        this.setLearntClausesDominancePerimeter(Integer.valueOf(properties.getOrDefault(
-                "learnt.dominance", this.getLearntClausesDominancePerimeter()).toString()));
-        this.explainGlobalFailureInSum(Boolean.valueOf(properties.getOrDefault(
-                "learnt.sum.global", this.explainGlobalFailureInSum()).toString()));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Load <b>some</b> settings from a property file.
-     * The following settings cannot be loaded from a property file:
-     * <ul>
-     *    <li>{@link #setModelChecker(Predicate)}</li>
-     *    <li>{@link #setDefaultSearch(Function)}</li>
-     *    <li>{@link #setInitSolver(Function)}        </li>
-     *    <li>{@link #setEnvironmentHistorySimulationCondition(ICondition)}</li>
-     *    <li>{@link #setEnableIncrementalityOnBoolSum(IntPredicate)}           </li>
-     * </ul>
-     * @param      inStream   the input stream.
-     * @exception IOException  if an error occurred when reading from the
-     *             input stream.
-     * @throws IllegalArgumentException if the input stream contains a
-     *             malformed Unicode escape sequence.
-     * @return the current instance
-     */
     default Settings load(InputStream inStream) throws IOException {
-        Properties properties = new Properties();
-        properties.load(inStream);
-        load(properties);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Store <b>some</b> settings into a property file.
-     * The following settings cannot be stored into a property file:
-     * <ul>
-     *    <li>{@link #setModelChecker(Predicate)}</li>
-     *    <li>{@link #setDefaultSearch(Function)}</li>
-     *    <li>{@link #setInitSolver(Function)}        </li>
-     *    <li>{@link #setEnvironmentHistorySimulationCondition(ICondition)}</li>
-     *    <li>{@link #setEnableIncrementalityOnBoolSum(IntPredicate)}           </li>
-     * </ul>
-     * @exception IOException if writing this property list to the specified
-     *             output stream throws an <tt>IOException</tt>.
-     * @return the property file
-     */
     default Properties store() {
-        Properties properties = new Properties();
-        properties.setProperty("welcome.message", this.getWelcomeMessage());
-        properties.setProperty("views.activate", Boolean.toString(this.enableViews()));
-        properties.setProperty("enumerated.threshold", Integer.toString(this.getMaxDomSizeForEnumerated()));
-        properties.setProperty("sum.decomposition.threshold", Integer.toString(this.getMinCardForSumDecomposition()));
-        properties.setProperty("table.substitution", Boolean.toString(this.enableTableSubstitution()));
-        properties.setProperty("MCR.precision", Double.toString(this.getMCRDecimalPrecision()));
-        properties.setProperty("tuple.threshold", Integer.toString(this.getMaxTupleSizeForSubstitution()));
-        properties.setProperty("propagators.sort", Boolean.toString(this.sortPropagatorActivationWRTPriority()));
-        properties.setProperty("user.warn", Boolean.toString(this.warnUser()));
-        properties.setProperty("boolsum.decomposition", Boolean.toString(this.enableDecompositionOfBooleanSum()));
-        properties.setProperty("propagators.clonevars", Boolean.toString(this.cloneVariableArrayInPropagator()));
-        properties.setProperty("sum.AConTernary", Boolean.toString(this.enableACOnTernarySum()));
-        properties.setProperty("variables.prefix", this.defaultPrefix());
-        properties.setProperty("satsolver.activate", Boolean.toString(enableSAT()));
-        properties.setProperty("propagators.swap", Boolean.toString(swapOnPassivate()));
-        properties.setProperty("constraints.check", Boolean.toString(checkDeclaredConstraints()));
-        properties.setProperty("constraints.check.printall", Boolean.toString(printAllUndeclaredConstraints()));
-        properties.setProperty("propagationEngine.hybridization", Byte.toString(enableHybridizationOfPropagationEngine()));
-        properties.setProperty("learnt.nbMax", Integer.toString(this.getNbMaxLearntClauses()));
-        properties.setProperty("learnt.ratio", Float.toString(this.getRatioForClauseStoreReduction()));
-        properties.setProperty("learnt.maxCard", Integer.toString(this.getMaxLearntClauseCardinality()));
-        properties.setProperty("learnt.dominance", Integer.toString(this.getLearntClausesDominancePerimeter()));
-        properties.setProperty("learnt.sum.global", Boolean.toString(this.explainGlobalFailureInSum()));
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Store <b>some</b> settings into a property file.
-     * The following settings cannot be stored into a property file:
-     * <ul>
-     *    <li>{@link #setModelChecker(Predicate)}</li>
-     *    <li>{@link #setDefaultSearch(Function)}</li>
-     *    <li>{@link #setInitSolver(Function)}        </li>
-     *    <li>{@link #setEnvironmentHistorySimulationCondition(ICondition)}</li>
-     *    <li>{@link #setEnableIncrementalityOnBoolSum(IntPredicate)}           </li>
-     * </ul>
-     * @param   out      an output stream.
-     * @param   comments   a description of the property list.
-     * @exception IOException if writing this property list to the specified
-     *             output stream throws an <tt>IOException</tt>.
-     */
     default void store(OutputStream out, String comments) throws IOException {
-        store().store(out, comments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,7 +19,6 @@ import org.chocosolver.solver.search.strategy.decision.DecisionPath;
 import org.chocosolver.solver.search.strategy.strategy.AbstractStrategy;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -54,6 +53,7 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
      * as limit is globally maintained, limit += Z at each try.
      */
     private long limit;
+
     /**
      * maximum number of backtracks to not exceed when updating node recomputation parameters.
      */
@@ -68,6 +68,7 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
      * lower bound to limit the rate of redundantly propagated decisions.
      */
     private double a;
+
     /**
      * upper bound to limit the rate of redundantly propagated decisions.
      */
@@ -133,79 +134,21 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
 
     @Override
     public boolean init() {
-        boolean init = super.init();
-        this.objectiveManager = mModel.getSolver().getObjectiveManager();
-        if (objectiveManager.getPolicy() == ResolutionPolicy.SATISFACTION) {
-            throw new UnsupportedOperationException("HBFS is not adapted to satisfaction problems.");
-        }
-        isMinimization = objectiveManager.getPolicy() == ResolutionPolicy.MINIMIZE;
-        return init;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean extend(Solver solver) {
-        boolean extend;
-        // as we observe the number of backtracks, no limit can be reached on extend()
-        if (current < copen.length) {
-            solver.getDecisionPath().pushDecision(copen[current++]);
-            solver.getEnvironment().worldPush();
-            extend = true;
-        } else /*cut will checker with propagation */ {
-            extend = super.extend(solver);
-        }
-        return extend;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean repair(Solver solver) {
-        boolean repair;
-        if (!dfslimit.isMet(limit)) {
-            current = copen.length;
-            repair = super.repair(solver);
-        } else {
-            extractOpenRightBranches(solver);
-            repair = true;
-        }
-        return repair;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This methods extracts and stores all open right branches for future exploration
-     * @param solver reference to the solver
-     */
     protected void extractOpenRightBranches(Solver solver) {
-        // update parameters for restarts
-        if (nodesRecompute > 0) {
-            double ratio = nodesRecompute * 1.d / solver.getNodeCount();
-            if (ratio > b && Z <= N) {
-                Z *= 2;
-            } else if (ratio < a && Z >= 2) {
-                Z /= 2;
-            }
-        }
-        limit += Z;
-        // then start the extraction of open right branches
-        int i = compareSubpath(solver);
-        if(i < _unkopen.size()) {
-            extractOB(solver, i);
-        }
-        // finally, get the best ORB to keep up the search
-        Open next = opens.poll();
-        while (next != null && !isValid(next.currentBound())) {
-            next = opens.poll();
-        }
-        if (next != null) {
-            copen = next.toArray();
-            // the decision in 0 is the last taken, then the array us reversed
-            ArrayUtils.reverse(copen);
-            current = 0;
-            nodesRecompute = solver.getNodeCount() + copen.length;
-        } else{
-            // to be sure not to use the previous path
-            current = copen.length;
-        }
-        // then do the restart
-        solver.restart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +171,7 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
         //
         int i = 0;
         int I = Math.min(_unkopen.size(), copen.length);
-        while(i < I && copen[i].isEquivalentTo(_unkopen.get(i))){
+        while (i < I && copen[i].isEquivalentTo(_unkopen.get(i))) {
             i++;
         }
         return i;
@@ -240,17 +183,15 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
      * @param i the index of the decision, in _unkopen, that stops the loop
      */
     private void extractOB(Solver solver, int i) {
-//        Decision stopAt = solver.getDecisionPath().getDecision(_unkopen.get(i).getPosition()-1);
-        int stopAt = _unkopen.get(i).getPosition()-1;
+        //        Decision stopAt = solver.getDecisionPath().getDecision(_unkopen.get(i).getPosition()-1);
+        int stopAt = _unkopen.get(i).getPosition() - 1;
         // then, goes up in the search tree, and detect open nodes
         solver.getEnvironment().worldPop();
         DecisionPath dp = solver.getDecisionPath();
         int bound;
         Decision decision = dp.getLastDecision();
         while (decision.getPosition() != stopAt) {
-            bound = isMinimization ?
-                    objectiveManager.getObjective().getLB() :
-                    objectiveManager.getObjective().getUB();
+            bound = isMinimization ? objectiveManager.getObjective().getLB() : objectiveManager.getObjective().getUB();
             if (decision.hasNext() && isValid(bound)) {
                 opens.add(new Open(decision, dp, bound, isMinimization));
             }
@@ -266,9 +207,7 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
      * @return true if bound is valid wrt the best known so far.
      */
     private boolean isValid(int bound) {
-        return isMinimization ?
-                bound < objectiveManager.getBestUB().intValue() :
-                bound > objectiveManager.getBestLB().intValue();
+        return isMinimization ? bound < objectiveManager.getBestUB().intValue() : bound > objectiveManager.getBestLB().intValue();
     }
 
     /**
@@ -280,10 +219,12 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
          * List of open decisions
          */
         private List<Decision> path;
+
         /**
          * store the current lower bound of the decision path for minimization
          */
         private int currentBound;
+
         /**
          * 1 for minimization, -1 for maximization
          */
@@ -305,48 +246,28 @@ public class MoveBinaryHBFS extends MoveBinaryDFS {
                     d.buildNext();
                 }
                 path.add(d);
-                decision = decisionPath.getDecision(decision.getPosition() -1);
+                decision = decisionPath.getDecision(decision.getPosition() - 1);
             }
             this.currentBound = currentBound;
             this.minimization = (byte) (minimization ? 1 : -1);
         }
 
-        /**
-         * Return the current decision path that can be extended
-         * @return an array of decisions
-         */
         public Decision[] toArray() {
-            return path.toArray(new Decision[0]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Return the current bound of this open right branch
-         * @return the current bound of this
-         */
         public int currentBound() {
-            return currentBound;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int compareTo(Open o) {
-            // the minimum lower bound
-            int clb = minimization * (currentBound - o.currentBound);
-            if (clb == 0) {
-                // the maximum depth
-                return (o.path.size() - path.size());
-            } else {
-                return clb;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder st = new StringBuilder();
-            st.append('[').append(currentBound).append(']');
-            for(int i = path.size() - 1;i > -1 ; i--){
-                st.append(path.get(i)).append(',');
-            }
-            return st.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

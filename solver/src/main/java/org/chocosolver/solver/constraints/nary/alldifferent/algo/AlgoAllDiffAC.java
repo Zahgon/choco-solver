@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,7 +17,6 @@ import org.chocosolver.util.graphOperations.connectivity.StrongConnectivityFinde
 import org.chocosolver.util.objects.graphs.DirectedGraph;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetType;
-
 import java.util.BitSet;
 
 /**
@@ -29,7 +28,7 @@ import java.util.BitSet;
  * <p/>
  * Keeps track of previous matching for further calls
  * <p/>
- * 
+ *
  * @author Jean-Guillaume Fages
  */
 public class AlgoAllDiffAC {
@@ -37,28 +36,37 @@ public class AlgoAllDiffAC {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     int n, n2;
+
     DirectedGraph digraph;
+
     int[] matching;
+
     int[] nodeSCC;
+
     BitSet free;
+
     StrongConnectivityFinder SCCfinder;
+
     // for augmenting matching (BFS)
     private int[] father;
+
     private BitSet in;
+
     TIntIntHashMap map;
+
     int[] fifo;
+
     protected IntVar[] vars;
+
     ICause aCause;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     public AlgoAllDiffAC(IntVar[] variables, ICause cause) {
         this.vars = variables;
-		aCause = cause;
+        aCause = cause;
         n = vars.length;
         matching = new int[n];
         for (int i = 0; i < n; i++) {
@@ -87,23 +95,20 @@ public class AlgoAllDiffAC {
         SCCfinder = new StrongConnectivityFinder(digraph);
     }
 
-    protected void makeDigraph(){
-        digraph = new DirectedGraph(n2 + 1, SetType.BITSET, false);
+    protected void makeDigraph() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     public boolean propagate() throws ContradictionException {
-        findMaximumMatching();
-        return filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // Initialization
     //***********************************************************************************
-
     private void findMaximumMatching() throws ContradictionException {
         for (int i = 0; i < n2; i++) {
             digraph.getSuccOf(i).clear();
@@ -132,7 +137,7 @@ public class AlgoAllDiffAC {
             tryToMatch(i);
         }
         for (int i = 0; i < n; i++) {
-            matching[i] = digraph.getPredOf(i).isEmpty()?-1:digraph.getPredOf(i).iterator().next();
+            matching[i] = digraph.getPredOf(i).isEmpty() ? -1 : digraph.getPredOf(i).iterator().next();
         }
     }
 
@@ -148,7 +153,7 @@ public class AlgoAllDiffAC {
                 tmp = father[tmp];
             }
         } else {
-            vars[0].instantiateTo(vars[0].getLB()-1,aCause);
+            vars[0].instantiateTo(vars[0].getLB() - 1, aCause);
         }
     }
 
@@ -179,54 +184,26 @@ public class AlgoAllDiffAC {
     //***********************************************************************************
     // PRUNING
     //***********************************************************************************
-
     void buildSCC() {
-        if (n2 > n * 2) {
-            digraph.removeNode(n2);
-            digraph.addNode(n2);
-            for (int i = n; i < n2; i++) {
-                if (free.get(i)) {
-                    digraph.addArc(i, n2);
-                } else {
-                    digraph.addArc(n2, i);
-                }
-            }
-        }
-        SCCfinder.findAllSCC();
-        nodeSCC = SCCfinder.getNodesSCC();
-        digraph.removeNode(n2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void distinguish() {
-        // void
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean filterVar(int i) throws ContradictionException {
-        boolean filter =false;
-        IntVar v = vars[i];
-        int ub = v.getUB();
-        for (int k = v.getLB(); k <= ub; k = v.nextValue(k)) {
-            int j = map.get(k);
-            if (nodeSCC[i] != nodeSCC[j]) {
-                if (matching[i] == j) {
-                    filter |= v.instantiateTo(k, aCause);
-                } else {
-                    filter |= v.removeValue(k, aCause);
-                    digraph.removeArc(i, j);
-                }
-            }
-        }
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean filter() throws ContradictionException {
-        boolean filter =false;
+        boolean filter = false;
         distinguish();
         buildSCC();
         int j, ub;
         IntVar v;
         for (int i = 0; i < n; i++) {
-            filter|=filterVar(i);
+            filter |= filterVar(i);
         }
         for (int i = 0; i < n; i++) {
             v = vars[i];

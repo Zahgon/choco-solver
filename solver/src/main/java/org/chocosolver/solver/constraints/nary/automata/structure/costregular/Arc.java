@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,18 +31,16 @@ public class Arc extends org.chocosolver.solver.constraints.nary.automata.struct
     }
 
     public String toString() {
-        return value + "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getObjectIdx() {
-        return orig.state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Arc clone() throws CloneNotSupportedException {
-        Arc arc = (Arc) super.clone();
-        arc.cost = cost;
-        return arc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

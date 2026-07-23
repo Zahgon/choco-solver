@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -31,45 +31,29 @@ import org.chocosolver.solver.variables.Variable;
 public final class ContradictionException extends Exception {
 
     public ICause c;
+
     public Variable v;
+
     public String s;
 
     public ContradictionException() {
-//        does not call super() on purpose
+        //        does not call super() on purpose
         c = Cause.Null;
         v = null;
         s = null;
     }
 
-    /**
-     * Throws the unique <code>ContradictionException</code> filled with the specified parameters.
-     *
-     * @param c the constraint at the origin of the contradiction
-     * @param v the variable concerned by the contradiction
-     * @param s the message to print
-     * @return ContradictionException the filled exception
-     */
     public ContradictionException set(ICause c, Variable v, String s) {
-        assert c != null;
-        this.c = c;
-        this.v = v;
-        this.s = s;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public String toString() {
-        return "CONTRADICTION (" + (c == null ? "" : c.toString() + ", ") + v + ") : " + s;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public synchronized Throwable fillInStackTrace() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -24,8 +24,11 @@ import org.chocosolver.solver.variables.Variable;
 public class IbexDecision extends Decision<Variable> {
 
     private static final long serialVersionUID = -4723411613242027369L;
+
     private IbexHandler handler;
+
     private Model model;
+
     /**
      * Create an decision based on an {@link RealVar}
      */
@@ -37,32 +40,25 @@ public class IbexDecision extends Decision<Variable> {
 
     @Override
     public Object getDecisionValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void apply() throws ContradictionException {
-        boolean init = branch == 1;
-        if(handler.nextSolution(init)){
-            max_branching++;
-            handler.injectDomain();
-        }else{
-            // failure
-            model.getSolver().throwsException(this, null, "ibex");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void free() {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public boolean inUse(){
-        return branch > 0;
+    public boolean inUse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Delegate to Ibex ...";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

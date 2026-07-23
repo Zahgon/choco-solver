@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.solver.learn.ExplanationForSignedClause;
 import org.chocosolver.solver.learn.Implications;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.util.objects.ValueSortedMap;
-
 import java.util.function.Consumer;
 
 /**
@@ -23,15 +22,18 @@ import java.util.function.Consumer;
  * @since 26/08/11
  */
 public enum Cause implements ICause {
-    Null{
+
+    Null {
+
         @Override
         public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications implicationGraph, int pivot) {
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void forEachIntVar(Consumer<IntVar> action) {
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
+
 }

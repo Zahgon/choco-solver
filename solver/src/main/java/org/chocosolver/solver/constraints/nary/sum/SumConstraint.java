@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,6 +21,7 @@ import org.chocosolver.solver.constraints.Propagator;
  * @since 28/06/2016.
  */
 public class SumConstraint extends Constraint {
+
     /**
      * Make a new constraint defined as a set of given propagators
      *
@@ -30,17 +31,8 @@ public class SumConstraint extends Constraint {
         super(ConstraintsName.SUM, propagator);
     }
 
-    /**
-     * The only reason this class exists
-     *
-     * @return an accurate opposite constraint
-     */
     @Override
     protected Constraint makeOpposite() {
-        if (propagators[0] instanceof PropSum) {
-            PropSum me = (PropSum) propagators[0];
-            return new SumConstraint(me.opposite());
-        } else
-            return super.makeOpposite();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

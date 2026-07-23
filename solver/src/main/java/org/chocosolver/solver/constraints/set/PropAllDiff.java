@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 16:36
  */
-
 package org.chocosolver.solver.constraints.set;
 
 import org.chocosolver.solver.constraints.Propagator;
@@ -33,13 +32,11 @@ public class PropAllDiff extends Propagator<SetVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Ensures that all sets are different
      *
@@ -53,76 +50,29 @@ public class PropAllDiff extends Propagator<SetVar> {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        for (int i = 0; i < n; i++) {
-            if (vars[i].isInstantiated()) {
-                propagate(i, 0);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idx, int mask) throws ContradictionException {
-        if (vars[idx].isInstantiated()) {
-            int s = vars[idx].getUB().size();
-            for (int i = 0; i < n; i++) {
-                if (i != idx) {
-                    int sei = vars[i].getUB().size();
-                    int ski = vars[i].getLB().size();
-                    if (ski >= s - 1 && sei <= s + 1) {
-                        int nbSameInKer = 0;
-                        int diff = -1;
-                        ISetIterator iter = vars[idx].getLB().iterator();
-                        while (iter.hasNext()) {
-                            int j = iter.nextInt();
-                            if (vars[i].getLB().contains(j)) {
-                                nbSameInKer++;
-                            } else {
-                                diff = j;
-                            }
-                        }
-                        if (nbSameInKer == s) {
-                            if (sei == s) { // check diff
-                                fails(); // TODO: could be more precise, for explanation purpose
-                            } else if (sei == s + 1 && ski < sei) { // force other (if same elements in ker)
-                                iter = vars[i].getUB().iterator();
-                                while (iter.hasNext())
-                                    vars[i].force(iter.nextInt(), this);
-                            }
-                        } else if (sei == s && nbSameInKer == s - 1) { // remove other (if same elements in ker)
-                            if (vars[i].getUB().contains(diff)) {
-                                vars[i].remove(diff, this);
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        for (int i = 0; i < n; i++) {
-            if (!vars[i].isInstantiated()) {
-                return ESat.UNDEFINED;
-            }
-            for (int i2 = i + 1; i2 < n; i2++) {
-                if (same(i, i2)) {
-                    return ESat.FALSE;
-                }
-            }
-        }
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean same(int i, int i2) {
-        if (vars[i].getUB().size() < vars[i2].getLB().size()) return false;
-        if (vars[i2].getUB().size() < vars[i].getLB().size()) return false;
+        if (vars[i].getUB().size() < vars[i2].getLB().size())
+            return false;
+        if (vars[i2].getUB().size() < vars[i].getLB().size())
+            return false;
         if (vars[i].isInstantiated() && vars[i2].isInstantiated()) {
             ISetIterator iter = vars[i].getLB().iterator();
-            while (iter.hasNext()){
+            while (iter.hasNext()) {
                 if (!vars[i2].getUB().contains(iter.nextInt())) {
                     return false;
                 }
@@ -131,5 +81,4 @@ public class PropAllDiff extends Propagator<SetVar> {
         }
         return false;
     }
-
 }

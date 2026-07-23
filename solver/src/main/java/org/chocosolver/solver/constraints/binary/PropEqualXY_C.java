@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -30,18 +30,22 @@ import org.chocosolver.util.procedure.IntProcedure;
  * @author Charles Prud'homme, Jean-Guillaume Fages
  * @since 1 oct. 2010
  */
-
 public final class PropEqualXY_C extends Propagator<IntVar> {
 
     private IntVar x, y;
+
     private final int cste;
+
     // incremental filtering of enumerated domains
     private boolean bothEnumerated;
+
     private IIntDeltaMonitor[] idms;
+
     private IntProcedure rem_proc;
+
     private int indexToFilter;
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     public PropEqualXY_C(IntVar[] vars, int c) {
         super(vars, PropagatorPriority.BINARY, true);
         this.x = vars[0];
@@ -58,50 +62,17 @@ public final class PropEqualXY_C extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        if (vars[0].hasEnumeratedDomain() && vars[1].hasEnumeratedDomain())
-            return IntEventType.all();
-        else
-            return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        updateBounds();
-        // ensure that, in case of enumerated domains, holes are also propagated
-        if (bothEnumerated) {
-            int ub = x.getUB();
-            for (int val = x.getLB(); val <= ub; val = x.nextValue(val)) {
-                if (!y.contains(cste - val)) {
-                    x.removeValue(val, this);
-                }
-            }
-            ub = y.getUB();
-            for (int val = y.getLB(); val <= ub; val = y.nextValue(val)) {
-                if (!x.contains(cste - val)) {
-                    y.removeValue(val, this);
-                }
-            }
-            idms[0].unfreeze();
-            idms[1].unfreeze();
-        }
-        if (x.isInstantiated()) {
-            assert (y.isInstantiated());
-            setPassive();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        updateBounds();
-        if (x.isInstantiated()) {
-            assert (y.isInstantiated());
-            setPassive();
-        } else if (bothEnumerated) {
-            indexToFilter = 1 - varIdx;
-            idms[varIdx].freeze();
-            idms[varIdx].forEachRemVal(rem_proc);
-            idms[varIdx].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("StatementWithEmptyBody")
@@ -112,59 +83,26 @@ public final class PropEqualXY_C extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        if ((x.getUB() + y.getUB() < cste) ||
-                (x.getLB() + y.getLB() > cste) ||
-                x.hasEnumeratedDomain() && y.hasEnumeratedDomain() && !match())
-            return ESat.FALSE;
-        else if (x.isInstantiated() &&
-                y.isInstantiated() &&
-                (x.getValue() + y.getValue() == cste))     // <nj> was false
-            return ESat.TRUE;
-        else
-            return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private boolean match() {
         int lb = x.getLB();
         int ub = x.getUB();
         for (; lb <= ub; lb = x.nextValue(lb)) {
-            if (y.contains(cste - lb)) return true;
+            if (y.contains(cste - lb))
+                return true;
         }
         return false;
     }
 
     @Override
-    public void explain(ExplanationForSignedClause explanation,
-                        ValueSortedMap<IntVar> front,
-                        Implications ig, int p) {
-        IntIterableRangeSet set0, set1, set2;
-        boolean isPivot;
-        if (isPivot = (ig.getIntVarAt(p) == vars[0])) { // case a. (see javadoc)
-            set1 = explanation.getComplementSet(vars[1]);
-            set0 = explanation.getRootSet(vars[0]);
-            set2 = explanation.getSet(vars[1]);
-            set2.times(-1);
-            set2.plus(cste);
-            set0.retainAll(set2);
-            explanation.returnSet(set2);
-        } else { // case b. (see javadoc)
-            assert ig.getIntVarAt(p) == vars[1];
-            set0 = explanation.getComplementSet(vars[0]);
-            set1 = explanation.getRootSet(vars[1]);
-            set2 = explanation.getSet(vars[0]);
-            set2.times(-1);
-            set2.plus(cste);
-            set1.retainAll(set2);
-            explanation.returnSet(set2);
-        }
-        explanation.addLiteral(vars[0], set0, isPivot);
-        explanation.addLiteral(vars[1], set1, !isPivot);
+    public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return vars[0] + " + " + vars[1] + " = " + cste;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

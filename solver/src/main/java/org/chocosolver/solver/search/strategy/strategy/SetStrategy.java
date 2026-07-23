@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -27,15 +27,16 @@ public class SetStrategy extends AbstractStrategy<SetVar> {
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * How a variable is selected
      */
     protected VariableSelector<SetVar> varSelector;
+
     /**
      * How a value is selected
      */
     protected SetValueSelector valSelector;
+
     /**
      * A decision operator
      */
@@ -44,7 +45,6 @@ public class SetStrategy extends AbstractStrategy<SetVar> {
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Generic strategy to branch on set variables
      *
@@ -57,30 +57,24 @@ public class SetStrategy extends AbstractStrategy<SetVar> {
         super(scope);
         varSelector = varS;
         valSelector = valS;
-        operator = enforceFirst ? DecisionOperatorFactory.makeSetForce(): DecisionOperatorFactory.makeSetRemove();
+        operator = enforceFirst ? DecisionOperatorFactory.makeSetForce() : DecisionOperatorFactory.makeSetRemove();
     }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
-    public boolean init(){
-        return true;
+    public boolean init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<SetVar> getDecision() {
-        SetVar variable = varSelector.getVariable(vars);
-        return computeDecision(variable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Decision<SetVar> computeDecision(SetVar s) {
-        if (s == null) {
-            return null;
-        }
-        assert !s.isInstantiated();
-        return s.getModel().getSolver().getDecisionPath().makeSetDecision(s, operator, valSelector.selectValue(s));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

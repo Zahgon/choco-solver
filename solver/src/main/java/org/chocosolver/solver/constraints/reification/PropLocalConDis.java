@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.constraints.reification;
 
 import gnu.trove.map.hash.TIntObjectHashMap;
-
 import org.chocosolver.memory.IStateInt;
 import org.chocosolver.solver.constraints.Propagator;
 import org.chocosolver.solver.constraints.PropagatorPriority;
@@ -20,7 +19,6 @@ import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeSet;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableSetUtils;
-
 import java.util.BitSet;
 
 /**
@@ -42,18 +40,22 @@ public class PropLocalConDis extends Propagator<IntVar> {
      * Constraints in disjunction
      */
     Propagator<IntVar>[][] propagators;
+
     /**
      * Index of the last propagators not wrong
      */
     IStateInt idx;
+
     /**
      * Store cardinality of variables before a try
      */
     final int[] cardinalities;
+
     /**
      * Store the union of domain of modified variables
      */
     TIntObjectHashMap<IntIterableRangeSet> domains;
+
     /**
      * Cardinality of domains (external to limit GC)
      */
@@ -69,33 +71,12 @@ public class PropLocalConDis extends Propagator<IntVar> {
         cardinalities = new int[vars.length];
         domains = new TIntObjectHashMap<>();
         toUnion = new BitSet();
-        idx = model.getEnvironment().makeInt(propagators.length-1);
+        idx = model.getEnvironment().makeInt(propagators.length - 1);
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        do {
-            // a fix point needs to be reached
-            for (int i = 0; i < vars.length; i++) {
-                cardinalities[i] = vars[i].getDomainSize();
-                if (domains.get(i) != null) {
-                    domains.get(i).clear();
-                }
-            }
-            toUnion.clear();
-            for (int i = idx.get(); i >= 0; i--) {
-                if (propagate(propagators[i], i)) {
-                    int last = idx.add(-1) + 1;
-                    if (last > i) {
-                        Propagator<IntVar>[] tmp = propagators[i];
-                        propagators[i] = propagators[last];
-                        propagators[last] = tmp;
-                    }
-                }else if(toUnion.cardinality() == 0){
-                    break;
-                }
-            }
-        } while (applyDeductions());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,14 +87,14 @@ public class PropLocalConDis extends Propagator<IntVar> {
     private boolean applyDeductions() throws ContradictionException {
         boolean change = false;
         int id = idx.get();
-        if(id < 0){
+        if (id < 0) {
             this.fails();
         }
         // push domains
         for (int p = toUnion.nextSetBit(0); p >= 0; p = toUnion.nextSetBit(p + 1)) {
             change |= vars[p].removeAllValuesBut(domains.get(p), this);
         }
-        if(id == 0){
+        if (id == 0) {
             setPassive();
             for (int p = 0; p < propagators[0].length; p++) {
                 assert (propagators[0][p].isReifiedAndSilent());
@@ -137,9 +118,9 @@ public class PropLocalConDis extends Propagator<IntVar> {
         boolean fails = false;
         // make a backup world
         model.getEnvironment().worldPush();
-//        System.out.printf("%sTry %s for %s\n", pad("", solver.getEnvironment().getWorldIndex(), "."), vars[b].getName(), this);
+        //        System.out.printf("%sTry %s for %s\n", pad("", solver.getEnvironment().getWorldIndex(), "."), vars[b].getName(), this);
         try {
-            for(int i  = 0; i < props.length; i++) {
+            for (int i = 0; i < props.length; i++) {
                 props[i].setReifiedTrue();
                 props[i].propagate(PropagatorEventType.CUSTOM_PROPAGATION.getMask());
             }
@@ -173,7 +154,8 @@ public class PropLocalConDis extends Propagator<IntVar> {
                     toUnion.set(i);
                 }
             }
-        } else { // only iterate over previously modified variables
+        } else {
+            // only iterate over previously modified variables
             for (int p = toUnion.nextSetBit(0); p >= 0; p = toUnion.nextSetBit(p + 1)) {
                 // check if domain has changed
                 if (cardinalities[p] > vars[p].getDomainSize()) {
@@ -190,35 +172,11 @@ public class PropLocalConDis extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        /*int zero = 0, one = 0;
-        for (int i = 0; i < propagators.length; i++) {
-            int _zero = 0, _one = 0;
-            for (int j = 0; j < propagators[i].length; j++) {
-                switch (propagators[i][j].isEntailed()) {
-                    case TRUE:
-                        _one++;
-                        break;
-                    case FALSE:
-                        _zero++;
-                        break;
-                    case UNDEFINED:
-                        break;
-                }
-            }
-            if (_zero == propagators[i].length) zero++;
-            if (_one > 0) one++;
-        }
-        if (zero == propagators.length) {
-            return ESat.FALSE;
-        } else if (one > 0) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;*/
-        return ESat.TRUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ConstructiveDisjunction";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

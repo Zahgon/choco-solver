@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,8 +11,6 @@ package org.chocosolver.memory.structure;
 
 import org.chocosolver.memory.IEnvironment;
 import org.chocosolver.memory.IStateInt;
-
-
 
 /**
  */
@@ -72,55 +70,30 @@ public final class BasicIndexedBipartiteSet {
     }
 
     public final int size() {
-        return size - first.get() + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final boolean isEmpty() {
-        return first.get() == size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final int add() {
-        if (list.length == size) {
-            increaseSize();
-        }
-        list[size] = size;
-        position[list[size]] = size;
-        size++;
-        return size - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void swap(final int object) {
-        final int idxToSwap = position[object];
-        if (idxToSwap == first.get()) {
-            first.add(1);
-        } else {
-            final int temp = list[first.get()];
-            list[first.get()] = object;
-            list[idxToSwap] = temp;
-            position[object] = first.get();
-            position[temp] = idxToSwap;
-            first.add(1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int get(final int index) {
-        return list[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the bundle in which the i^h object is placed.
-     * <code>true</code> means IN, the object can be swapped
-     * <code>false</code> means OUT, the object is already swapped
-     *
-     * @param i index of the object
-     * @return a boolean value: true means can be swapped, false otherwise
-     */
     public boolean bundle(int i) {
-        return position[i] >= first.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public boolean contains(int i){
-        return bundle(i);
+    public boolean contains(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

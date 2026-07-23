@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,74 +21,50 @@ import org.chocosolver.util.objects.setDataStructures.ISetIterator;
  */
 public class DefaultCumulFilter extends CumulFilter {
 
-	//***********************************************************************************
-	// VARIABLES
-	//***********************************************************************************
+    //***********************************************************************************
+    // VARIABLES
+    //***********************************************************************************
+    private CumulFilter time, sweep, nrj, heights, disjTaskInter;
 
-	private CumulFilter time, sweep, nrj, heights, disjTaskInter;
+    //***********************************************************************************
+    // CONSTRUCTORS
+    //***********************************************************************************
+    public DefaultCumulFilter(int nbMaxTasks) {
+        super(nbMaxTasks);
+        nrj = Cumulative.Filter.NRJ.make(nbMaxTasks);
+    }
 
-	//***********************************************************************************
-	// CONSTRUCTORS
-	//***********************************************************************************
+    //***********************************************************************************
+    // METHODS
+    //***********************************************************************************
+    public void filter(IntVar[] s, IntVar[] d, IntVar[] e, IntVar[] h, IntVar capa, ISet tasks, Propagator<IntVar> aCause) throws ContradictionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public DefaultCumulFilter(int nbMaxTasks) {
-		super(nbMaxTasks);
-		nrj = Cumulative.Filter.NRJ.make(nbMaxTasks);
-	}
+    //***********************************************************************************
+    // Lazy creation (saves memory)
+    //***********************************************************************************
+    private CumulFilter getTime() {
+        if (time == null)
+            time = Cumulative.Filter.TIME.make(nbMaxTasks);
+        return time;
+    }
 
-	//***********************************************************************************
-	// METHODS
-	//***********************************************************************************
+    private CumulFilter getSweep() {
+        if (sweep == null)
+            sweep = Cumulative.Filter.SWEEP.make(nbMaxTasks);
+        return sweep;
+    }
 
-	public void filter(IntVar[] s, IntVar[] d, IntVar[] e, IntVar[] h, IntVar capa, ISet tasks, Propagator<IntVar> aCause) throws ContradictionException {
-		int min = Integer.MAX_VALUE;
-		int max = Integer.MIN_VALUE;
-		boolean hInst = true;
-		ISetIterator tIter = tasks.iterator();
-		while (tIter.hasNext()){
-			int t = tIter.nextInt();
-			min = Math.min(min, s[t].getLB());
-			max = Math.max(max, e[t].getUB());
-			hInst &= h[t].isInstantiated();
-		}
-		if (max - min < tasks.size() * tasks.size()) {
-			getTime().filter(s, d, e, h, capa, tasks, aCause);
-		} else {
-			getSweep().filter(s, d, e, h, capa, tasks, aCause);
-			if (!hInst) {
-				getHeights().filter(s, d, e, h, capa, tasks, aCause);
-			}
-		}
-		nrj.filter(s, d, e, h, capa, tasks, aCause);
-		// only propagated on less than 50 tasks (too costly otherwise)
-		if (tasks.size() < 50) {
-			if (capa.isInstantiatedTo(1)) {
-				getDisjTaskInter().filter(s, d, e, h, capa, tasks, aCause);
-			}
-		}
-	}
+    private CumulFilter getHeights() {
+        if (heights == null)
+            heights = Cumulative.Filter.HEIGHTS.make(nbMaxTasks);
+        return heights;
+    }
 
-	//***********************************************************************************
-	// Lazy creation (saves memory)
-	//***********************************************************************************
-
-	private CumulFilter getTime() {
-		if(time==null)time = Cumulative.Filter.TIME.make(nbMaxTasks);
-		return time;
-	}
-
-	private CumulFilter getSweep() {
-		if(sweep==null)sweep = Cumulative.Filter.SWEEP.make(nbMaxTasks);
-		return sweep;
-	}
-
-	private CumulFilter getHeights() {
-		if(heights==null)heights = Cumulative.Filter.HEIGHTS.make(nbMaxTasks);
-		return heights;
-	}
-
-	private CumulFilter getDisjTaskInter() {
-		if(disjTaskInter==null)disjTaskInter = Cumulative.Filter.DISJUNCTIVE_TASK_INTERVAL.make(nbMaxTasks);
-		return disjTaskInter;
-	}
+    private CumulFilter getDisjTaskInter() {
+        if (disjTaskInter == null)
+            disjTaskInter = Cumulative.Filter.DISJUNCTIVE_TASK_INTERVAL.make(nbMaxTasks);
+        return disjTaskInter;
+    }
 }

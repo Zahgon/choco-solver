@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -34,13 +34,11 @@ public class PropAllDiffAC extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     protected AlgoAllDiffAC filter;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * AllDifferent constraint for integer variables
      * enables to control the cardinality of the matching
@@ -49,23 +47,19 @@ public class PropAllDiffAC extends Propagator<IntVar> {
      */
     public PropAllDiffAC(IntVar[] variables, boolean fast) {
         super(variables, PropagatorPriority.QUADRATIC, false);
-        this.filter = fast ?
-            new AlgoAllDiffACFast(variables, this):
-            new AlgoAllDiffAC(variables, this);
+        this.filter = fast ? new AlgoAllDiffACFast(variables, this) : new AlgoAllDiffAC(variables, this);
     }
 
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        filter.propagate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        return ESat.TRUE; // redundant propagator (used with PropAllDiffInst)
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

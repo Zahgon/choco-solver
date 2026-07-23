@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,14 +12,12 @@ package org.chocosolver.solver.search.strategy.strategy;
 import gnu.trove.list.TIntList;
 import gnu.trove.list.array.TIntArrayList;
 import gnu.trove.map.hash.TIntIntHashMap;
-
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.search.loop.monitors.IMonitorContradiction;
 import org.chocosolver.solver.search.strategy.decision.Decision;
 import org.chocosolver.solver.search.strategy.decision.RootDecision;
 import org.chocosolver.solver.variables.Variable;
-
 import java.util.*;
 
 /**
@@ -36,7 +34,6 @@ public class ConflictOrderingSearch<V extends Variable> extends AbstractStrategy
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     /**
      * The target solver
      */
@@ -46,22 +43,27 @@ public class ConflictOrderingSearch<V extends Variable> extends AbstractStrategy
      * The main strategy declared in the solver
      */
     private AbstractStrategy<V> mainStrategy;
+
     /**
      * Store the variables in conflict
      */
     List<V> vars;
+
     /**
      * Get the position of a variable (thanks to its ID) in {@code #vars}
      */
     private TIntIntHashMap var2pos;
+
     /**
      * Get the position of the variable just before the variable 'i' wrt the stamp
      */
     TIntList prev;
+
     /**
      * Get the position of the variable just after the variable 'i' wrt the stamp
      */
     TIntList next;
+
     /**
      * position, in {@code #vars}, of the last variable in conflict
      */
@@ -72,7 +74,6 @@ public class ConflictOrderingSearch<V extends Variable> extends AbstractStrategy
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Creates a conflict-ordering search
      *
@@ -95,116 +96,41 @@ public class ConflictOrderingSearch<V extends Variable> extends AbstractStrategy
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public boolean init() {
-        if(model.getSolver().getSearchMonitors().contains(this)) {
-            model.getSolver().plugMonitor(this);
-        }
-        return mainStrategy.init();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        this.mainStrategy.remove();
-        if(model.getSolver().getSearchMonitors().contains(this)) {
-            model.getSolver().unplugMonitor(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public Decision<V> getDecision() {
-        V decVar = firstNotInst();
-        if (decVar != null) {
-            Decision d = mainStrategy.computeDecision(decVar);
-            if (d != null) {
-                return d;
-            }
-        }
-        return mainStrategy.getDecision();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // Monitor
     //***********************************************************************************
-
-
     @Override
     public void onContradiction(ContradictionException cex) {
-        //noinspection unchecked
-        Decision<V> dec = model.getSolver().getDecisionPath().getLastDecision();
-        if(dec != RootDecision.ROOT) {
-            if (scope.contains(dec.getDecisionVariable())) {
-                stampIt(dec.getDecisionVariable());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void stampIt(V cftVar) {
-        int id = cftVar.getId();
-        int pos = var2pos.get(id);
-        if (pos == -1) {
-            // first, declare cftVar
-            pos = vars.size();
-            vars.add(cftVar);
-            var2pos.put(id, pos);
-            // then retrieve lcft
-            if (pcft > -1) {
-                next.add(-1);
-                next.set(pcft, pos);
-                prev.add(pcft);
-            } else {
-                assert pos == 0;
-                prev.add(-1);
-                next.add(-1);
-            }
-        } else if (pos != pcft) {
-            int p = prev.get(pos);
-            int n = next.get(pos);
-            if (p > -1) {
-                next.set(p, n);
-            }
-            next.set(pcft, pos);
-            next.set(pos, -1);
-            if (n > -1) {
-                prev.set(n, p);
-            }
-            prev.set(pos, pcft);
-        }
-        pcft = pos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     //***********************************************************************************
-
     V firstNotInst() {
-        int p = pcft;
-        V v;
-        while (p > -1) {
-            v = vars.get(p);
-            if (!v.isInstantiated()) {
-                return vars.get(p);
-            }
-            p = prev.get(p);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    boolean check(){
-        boolean ok = true;
-        int first = -1;
-        for(int i = 0; i < vars.size() && ok; i++){
-            int p = prev.get(i);
-            int n = next.get(i);
-            ok = (i == pcft && n == -1) || prev.get(n) == i;
-            ok &= p == -1 || next.get(p) == i;
-            if(p == -1){
-                ok &= first == -1;
-                first = i;
-            }
-        }
-        return ok;
+    boolean check() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

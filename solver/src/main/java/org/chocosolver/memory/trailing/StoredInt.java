@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -11,7 +11,6 @@ package org.chocosolver.memory.trailing;
 
 import org.chocosolver.memory.IStateInt;
 import org.chocosolver.memory.trailing.trail.IStoredIntTrail;
-
 
 /**
  * A class implementing backtrackable int.
@@ -28,25 +27,13 @@ public class StoredInt extends IStateInt {
     public StoredInt(final EnvironmentTrailing env, final int i) {
         super(env, i);
         myTrail = env.getIntTrail();
-        if(env.fakeHistoryNeeded()){
+        if (env.fakeHistoryNeeded()) {
             myTrail.buildFakeHistory(this, i, timeStamp);
         }
     }
 
-    /**
-     * Modifies the value and stores if needed the former value on the
-     * trailing stack.
-     */
     @Override
     public final void set(final int y) {
-        if (y != currentValue) {
-            final int wi = environment.getWorldIndex();
-            if (this.timeStamp < wi) {
-                myTrail.savePreviousState(this, currentValue, timeStamp);
-                timeStamp = wi;
-            }
-            currentValue = y;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

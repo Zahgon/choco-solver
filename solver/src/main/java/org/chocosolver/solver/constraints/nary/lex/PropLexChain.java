@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -64,62 +64,22 @@ public class PropLexChain extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            for (int i = 0; i < N; i++) {
-                UB[M - 1][i] = x[M - 1][i].getUB();
-            }
-
-            for (int i = M - 2; i >= 0; i--) {
-                computeUB(x[i], UB[i + 1], UB[i]);
-            }
-
-            for (int i = 0; i < N; i++) {
-                LB[0][i] = x[0][i].getLB();
-            }
-
-            for (int i = 1; i < M; i++) {
-                computeLB(x[i], LB[i - 1], LB[i]);
-            }
-        }
-        for (int i = 0; i < M; i++) {
-            boundsLex(LB[i], x[i], UB[i]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        int vec_idx = idxVarInProp % M;
-        if (IntEventType.isDecupp(mask)) {
-            for (int i = 0; i < N; i++) {
-                UB[vec_idx][i] = x[vec_idx][i].getUB();
-            }
-            for (int i = vec_idx - 1; i >= 0; i--) {
-                computeUB(x[i], UB[i + 1], UB[i]);
-            }
-        }
-        if (IntEventType.isInclow(mask)) {
-            for (int i = 0; i < N; i++) {
-                LB[vec_idx][i] = x[vec_idx][i].getLB();
-            }
-
-            for (int i = vec_idx + 1; i < M; i++) {
-                computeLB(x[i], LB[i - 1], LB[i]);
-            }
-        }
-        forcePropagate(PropagatorEventType.FULL_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (isCompletelyInstantiated()) {
-            return ESat.eval(checkTuple(0));
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +91,8 @@ public class PropLexChain extends Propagator<IntVar> {
      * @return true iff lexChain(xi,x(i+1)) && lexChain(x(i+1),..,xk)
      */
     private boolean checkTuple(int i) {
-        if (i == x.length - 1) return true;
+        if (i == x.length - 1)
+            return true;
         int index = N * i;
         for (int j = 0; j < N; j++, index++) {
             if (vars[index].getValue() > vars[index + N].getValue())
@@ -142,9 +103,7 @@ public class PropLexChain extends Propagator<IntVar> {
         return (!strict) && checkTuple(i + 1);
     }
 
-
     /////////////////////////////
-
     /**
      * Filtering algorithm for between(a,x,b)
      * Ensures that x is  lexicographically greater than  a and less than  b if strict is false
@@ -228,7 +187,6 @@ public class PropLexChain extends Propagator<IntVar> {
                 beta = i;
             }
             i++;
-
         }
         if (!strict) {
             if (i == N || a[i] < x[i].getUB()) {
@@ -254,16 +212,15 @@ public class PropLexChain extends Propagator<IntVar> {
      */
     private void computeUB(IntVar[] x, int[] b, int[] u) throws ContradictionException {
         int alpha = computeAlpha(x, b);
-        if (alpha == -1) fails();
+        if (alpha == -1)
+            fails();
         for (int i = 0; i < N; i++) {
             if (i < alpha) {
                 u[i] = b[i];
             } else if (i == alpha) {
                 u[i] = x[i].previousValue(b[i]);
-
             } else {
                 u[i] = x[i].getUB();
-
             }
         }
     }
@@ -281,13 +238,13 @@ public class PropLexChain extends Propagator<IntVar> {
      */
     private void computeLB(IntVar[] x, int[] a, int[] lower) throws ContradictionException {
         int beta = computeBeta(x, a);
-        if (beta == -1) fails();
+        if (beta == -1)
+            fails();
         for (int i = 0; i < N; i++) {
             if (i < beta) {
                 lower[i] = a[i];
             } else if (i == beta) {
                 lower[i] = x[i].nextValue(a[i]);
-
             } else {
                 lower[i] = x[i].getLB();
             }

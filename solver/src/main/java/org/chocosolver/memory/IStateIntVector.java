@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -9,12 +9,10 @@
  */
 package org.chocosolver.memory;
 
-
-
 /**
  * Describes an search vector with states (describing some history of the data structure).
  */
-public abstract class IStateIntVector  {
+public abstract class IStateIntVector {
 
     /**
      * Minimal capacity of a vector
@@ -31,19 +29,15 @@ public abstract class IStateIntVector  {
      */
     protected IStateInt size;
 
-
     /**
      * The current environment.
      */
     protected final IEnvironment environment;
 
-
     public IStateIntVector(IEnvironment env, int initialSize, int initialValue) {
         int initialCapacity = MIN_CAPACITY;
-
         if (initialCapacity < initialSize)
             initialCapacity = initialSize;
-
         this.environment = env;
         this.elementData = new int[initialCapacity];
         for (int i = 0; i < initialSize; i++) {
@@ -52,14 +46,11 @@ public abstract class IStateIntVector  {
         this.size = env.makeInt(initialSize);
     }
 
-
     public IStateIntVector(IEnvironment env, int[] entries) {
         int initialCapacity = MIN_CAPACITY;
         int initialSize = entries.length;
-
         if (initialCapacity < initialSize)
             initialCapacity = initialSize;
-
         this.environment = env;
         this.elementData = new int[initialCapacity];
         System.arraycopy(entries, 0, this.elementData, 0, initialSize);
@@ -67,7 +58,7 @@ public abstract class IStateIntVector  {
     }
 
     protected boolean rangeCheck(int index) {
-        return index < size.get() && index >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,15 +68,8 @@ public abstract class IStateIntVector  {
      */
     public abstract void add(int i);
 
-    /**
-     * access an element without any bound check
-     *
-     * @param index index of the element
-     * @return the value
-     */
     public int quickGet(int index) {
-        assert rangeCheck(index);
-        return elementData[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

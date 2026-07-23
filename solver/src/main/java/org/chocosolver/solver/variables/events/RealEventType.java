@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,34 +21,30 @@ package org.chocosolver.solver.variables.events;
  */
 public enum RealEventType implements IEventType {
 
-    VOID(0),
-    INCLOW(1),
-    DECUPP(2),
-    BOUND(3);
+    VOID(0), INCLOW(1), DECUPP(2), BOUND(3);
 
     private final int mask;
 
-	RealEventType(int mask) {
+    RealEventType(int mask) {
         this.mask = mask;
     }
 
     @Override
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //******************************************************************************************************************
     //******************************************************************************************************************
-
     public static boolean isBound(int mask) {
-        return (mask & BOUND.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isInclow(int mask) {
-        return (mask & INCLOW.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isDecupp(int mask) {
-        return (mask & DECUPP.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -25,13 +25,13 @@ public final class IntDomainLast implements IntValueSelector {
      * The last solution found
      */
     private Solution lastSolution;
+
     /**
      * The default value selector
      */
     private IntValueSelector mainSelector;
 
     private BiPredicate<IntVar, Integer> condition;
-
 
     /**
      * Create a value selector that returns the value in the last solution. If no solution was found
@@ -42,37 +42,22 @@ public final class IntDomainLast implements IntValueSelector {
      * @param condition condition to force, when return true, or skip, when return false, phase saving.
      * Can be null, in that case will be consider as true.
      */
-    public IntDomainLast(Solution solution, IntValueSelector mainSelector,
-        BiPredicate<IntVar, Integer> condition) {
+    public IntDomainLast(Solution solution, IntValueSelector mainSelector, BiPredicate<IntVar, Integer> condition) {
         this.lastSolution = solution;
         this.mainSelector = mainSelector;
-        if(condition == null){
+        if (condition == null) {
             this.condition = (var, val) -> true;
-        }else {
+        } else {
             this.condition = condition;
         }
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public int selectValue(IntVar var) {
-        if (lastSolution.exists()) {
-            int value = lastSolution.getIntVal(var);
-            if (relevant(var, value) && condition.test(var, value)) {
-                return value;
-            }
-        }
-        return mainSelector.selectValue(var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean relevant(IntVar var, int value) {
-        return (
-            (var.hasEnumeratedDomain() && var.contains(value))
-                || (!var.hasEnumeratedDomain() &&
-                (var.getLB() == value || var.getUB() == value))
-        );
+        return ((var.hasEnumeratedDomain() && var.contains(value)) || (!var.hasEnumeratedDomain() && (var.getLB() == value || var.getUB() == value)));
     }
 }
-

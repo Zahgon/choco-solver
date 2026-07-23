@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,12 +28,14 @@ public abstract class ViewDeltaMonitor implements IIntDeltaMonitor {
 
         @Override
         public void execute(int i) {
-            values.add(i);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private IIntDeltaMonitor deltamonitor;
+
     private TIntArrayList values;
+
     private Filler filler;
 
     public ViewDeltaMonitor(IIntDeltaMonitor deltamonitor) {
@@ -44,36 +46,28 @@ public abstract class ViewDeltaMonitor implements IIntDeltaMonitor {
 
     @Override
     public void freeze() {
-        this.deltamonitor.freeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unfreeze() {
-        this.deltamonitor.unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemVal(SafeIntProcedure proc) {
-        values.clear();
-        deltamonitor.forEachRemVal(filler);
-        for (int v = 0; v < values.size(); v++) {
-            proc.execute(transform(values.toArray()[v]));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void forEachRemVal(IntProcedure proc) throws ContradictionException {
-        values.clear();
-        deltamonitor.forEachRemVal(filler);
-        for (int v = 0; v < values.size(); v++) {
-            proc.execute(transform(values.toArray()[v]));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-   	public int sizeApproximation(){
-   		return deltamonitor.sizeApproximation();
-   	}
+    public int sizeApproximation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     protected abstract int transform(int value);
 }

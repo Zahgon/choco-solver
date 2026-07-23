@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -19,7 +19,6 @@ import org.chocosolver.util.objects.setDataStructures.ISet;
 import org.chocosolver.util.objects.setDataStructures.ISetIterator;
 import org.chocosolver.util.objects.setDataStructures.SetFactory;
 import org.chocosolver.util.objects.setDataStructures.SetType;
-
 import static org.chocosolver.solver.constraints.PropagatorPriority.UNARY;
 import static org.chocosolver.util.tools.ArrayUtils.concat;
 
@@ -34,54 +33,43 @@ public class PropKLoops extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     // number of nodes
     private int n;
+
     // offset (usually 0 but 1 with MiniZinc)
     private int offSet;
+
     // uninstantiated variables that can be loops
     private ISet possibleLoops;
+
     private IStateInt nbMinLoops;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
-	/**
-	 * Incremental propagator which restricts the number of loops:
-	 * |{succs[i]=i+offSet}| = nbLoops
-	 *
-	 * @param succs array of integer variables
-	 * @param offSet offset
-	 * @param nbLoops integer variable
-	 */
-	public PropKLoops(IntVar[] succs, int offSet, IntVar nbLoops) {
-		super(concat(succs, nbLoops), UNARY, true);
-		this.n = succs.length;
-		this.offSet = offSet;
-		IEnvironment environment = model.getEnvironment();
-		this.possibleLoops = SetFactory.makeStoredSet(SetType.BIPARTITESET, 0, model);
-		this.nbMinLoops = environment.makeInt();
-	}
+    /**
+     * Incremental propagator which restricts the number of loops:
+     * |{succs[i]=i+offSet}| = nbLoops
+     *
+     * @param succs array of integer variables
+     * @param offSet offset
+     * @param nbLoops integer variable
+     */
+    public PropKLoops(IntVar[] succs, int offSet, IntVar nbLoops) {
+        super(concat(succs, nbLoops), UNARY, true);
+        this.n = succs.length;
+        this.offSet = offSet;
+        IEnvironment environment = model.getEnvironment();
+        this.possibleLoops = SetFactory.makeStoredSet(SetType.BIPARTITESET, 0, model);
+        this.nbMinLoops = environment.makeInt();
+    }
 
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        possibleLoops.clear();
-        nbMinLoops.set(0);
-        for (int i = 0; i < n; i++) {
-            if (vars[i].contains(i + offSet)) {
-                if (vars[i].isInstantiated()) {
-                    nbMinLoops.add(1);
-                } else {
-                    possibleLoops.add(i);
-                }
-            }
-        }
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void filter() throws ContradictionException {
@@ -116,40 +104,11 @@ public class PropKLoops extends Propagator<IntVar> {
 
     @Override
     public void propagate(int idV, int mask) throws ContradictionException {
-        if (idV < n) {
-            if (possibleLoops.contains(idV)) {
-                if (vars[idV].contains(idV + offSet)) {
-                    if (vars[idV].isInstantiated()) {
-                        nbMinLoops.add(1);
-                        possibleLoops.remove(idV);
-                    }
-                } else {
-                    possibleLoops.remove(idV);
-                }
-            }
-        }
-        filter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        int nbMax = 0;
-        int nbMin = 0;
-        for (int i = 0; i < n; i++) {
-            if (vars[i].contains(i + offSet)) {
-                nbMax++;
-                if (vars[i].isInstantiated()) {
-                    nbMin++;
-                }
-            }
-        }
-        if (vars[n].getLB() > nbMax || vars[n].getUB() < nbMin) {
-            return ESat.FALSE;
-        }
-        if (nbMin == nbMax && vars[n].isInstantiated()) {
-            return ESat.TRUE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

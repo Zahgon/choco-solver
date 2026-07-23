@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,14 +23,6 @@ public class RealDomainMiddle implements RealValueSelector {
 
     @Override
     public double selectValue(RealVar var) {
-        double low = var.getLB();
-        if (low == Double.NEGATIVE_INFINITY) low = -Double.MAX_VALUE;
-        double upp = var.getUB();
-        if (upp == Double.POSITIVE_INFINITY) upp = Double.MAX_VALUE;
-        double r = (low + upp) / 2.0;
-        if (r <= low || r >= upp) {
-            throw new SolverException("RealDomainMiddle: find a value outside current domain!");
-        }
-        return r;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

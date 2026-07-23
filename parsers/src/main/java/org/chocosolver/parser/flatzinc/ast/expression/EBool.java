@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,11 +26,11 @@ public final class EBool extends Expression {
     public final boolean value;
 
     public static final EBool instanceTrue = new EBool(true);
+
     public static final EBool instanceFalse = new EBool(false);
 
     public static EBool make(boolean value) {
-        if (value) return instanceTrue;
-        else return instanceFalse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EBool(boolean value) {
@@ -40,51 +40,51 @@ public final class EBool extends Expression {
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int intValue() {
-        return value ? 1 : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[] toIntArray() {
-        return new int[]{intValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean boolValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean[] toBoolArray() {
-        return new boolean[]{boolValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar boolVarValue(Model model) {
-        return intValue() == 1 ? model.boolVar(true) : model.boolVar(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar[] toBoolVarArray(Model model) {
-        return new BoolVar[]{boolVarValue(model)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar intVarValue(Model model) {
-        return model.intVar(intValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntVar[] toIntVarArray(Model solver) {
-        return new IntVar[]{intVarValue(solver)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int[][] toIntMatrix() {
-        return new int[][]{{intValue()}};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

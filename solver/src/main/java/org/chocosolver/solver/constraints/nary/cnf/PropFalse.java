@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -29,32 +29,31 @@ import org.chocosolver.util.objects.ValueSortedMap;
 public class PropFalse extends Propagator<BoolVar> {
 
     public PropFalse(BoolVar zero) {
-        super(new BoolVar[]{zero}, PropagatorPriority.UNARY, false);
+        super(new BoolVar[] { zero }, PropagatorPriority.UNARY, false);
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        fails();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.all();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return java.lang.Boolean.FALSE.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        return ESat.FALSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

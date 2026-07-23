@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -43,246 +43,160 @@ public final class BoolNotView extends IntView<BoolVar> implements BoolVar {
 
     @Override
     public ESat getBooleanValue() {
-        return ESat.not(var.getBooleanValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean setToTrue(ICause cause) throws ContradictionException {
-        return instantiateTo(1, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean setToFalse(ICause cause) throws ContradictionException {
-        return instantiateTo(0, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeValue(int value, ICause cause) throws ContradictionException {
-        return contains(value) && instantiateTo(1 - value, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeValues(IntIterableSet values, ICause cause) throws ContradictionException {
-        boolean hasChanged = false;
-        if (values.contains(0)) {
-            hasChanged = instantiateTo(1, cause);
-        }
-        if (values.contains(1)) {
-            hasChanged = instantiateTo(0, cause);
-        }
-        return hasChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeAllValuesBut(IntIterableSet values, ICause cause) throws ContradictionException {
-        boolean hasChanged = false;
-        if (!values.contains(0)) {
-            hasChanged = instantiateTo(1, cause);
-        }
-        if (!values.contains(1)) {
-            hasChanged = instantiateTo(0, cause);
-        }
-        return hasChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeInterval(int from, int to, ICause cause) throws ContradictionException {
-        boolean hasChanged = false;
-        if (from <= to && from <= 1 && to >= 0) {
-            if (from == 1) {
-                hasChanged = instantiateTo(1, cause);
-            } else if (to == 0) {
-                hasChanged = instantiateTo(0, cause);
-            } else {
-                instantiateTo(2, cause);
-            }
-        }
-        return hasChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean instantiateTo(int value, ICause cause) throws ContradictionException {
-        if (!this.contains(value)) {
-            model.getSolver().getEventObserver().instantiateTo(this, value, cause, getLB(), getUB());
-            this.contradiction(cause, MSG_INST);
-        } else if (!isInstantiated()) {
-            model.getSolver().getEventObserver().instantiateTo(this, value, cause, getLB(), getUB());
-            notifyPropagators(IntEventType.INSTANTIATE, cause);
-            return var.instantiateTo(1 - value, this);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateLowerBound(int value, ICause cause) throws ContradictionException {
-        return value > 0 && instantiateTo(value, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateUpperBound(int value, ICause cause) throws ContradictionException {
-        return value < 1 && instantiateTo(value, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateBounds(int lb, int ub, ICause cause) throws ContradictionException {
-        boolean hasChanged = false;
-        if (lb > 1) {
-            var.instantiateTo(-1, cause);
-        } else if (ub < 0) {
-            var.instantiateTo(2, cause);
-        } else {
-            if (lb == 1) {
-                hasChanged = instantiateTo(1, cause);
-            } else if (ub == 0) {
-                hasChanged = instantiateTo(0, cause);
-            }
-        }
-        return hasChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(int value) {
-        return var.contains(1 - value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInstantiatedTo(int value) {
-        return var.isInstantiatedTo(1 - value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getValue() {
-        int v = var.getValue();
-        return 1 - v;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLB() {
-        if (var.isInstantiated()) {
-            return getValue();
-        } else return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getUB() {
-        if (var.isInstantiated()) {
-            return getValue();
-        } else return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int nextValue(int v) {
-        if (v < 0 && contains(0)) {
-            return 0;
-        }
-        return v <= 0 && contains(1) ? 1 : Integer.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int nextValueOut(int v) {
-        int lb = 0, ub = 1;
-        if (var.isInstantiated()) {
-            lb = ub = getValue();
-        }
-        if (lb - 1 <= v && v <= ub) {
-            return ub + 1;
-        } else {
-            return v + 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previousValue(int v) {
-        if (v > 1 && contains(1)) {
-            return 1;
-        }
-        return v >= 1 && contains(0) ? 0 : Integer.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previousValueOut(int v) {
-        int lb = 0, ub = 1;
-        if (var.isInstantiated()) {
-            lb = ub = getValue();
-        }
-        if (lb <= v && v <= ub + 1) {
-            return lb - 1;
-        } else {
-            return v - 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IIntDeltaMonitor monitorDelta(ICause propagator) {
-        var.createDelta();
-        if (var.getDelta() == NoDelta.singleton) {
-            return IIntDeltaMonitor.Default.NONE;
-        }
-        return new ViewDeltaMonitor(var.monitorDelta(propagator)) {
-
-            @Override
-            protected int transform(int value) {
-                return 1 - value;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EvtScheduler createScheduler() {
-        return new BoolEvtScheduler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return "not(" + var + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar not() {
-        return var;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void _setNot(BoolVar not) {
-        assert not == var;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNot() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLit() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNot() {
-        return !var.isNot();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNot(boolean isNot) {
-        assert isNot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTypeAndKind() {
-        return Variable.VIEW | Variable.BOOL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void justifyEvent(IntEventType mask, int one, int two, int three) {
-        assert mask == IntEventType.INSTANTIATE;
-        model.getSolver().getEventObserver().instantiateTo(this, 1 - one, this, 0, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void explain(ExplanationForSignedClause explanation, ValueSortedMap<IntVar> front, Implications ig, int p) {
-        IntVar pivot = ig.getIntVarAt(p);
-        boolean thisPivot = (this == pivot);
-        int value = thisPivot ? getValue() : 1 - getValue();
-        explanation.addLiteral(this, explanation.getFreeSet(value), thisPivot);
-        explanation.addLiteral(var, explanation.getFreeSet(value), !thisPivot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

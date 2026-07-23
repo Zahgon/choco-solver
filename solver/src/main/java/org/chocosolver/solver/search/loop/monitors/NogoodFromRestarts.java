@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -78,33 +78,12 @@ public class NogoodFromRestarts implements IMonitorRestart {
 
     @Override
     public void beforeRestart() {
-        extractNogoodFromPath(png.getModel().getSolver().getDecisionPath());
-        nogoodStealer.nogoodStealing(png.getModel(), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public void extractNogoodFromPath(DecisionPath decisionPath) {
-        assert decisions.isEmpty();
-        decisionPath.transferInto(decisions, false);
-        int d = decisions.size();
-        Decision<Variable> decision;
-        int[] lits = new int[d];
-        int i = 0;
-        while (!decisions.isEmpty()) {
-            decision = decisions.pollFirst();
-            int lit = asLit(decision);
-            if (decision.hasNext() || decision.getArity() == 1) {
-                lits[i++] = lit;
-            } else {
-                if (i == 0) {
-                    // value can be removed permanently from var!
-                    png.addLearnt(lit);
-                } else {
-                    lits[i] = lit;
-                    png.addLearnt(Arrays.copyOf(lits, i + 1));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,18 +95,10 @@ public class NogoodFromRestarts implements IMonitorRestart {
     private <V extends Variable> int asLit(Decision<V> decision) {
         if (decision instanceof IntDecision) {
             IntDecision id = (IntDecision) decision;
-            return asLit(
-                nogoodStealer.getById(id.getDecisionVariable(), png.getModel()), 
-                id.getDecOp(),
-                id.getDecisionValue()
-            );
+            return asLit(nogoodStealer.getById(id.getDecisionVariable(), png.getModel()), id.getDecOp(), id.getDecisionValue());
         } else if (decision instanceof SetDecision) {
             SetDecision id = (SetDecision) decision;
-            return asLit(
-                nogoodStealer.getById(id.getDecisionVariable(), png.getModel()), 
-                id.getDecOp(),
-                id.getDecisionValue()
-            );
+            return asLit(nogoodStealer.getById(id.getDecisionVariable(), png.getModel()), id.getDecOp(), id.getDecisionValue());
         } else {
             throw new UnsupportedOperationException("Cannot deal with such decision: " + decision);
         }

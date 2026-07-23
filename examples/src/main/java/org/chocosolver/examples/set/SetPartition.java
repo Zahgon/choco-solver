@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 14/01/13
  * Time: 18:25
  */
-
 package org.chocosolver.examples.set;
 
 import org.chocosolver.examples.AbstractProblem;
@@ -30,58 +29,17 @@ import org.chocosolver.solver.variables.SetVar;
  */
 public class SetPartition extends AbstractProblem {
 
-	private SetVar x, y, z, universe;
-	private IntVar sum;
+    private SetVar x, y, z, universe;
 
-	@Override
-	public void buildModel() {
-		model = new Model();
+    private IntVar sum;
 
-		///////////////
-		// VARIABLES //
-		///////////////
+    @Override
+    public void buildModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// x initial domain
-		int[] x_envelope = new int[]{1, 3, 2, 8}; // not necessarily ordered
-		int[] x_kernel = new int[]{1};
-		x = model.setVar("x", x_kernel, x_envelope);
-		// y initial domain
-		int[] y_envelope = new int[]{2, 6, 7};
-		y = model.setVar("y", new int[]{}, y_envelope);
-		// z initial domain
-		int[] z_envelope = new int[]{2, 1, 3, 5, 7, 12};
-		int[] z_kernel = new int[]{2};
-		z = model.setVar("z", z_kernel, z_envelope);
-		// universe initial domain (note that the universe is a variable)
-		int[] universe_envelope = new int[]{1, 2, 3, 5, 7, 8, 42};
-		universe = model.setVar("universe", new int[]{}, universe_envelope);
-		// sum variable
-		sum = model.intVar("sum of universe", 12, 19, true);
-
-		/////////////////
-		// CONSTRAINTS //
-		/////////////////
-
-		// partition constraint
-		model.partition(new SetVar[]{x, y, z}, universe).post();
-		// forbid empty sets
-		model.nbEmpty(new SetVar[]{x, y, z, universe}, model.intVar(0)).post();
-		// restricts the sum of elements in universe
-		model.sum(universe, sum).post();
-	}
-
-	@Override
-	public void solve() {
-		// find the optimum
-		model.setObjective(false, sum);
-		while(model.getSolver().solve()){
-			System.out.println("new solution found");
-			System.out.println(x);
-			System.out.println(y);
-			System.out.println(z);
-			System.out.println(universe);
-			System.out.println(sum);
-		}
-	}
-
+    @Override
+    public void solve() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

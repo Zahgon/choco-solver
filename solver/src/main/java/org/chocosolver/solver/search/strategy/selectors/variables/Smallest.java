@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,21 +23,11 @@ public class Smallest implements VariableSelector<IntVar>, VariableEvaluator<Int
 
     @Override
     public IntVar getVariable(IntVar[] variables) {
-        int small_idx = -1;
-        int small_value = Integer.MAX_VALUE;
-        for (int idx = 0; idx < variables.length; idx++) {
-            int dsize = variables[idx].getDomainSize();
-            int lower = variables[idx].getLB();
-            if (dsize > 1 && lower < small_value) {
-                small_value = lower;
-                small_idx = idx;
-            }
-        }
-        return small_idx > -1 ? variables[small_idx] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double evaluate(IntVar variable) {
-        return variable.getLB();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

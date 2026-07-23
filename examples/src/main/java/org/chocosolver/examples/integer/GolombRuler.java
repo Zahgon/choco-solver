@@ -1,7 +1,7 @@
 /*
  * This file is part of examples, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@ import org.chocosolver.examples.AbstractProblem;
 import org.chocosolver.solver.Model;
 import org.chocosolver.solver.variables.IntVar;
 import org.kohsuke.args4j.Option;
-
 import static java.lang.System.out;
 import static org.chocosolver.solver.search.strategy.Search.inputOrderLBSearch;
 
@@ -35,56 +34,27 @@ public class GolombRuler extends AbstractProblem {
     private int m = 10;
 
     IntVar[] ticks;
-    IntVar[] diffs;
-    IntVar[][] m_diffs;
 
+    IntVar[] diffs;
+
+    IntVar[][] m_diffs;
 
     @Override
     public void buildModel() {
-        model = new Model("GolombRuler");
-        ticks = model.intVarArray("a", m, 0, (m < 31) ? (1 << (m + 1)) - 1 : 9999, false);
-
-        model.arithm(ticks[0], "=", 0).post();
-
-        for (int i = 0; i < m - 1; i++) {
-            model.arithm(ticks[i + 1], ">", ticks[i]).post();
-        }
-
-        diffs = model.intVarArray("d", (m * m - m) / 2, 0, (m < 31) ? (1 << (m + 1)) - 1 : 9999, false);
-        m_diffs = new IntVar[m][m];
-        for (int k = 0, i = 0; i < m - 1; i++) {
-            for (int j = i + 1; j < m; j++, k++) {
-                // d[k] is m[j]-m[i] and must be at least sum of first j-i integers
-                // <cpru 04/03/12> it is worth adding a constraint instead of a view
-                model.scalar(new IntVar[]{ticks[j], ticks[i]}, new int[]{1, -1}, "=", diffs[k]).post();
-                model.arithm(diffs[k], ">=", (j - i) * (j - i + 1) / 2).post();
-                model.arithm(diffs[k], "-", ticks[m - 1], "<=", -((m - 1 - j + i) * (m - j + i)) / 2).post();
-                model.arithm(diffs[k], "<=", ticks[m - 1], "-", ((m - 1 - j + i) * (m - j + i)) / 2).post();
-                m_diffs[i][j] = diffs[k];
-            }
-        }
-        model.allDifferent(diffs, "BC").post();
-
-        // break symetries
-        if (m > 2) {
-            model.arithm(diffs[0], "<", diffs[diffs.length - 1]).post();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configureSearch() {
-        model.getSolver().setSearch(inputOrderLBSearch(ticks));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void solve() {
-        model.setObjective(false, (IntVar) model.getVars()[m - 1]);
-        while (model.getSolver().solve()) {
-            out.println("New solution found : " + model.getVars()[m - 1]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        new GolombRuler().execute(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

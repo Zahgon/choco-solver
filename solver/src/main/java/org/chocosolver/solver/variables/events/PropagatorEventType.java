@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -21,29 +21,26 @@ package org.chocosolver.solver.variables.events;
  */
 public enum PropagatorEventType implements IEventType {
 
-	VOID(0),
-	CUSTOM_PROPAGATION(1),
-	FULL_PROPAGATION(2);
+    VOID(0), CUSTOM_PROPAGATION(1), FULL_PROPAGATION(2);
 
-	private final int mask;
+    private final int mask;
 
-	PropagatorEventType(int mask) {
-		this.mask = mask;
-	}
+    PropagatorEventType(int mask) {
+        this.mask = mask;
+    }
 
-	@Override
-	public int getMask() {
-		return mask;
-	}
+    @Override
+    public int getMask() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	//******************************************************************************************************************
-	//******************************************************************************************************************
+    //******************************************************************************************************************
+    //******************************************************************************************************************
+    public static boolean isFullPropagation(int mask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static boolean isFullPropagation(int mask) {
-		return (mask & FULL_PROPAGATION.mask) != 0;
-	}
-
-	public static boolean isCustomPropagation(int mask) {
-		return (mask & CUSTOM_PROPAGATION.mask) != 0;
-	}
+    public static boolean isCustomPropagation(int mask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

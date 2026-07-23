@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.solver.constraints.extension.nary;
 import gnu.trove.map.hash.TIntObjectHashMap;
 import gnu.trove.set.TIntSet;
 import gnu.trove.set.hash.TIntHashSet;
-
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.exception.SolverException;
 import org.chocosolver.solver.variables.IntVar;
@@ -58,7 +57,6 @@ public class TuplesLargeTable extends LargeRelation {
         lowerbounds = new int[n];
         upperbounds = new int[n];
         feasible = tuples.isFeasible();
-
         blocks = new long[n];
         long totalSize = 1;
         for (int i = 0; i < n; i++) {
@@ -66,13 +64,13 @@ public class TuplesLargeTable extends LargeRelation {
             lowerbounds[i] = vars[i].getLB();
             upperbounds[i] = vars[i].getUB();
             totalSize *= upperbounds[i] - lowerbounds[i] + 1;
-            if (totalSize < 0) { // to prevent from integer overflow
+            if (totalSize < 0) {
+                // to prevent from integer overflow
                 totalSize = -1;
             }
         }
         if ((totalSize / Integer.MAX_VALUE) + 1 < 0 || (totalSize / Integer.MAX_VALUE) + 1 > Integer.MAX_VALUE)
             throw new SolverException("Tuples required too much memory ...");
-
         tables = new TIntObjectHashMap<>();
         int nt = tuples.nbTuples();
         for (int i = 0; i < nt; i++) {
@@ -84,21 +82,11 @@ public class TuplesLargeTable extends LargeRelation {
     }
 
     public boolean checkTuple(int[] tuple) {
-        long address = 0;
-        for (int i = (n - 1); i >= 0; i--) {
-            if ((tuple[i] < lowerbounds[i]) || (tuple[i] > upperbounds[i])) {
-                return false;
-            }
-            address += (tuple[i] - lowerbounds[i]) * blocks[i];
-        }
-        int a = (int) (address % Integer.MAX_VALUE);
-        int t = (int) (address / Integer.MAX_VALUE);
-        TIntSet ts = tables.get(t);
-        return ts != null && ts.contains(a);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConsistent(int[] tuple) {
-        return checkTuple(tuple) == feasible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setTuple(int[] tuple) {
@@ -118,18 +106,6 @@ public class TuplesLargeTable extends LargeRelation {
 
     @Override
     public Tuples convert() {
-        Tuples tuples = new Tuples(feasible);
-        int[] tt = new int[lowerbounds.length];
-        for (TIntSet set : tables.valueCollection()) {
-            for (int add : set.toArray()) {
-                for (int i = (n - 1); i >= 0; i--) {
-                    long t = add / blocks[i];
-                    tt[i] = (int) (t + lowerbounds[i]);
-                    add -= t;
-                }
-            }
-            tuples.add(tt);
-        }
-        return tuples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

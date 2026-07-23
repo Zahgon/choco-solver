@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -26,7 +26,6 @@ import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.procedure.UnaryIntProcedure;
 import org.jgrapht.graph.DirectedMultigraph;
-
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashSet;
@@ -40,8 +39,11 @@ import java.util.HashSet;
 public class PropRegular extends Propagator<IntVar> {
 
     private StoredDirectedMultiGraph graph;
+
     private final IAutomaton automaton;
+
     private final RemProc rem_proc;
+
     private final IIntDeltaMonitor[] idms;
 
     public PropRegular(IntVar[] variables, IAutomaton automaton) {
@@ -57,43 +59,24 @@ public class PropRegular extends Propagator<IntVar> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        assert evtmask == PropagatorEventType.FULL_PROPAGATION.getMask();
-        for (int i = 0; i < idms.length; i++) {
-            idms[i].freeze(); // as the graph was build on initial domain, this is allowed (specific case)
-            idms[i].forEachRemVal(rem_proc.set(i));
-            for (int j = vars[i].getLB(); j <= vars[i].getUB(); j = vars[i].nextValue(j)) {
-                if (!graph.hasSupport(i, j)) {
-                    vars[i].removeValue(j, this);
-                }
-            }
-            idms[i].unfreeze();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        idms[varIdx].freeze();
-        idms[varIdx].forEachRemVal(rem_proc.set(varIdx));
-        idms[varIdx].unfreeze();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        if (this.isCompletelyInstantiated()) {
-            int[] str = new int[vars.length];
-            for (int i = 0; i < vars.length; i++) {
-                str[i] = vars[i].getValue();
-            }
-            return ESat.eval(automaton.run(str));
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     private static class RemProc implements UnaryIntProcedure<Integer> {
 
         private final PropRegular p;
+
         private int idxVar;
 
         public RemProc(PropRegular p) {
@@ -102,65 +85,44 @@ public class PropRegular extends Propagator<IntVar> {
 
         @Override
         public UnaryIntProcedure set(Integer idxVar) {
-            this.idxVar = idxVar;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void execute(int i) throws ContradictionException {
-            p.graph.clearSupports(idxVar, i, p);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Regular").append("(");
-        for (int i = 0; i < vars.length; i++) {
-            if (i > 0) sb.append(", ");
-            Variable var = vars[i];
-            sb.append(var.getName());
-        }
-        sb.append(")");
-        //        sb.append(propagators[0].toString());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //////////////////////
-
     private static StoredDirectedMultiGraph initGraph(IEnvironment environment, IntVar[] vars, IAutomaton auto) {
         int aid = 0;
         int nid = 0;
-
         int[] offsets = new int[vars.length];
         int[] sizes = new int[vars.length];
         int[] starts = new int[vars.length];
-
         int totalSizes = 0;
-
         starts[0] = 0;
         for (int i = 0; i < vars.length; i++) {
             offsets[i] = vars[i].getLB();
             sizes[i] = vars[i].getUB() - vars[i].getLB() + 1;
-            if (i > 0) starts[i] = sizes[i - 1] + starts[i - 1];
+            if (i > 0)
+                starts[i] = sizes[i - 1] + starts[i - 1];
             totalSizes += sizes[i];
         }
-
-
         DirectedMultigraph<Node, Arc> graph;
-
         int n = vars.length;
         graph = new DirectedMultigraph<>(null, null, false);
         ArrayList<HashSet<Arc>> tmp = new ArrayList<>(totalSizes);
-        for (int i = 0; i < totalSizes; i++)
-            tmp.add(new HashSet<>());
-
-
+        for (int i = 0; i < totalSizes; i++) tmp.add(new HashSet<>());
         int i, j, k;
         TIntIterator layerIter;
         TIntIterator qijIter;
-
-
         //forward pass, construct all paths described by the automaton for word of length nbVars.
         TIntHashSet[] layer = new TIntHashSet[n + 1];
         TIntHashSet[] tmpQ = new TIntHashSet[totalSizes];
@@ -190,7 +152,6 @@ public class PropRegular extends Propagator<IntVar> {
                 }
             }
         }
-
         //removing reachable non accepting states
         layerIter = layer[n].iterator();
         while (layerIter.hasNext()) {
@@ -202,9 +163,7 @@ public class PropRegular extends Propagator<IntVar> {
         //backward pass, removing arcs that does not lead to an accepting state
         int nbNodes = auto.getNbStates();
         BitSet mark = new BitSet(nbNodes);
-
         Node[] in = new Node[auto.getNbStates() * (n + 1)];
-
         for (i = n - 1; i >= 0; i--) {
             mark.clear(0, nbNodes);
             int ub = vars[i].getUB();
@@ -221,7 +180,6 @@ public class PropRegular extends Propagator<IntVar> {
                         for (TIntIterator it = nexts.iterator(); it.hasNext(); ) {
                             int qn = it.next();
                             if (layer[i + 1].contains(qn)) {
-
                                 added = true;
                                 Node a = in[i * auto.getNbStates() + k];
                                 if (a == null) {
@@ -229,19 +187,16 @@ public class PropRegular extends Propagator<IntVar> {
                                     in[i * auto.getNbStates() + k] = a;
                                     graph.addVertex(a);
                                 }
-
                                 Node b = in[(i + 1) * auto.getNbStates() + qn];
                                 if (b == null) {
                                     b = new Node(qn, i + 1, nid++);
                                     in[(i + 1) * auto.getNbStates() + qn] = b;
                                     graph.addVertex(b);
                                 }
-
                                 // BEWARE<CPRU>: cost is not required, 0.0 is a default value
                                 Arc arc = new Arc(a, b, j, aid++);
                                 graph.addEdge(a, b, arc);
                                 tmp.get(idx).add(arc);
-
                                 mark.set(k);
                             }
                         }
@@ -252,11 +207,9 @@ public class PropRegular extends Propagator<IntVar> {
             }
             layerIter = layer[i].iterator();
             // If no more arcs go out of a given state in the layer, then we remove the state from that layer
-            while (layerIter.hasNext())
-                if (!mark.get(layerIter.next()))
-                    layerIter.remove();
+            while (layerIter.hasNext()) if (!mark.get(layerIter.next()))
+                layerIter.remove();
         }
         return new StoredDirectedMultiGraph(environment, graph, starts, offsets, totalSizes);
     }
-
 }

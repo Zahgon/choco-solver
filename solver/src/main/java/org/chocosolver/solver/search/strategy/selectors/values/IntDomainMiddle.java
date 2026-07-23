@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.search.strategy.selectors.values;
 
 import org.chocosolver.solver.variables.IntVar;
-
 import java.util.function.ToDoubleFunction;
 
 /**
@@ -31,8 +30,11 @@ public class IntDomainMiddle implements IntValueSelector {
 
     // VARIABLES
     public final static boolean FLOOR = true;
+
     private final static ToDoubleFunction<IntVar> MIDEDEF = var -> (var.getLB() + var.getUB()) / 2.;
+
     private final boolean roundingPolicy;
+
     private final ToDoubleFunction<IntVar> middle;
 
     /**
@@ -49,36 +51,9 @@ public class IntDomainMiddle implements IntValueSelector {
         this.roundingPolicy = roudingPolicy;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressWarnings("PointlessBooleanExpression")
     @Override
     public int selectValue(IntVar var) {
-        double mean = middle.applyAsDouble(var);
-        int value;
-        if (roundingPolicy == FLOOR) {
-            value = (int) Math.floor(mean);
-        } else {
-            value = (int) Math.ceil(mean);
-        }
-        if (var.hasEnumeratedDomain()) {
-            if (!var.contains(value)) {
-                double a = var.previousValue(value);
-                double b = var.nextValue(value);
-                if (mean - a < b - mean) {
-                    return (int) a;
-                } else if (mean - a > b - mean) {
-                    return (int) b;
-                } else { //tie break
-                    if (roundingPolicy == FLOOR) {
-                        return (int) a;
-                    } else {
-                        return (int) b;
-                    }
-                }
-            }
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

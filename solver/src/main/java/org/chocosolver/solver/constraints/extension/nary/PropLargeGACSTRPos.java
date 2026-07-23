@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,7 +16,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet;
-
 import java.util.Arrays;
 import java.util.BitSet;
 
@@ -61,6 +60,7 @@ public class PropLargeGACSTRPos extends PropLargeCSP<TuplesList> {
      * allowed tuples of the constraint
      */
     private IStateInt last;
+
     private int[] listuples;
 
     private IntIterableBitSet vrms;
@@ -71,7 +71,6 @@ public class PropLargeGACSTRPos extends PropLargeCSP<TuplesList> {
         this.futureVars = new BitSet(arity);
         this.gacValues = new BitSet[arity];
         this.nbGacValues = new int[arity];
-
         this.offsets = new int[arity];
         int min = Integer.MAX_VALUE;
         for (int i = 0; i < arity; i++) {
@@ -86,14 +85,12 @@ public class PropLargeGACSTRPos extends PropLargeCSP<TuplesList> {
             listuples[i] = i;
         }
         last = model.getEnvironment().makeInt(listuples.length - 1);
-
         int[][] tt = this.relation.getTupleTable();
         boolean fastBooleanValidCheckAllowed = true;
         // check if all tuples are within the range
         // of the domain and if so set up a faster validity checker
         // that avoids checking original bounds first
-        loop:
-        for (int i = 0; i < tt.length; i++) {
+        loop: for (int i = 0; i < tt.length; i++) {
             for (int j = 0; j < tt[i].length; j++) {
                 int lb = vs[j].getLB();
                 int ub = vs[j].getUB();
@@ -105,7 +102,8 @@ public class PropLargeGACSTRPos extends PropLargeCSP<TuplesList> {
         }
         if (fastBooleanValidCheckAllowed) {
             valcheck = new FastBooleanValidityChecker(arity, vars);
-        } else valcheck = new ValidityChecker(arity, vars);
+        } else
+            valcheck = new ValidityChecker(arity, vars);
     }
 
     public PropLargeGACSTRPos(IntVar[] vs, Tuples tuples) {
@@ -114,20 +112,17 @@ public class PropLargeGACSTRPos extends PropLargeCSP<TuplesList> {
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        valcheck.sortvars();
-        gacstr();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     private void initializeData() {
         //INITIALIZATION
         Arrays.fill(nbGacValues, 0);
@@ -164,14 +159,14 @@ public class PropLargeGACSTRPos extends PropLargeCSP<TuplesList> {
     //* checking if a tuple is valid.
     //*
     //* @param idx : the variable changed
-    private void maintainList(/*int idx*/) {
+    private void maintainList() /*int idx*/
+    {
         int cidx = 0;
         int nLast = last.get();
         while (cidx <= nLast) {
             int idxt = listuples[cidx++];
             int[] tuple = relation.getTuple(idxt);
-
-            if (valcheck.isValid(tuple/*,idx*/)) {
+            if (valcheck.isValid(tuple)) {
                 //extract the supports
                 for (int i = futureVars.nextSetBit(0); i > -1; i = futureVars.nextSetBit(i + 1)) {
                     if (!gacValues[i].get(tuple[i] - offsets[i])) {

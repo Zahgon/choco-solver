@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -23,16 +23,8 @@ import org.chocosolver.solver.variables.IntVar;
  */
 public class IntDomainMedian implements IntValueSelector {
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public int selectValue(IntVar var) {
-		int dz = var.getDomainSize();
-		int median = var.getLB();
-		for (int i = 0; i < dz / 2; i++) {
-			median = var.nextValue(median);
-		}
-		return median;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

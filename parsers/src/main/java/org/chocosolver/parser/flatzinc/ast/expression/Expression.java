@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-parsers, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.parser.flatzinc.ast.expression;
-
 
 import org.chocosolver.parser.Exit;
 import org.chocosolver.solver.Model;
@@ -28,12 +27,22 @@ import org.chocosolver.solver.variables.Variable;
 public abstract class Expression {
 
     public enum EType {
-        ANN, ARR, BOO, IDA, IDE, INT, SET_B, SET_L, STR
+
+        ANN,
+        ARR,
+        BOO,
+        IDA,
+        IDE,
+        INT,
+        SET_B,
+        SET_L,
+        STR
     }
 
-    @SuppressWarnings({"InstantiatingObjectToGetClassObject"})
+    @SuppressWarnings({ "InstantiatingObjectToGetClassObject" })
     protected static final Class int_arr = new int[0].getClass();
-    @SuppressWarnings({"InstantiatingObjectToGetClassObject"})
+
+    @SuppressWarnings({ "InstantiatingObjectToGetClassObject" })
     protected static final Class bool_arr = new boolean[0].getClass();
 
     final EType typeOf;
@@ -43,123 +52,50 @@ public abstract class Expression {
     }
 
     public final EType getTypeOf() {
-        return typeOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the int value of the {@link Expression}
-     *
-     * @return int
-     */
     public int intValue() {
-        Exit.log();
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get array of int of the {@link Expression}
-     *
-     * @return int[]
-     */
     public int[] toIntArray() {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get array of int of the {@link Expression}
-     *
-     * @return int[]
-     */
     public int[][] toIntMatrix() {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the boolean value of the {@link Expression}
-     *
-     * @return boolean
-     */
     public boolean boolValue() {
-        Exit.log();
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get array of int of the {@link Expression}
-     *
-     * @return int[]
-     */
     public boolean[] toBoolArray() {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the {@link BoolVar} of the {@link Expression}
-     *
-     * @param model the Model
-     * @return {@link BoolVar}
-     */
     public BoolVar boolVarValue(Model model) {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get an array of {@link BoolVar}[] of the {@link Expression}
-     *
-     * @param model the Model
-     * @return {@link BoolVar}[]
-     */
     public BoolVar[] toBoolVarArray(Model model) {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the {@link IntVar} of the {@link Expression}
-     *
-     * @param model the Model
-     * @return {@link IntVar}
-     */
     public IntVar intVarValue(Model model) {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get an array of {@link IntVar}[] of the {@link Expression}
-     *
-     * @param solver the Model
-     * @return {@link IntVar}[]
-     */
     public IntVar[] toIntVarArray(Model solver) {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the {@link SetVar} of the {@link Expression}
-     *
-     * @param solver the Model
-     * @return {@link Variable} or {@link Variable}
-     */
     public SetVar setVarValue(Model solver) {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get an array of {@link SetVar}[] of the {@link Expression}
-     *
-     * @param solver the Model
-     * @return {@link SetVar}[]
-     */
     public SetVar[] toSetVarArray(Model solver) {
-        Exit.log();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

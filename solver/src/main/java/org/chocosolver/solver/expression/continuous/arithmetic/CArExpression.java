@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -16,12 +16,10 @@ import org.chocosolver.solver.expression.continuous.relational.BiCReExpression;
 import org.chocosolver.solver.expression.continuous.relational.CReExpression;
 import org.chocosolver.solver.variables.RealVar;
 import org.chocosolver.util.objects.RealInterval;
-
 import java.util.List;
 import java.util.TreeSet;
 
 /**
- *
  * arithmetic expression over reals
  * <p>
  * Project: choco-solver.
@@ -83,146 +81,119 @@ public interface CArExpression extends RealInterval {
      * List of available operator for arithmetic expression
      */
     enum Operator {
+
         /**
          * negation operator
          */
-        NEG {
-        },
+        NEG,
         /**
          * absolute operator
          */
-        ABS {
-        },
+        ABS,
         /**
          * addition operator
          */
-        ADD {
-        },
+        ADD,
         /**
          * subtraction operator
          */
-        SUB {
-        },
+        SUB,
         /**
          * multiplication operator
          */
-        MUL {
-        },
+        MUL,
         /**
          * division operator
          */
-        DIV {
-        },
+        DIV,
         /**
          * square operator
          */
-        SQR {
-        },
+        SQR,
         /**
          * cubic operator
          */
-        CUB {
-        },
+        CUB,
         /**
          * power operator
          */
-        POW {
-        },
+        POW,
         /**
          * min operator
          */
-        MIN {
-        },
+        MIN,
         /**
          * max operator
          */
-        MAX {
-        },
+        MAX,
         /**
          * atan2 operator
          */
-        ATAN2 {
-        },
+        ATAN2,
         /**
          * exponential operator
          */
-        EXP {
-        },
+        EXP,
         /**
          * neperian operator
          */
-        LN {
-        },
+        LN,
         /**
          * square root operator
          */
-        SQRT {
-        },
+        SQRT,
         /**
          * cubic root operator
          */
-        CBRT {
-        },
+        CBRT,
         /**
          * cosine operator
          */
-        COS {
-        },
+        COS,
         /**
          * sine operator
          */
-        SIN {
-        },
+        SIN,
         /**
          * tangent operator
          */
-        TAN {
-        },
+        TAN,
         /**
          * inverse cosine operator
          */
-        ACOS {
-        },
+        ACOS,
         /**
          * inverse sine operator
          */
-        ASIN {
-        },
+        ASIN,
         /**
          * inverse tangent operator
          */
-        ATAN {
-        },
+        ATAN,
         /**
          * hyperbolic cosine operator
          */
-        COSH {
-        },
+        COSH,
         /**
          * hyperbolic sine operator
          */
-        SINH {
-        },
+        SINH,
         /**
          * hyperbolic tangent operator
          */
-        TANH {
-        },
+        TANH,
         /**
          * inverse hyperbolic cosine operator
          */
-        ACOSH {
-        },
+        ACOSH,
         /**
          * inverse hyperbolic sine operator
          */
-        ASINH {
-        },
+        ASINH,
         /**
          * inverse hyperbolic tangent operator
          */
-        ATANH {
-        }
+        ATANH
     }
 
     /**
@@ -232,352 +203,187 @@ public interface CArExpression extends RealInterval {
      */
     RealVar realVar(double precision);
 
-    /**
-     * @return return the expression "-x" where this is "x"
-     */
     default CArExpression neg() {
-        return new UnCArExpression(CArExpression.Operator.NEG, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "|x|" where this is "x"
-     */
     default CArExpression abs() {
-        return new UnCArExpression(CArExpression.Operator.ABS, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x + y" where this is "x"
-     */
     default CArExpression add(double y) {
-        return new BiCArExpression(CArExpression.Operator.ADD, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x + y" where this is "x"
-     */
     default CArExpression add(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.ADD, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x - y" where this is "x"
-     */
     default CArExpression sub(double y) {
-        return new BiCArExpression(CArExpression.Operator.SUB, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x - y" where this is "x"
-     */
     default CArExpression sub(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.SUB, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * @param y a double
-     * @return return the expression "x * y" where this is "x"
-     */
     default CArExpression mul(double y) {
-        return new BiCArExpression(CArExpression.Operator.MUL, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x * y" where this is "x"
-     */
     default CArExpression mul(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.MUL, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x / y" where this is "x"
-     */
     default CArExpression div(double y) {
-        return new BiCArExpression(CArExpression.Operator.DIV, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x / y" where this is "x"
-     */
     default CArExpression div(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.DIV, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x^y" where this is "x"
-     */
     default CArExpression pow(double y) {
-        return new BiCArExpression(CArExpression.Operator.POW, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x ^ y" where this is "x"
-     */
     default CArExpression pow(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.POW, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "min(x, y)" where this is "x"
-     */
     default CArExpression min(double y) {
-        return new BiCArExpression(CArExpression.Operator.MIN, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "min(x, y)" where this is "x"
-     */
     default CArExpression min(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.MIN, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "max(x, y)" where this is "x"
-     */
     default CArExpression max(double y) {
-        return new BiCArExpression(CArExpression.Operator.MAX, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "max(x, y)" where this is "x"
-     */
     default CArExpression max(CArExpression y) {
-        return new BiCArExpression(CArExpression.Operator.MAX, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "atan2(x, y)" where this is "x"
-     */
     default CArExpression atan2(CArExpression y) {
-        return new BiCArExpression(Operator.ATAN2, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "atan2(x, y)" where this is "x"
-     */
     default CArExpression atan2(double y) {
-        return new BiCArExpression(Operator.ATAN2, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "exp(x)" where this is "x"
-     */
     default CArExpression exp() {
-        return new UnCArExpression(Operator.EXP, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "ln(x)" where this is "x"
-     */
     default CArExpression ln() {
-        return new UnCArExpression(Operator.LN, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "x^2" where this is "x"
-     */
     default CArExpression sqr() {
-            return new UnCArExpression(Operator.SQR, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /**
-     * @return return the expression "sqrt(x)" where this is "x"
-     */
     default CArExpression sqrt() {
-        return new UnCArExpression(Operator.SQRT, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "x^3" where this is "x"
-     */
     default CArExpression cub() {
-        return new UnCArExpression(Operator.CUB, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "cbrt(x)" where this is "x"
-     */
     default CArExpression cbrt() {
-        return new UnCArExpression(Operator.CBRT, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "cos(x)" where this is "x"
-     */
     default CArExpression cos() {
-        return new UnCArExpression(Operator.COS, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "sin(x)" where this is "x"
-     */
     default CArExpression sin() {
-        return new UnCArExpression(Operator.SIN, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "tan(x)" where this is "x"
-     */
     default CArExpression tan() {
-        return new UnCArExpression(Operator.TAN, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "acos(x)" where this is "x"
-     */
     default CArExpression acos() {
-        return new UnCArExpression(Operator.ACOS, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "asin(x)" where this is "x"
-     */
     default CArExpression asin() {
-        return new UnCArExpression(Operator.ASIN, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "atan(x)" where this is "x"
-     */
     default CArExpression atan() {
-        return new UnCArExpression(Operator.ATAN, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "cosh(x)" where this is "x"
-     */
     default CArExpression cosh() {
-        return new UnCArExpression(Operator.COSH, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "sinh(x)" where this is "x"
-     */
     default CArExpression sinh() {
-        return new UnCArExpression(Operator.SINH, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "tanh(x)" where this is "x"
-     */
     default CArExpression tanh() {
-        return new UnCArExpression(Operator.TANH, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "acosh(x)" where this is "x"
-     */
     default CArExpression acosh() {
-        return new UnCArExpression(Operator.ACOSH, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "asinh(x)" where this is "x"
-     */
     default CArExpression asinh() {
-        return new UnCArExpression(Operator.ASINH, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return return the expression "atanh(x)" where this is "x"
-     */
     default CArExpression atanh() {
-        return new UnCArExpression(Operator.ATANH, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x < y" where this is "x"
-     */
     default CReExpression lt(double y) {
-        return new BiCReExpression(CReExpression.Operator.LT, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x < y" where this is "x"
-     */
     default CReExpression lt(CArExpression y) {
-        return new BiCReExpression(CReExpression.Operator.LT, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x <= y" where this is "x"
-     */
     default CReExpression le(double y) {
-        return new BiCReExpression(CReExpression.Operator.LE, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x <= y" where this is "x"
-     */
     default CReExpression le(CArExpression y) {
-        return new BiCReExpression(CReExpression.Operator.LE, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an ibt
-     * @return return the expression "x > y" where this is "x"
-     */
     default CReExpression gt(double y) {
-        return new BiCReExpression(CReExpression.Operator.GT, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x > y" where this is "x"
-     */
     default CReExpression gt(CArExpression y) {
-        return new BiCReExpression(CReExpression.Operator.GT, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x >= y" where this is "x"
-     */
     default CReExpression ge(double y) {
-        return new BiCReExpression(CReExpression.Operator.GE, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x >= y" where this is "x"
-     */
     default CReExpression ge(CArExpression y) {
-        return new BiCReExpression(CReExpression.Operator.GE, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y a double
-     * @return return the expression "x = y" where this is "x"
-     */
     default CReExpression eq(double y) {
-        return new BiCReExpression(CReExpression.Operator.EQ, this, this.getModel().realVar(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param y an expression
-     * @return return the expression "x = y" where this is "x"
-     */
     default CReExpression eq(CArExpression y) {
-        return new BiCReExpression(CReExpression.Operator.EQ, this, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

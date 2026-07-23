@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -12,7 +12,6 @@ package org.chocosolver.solver.search.strategy.decision;
 import org.chocosolver.solver.ICause;
 import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.Variable;
-
 import java.io.Serializable;
 
 /**
@@ -35,6 +34,7 @@ public abstract class Decision<E extends Variable> implements ICause, Serializab
      * For unary decision set to 1 , for binary decision, set to 2, ...
      */
     protected int max_branching;
+
     /**
      * Indication of the decision state.
      * 0: not yet applied
@@ -42,10 +42,12 @@ public abstract class Decision<E extends Variable> implements ICause, Serializab
      * 2: refuter once, ...
      */
     protected int branch;
+
     /**
      * Indicate the position of this decision in the decision path.
      */
     private int position;
+
     /**
      * Create a <i>arity</i>-decision.
      * @param arity how many time this decision can be applied (and then refuted)
@@ -54,67 +56,32 @@ public abstract class Decision<E extends Variable> implements ICause, Serializab
         this.max_branching = arity;
     }
 
-    /**
-     * Set the position of this decision in the decision path.
-     * Note that the position a decision is unique.
-     * @param p position of this decision in the decision path
-     */
     public final void setPosition(int p) {
-        this.position = p;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the position of this decision in the decision path
-     * Note that the position a decision is unique.
-     * @return position of this decision in the decision path
-     */
     public final int getPosition() {
-        return position;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return true if the decision can be refuted
-     *
-     * @return true if the decision can be refuted, false otherwise
-     */
     public final boolean hasNext() {
-        return branch < max_branching;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Build the refutation, hasNext() must be called before
-     */
     public final void buildNext() {
-        branch++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the number of branches left to try
-     *
-     * @return number of tries left
-     */
     public final int triesLeft() {
-        return max_branching - branch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Indicate whether or not this decision can be refuted
-     * if set to false, if the decision(e.g. x=3) fails
-     * instead of backtracking once and applying its negation (e.g. x!=3)
-     * the resolver will backtrack twice and negates the previous decision.
-     * @param isRefutable set to false to disable refutation
-     * @return this object
-     */
     public final Decision<E> setRefutable(boolean isRefutable) {
-        max_branching = isRefutable ? 2 : 1;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return number of time a decision can be applied. For unary decision set to 1 , for binary decision, set to 2, ...
-     */
-    public final int getArity(){
-        return max_branching;
+    public final int getArity() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,30 +91,16 @@ public abstract class Decision<E extends Variable> implements ICause, Serializab
      */
     public abstract void apply() throws ContradictionException;
 
-    /**
-     * Force the decision to be in its creation state.
-     */
     public final void rewind() {
-        branch = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reuse the decision
-     * @param var the decision object (commonly a variable)
-     */
     protected void set(E var) {
-        this.var = var;
-        branch = 0;
-        max_branching = 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the variable object involves in the decision
-     *
-     * @return a variable V
-     */
     public final E getDecisionVariable() {
-        return var;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,25 +115,15 @@ public abstract class Decision<E extends Variable> implements ICause, Serializab
      */
     public abstract void free();
 
-    /**
-     * Reverse the decision operator
-     */
     public void reverse() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a copy of this decision
-     */
     public Decision<E> duplicate() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param dec a decision
-     * @return <tt>true</tt> if the two decisions are equivalent (same variable, same operator, same value)
-     */
-    public boolean isEquivalentTo(Decision dec){
-        return false;
+    public boolean isEquivalentTo(Decision dec) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

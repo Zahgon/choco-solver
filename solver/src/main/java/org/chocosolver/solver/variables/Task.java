@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -13,7 +13,6 @@
  * Date: 04/02/13
  * Time: 15:48
  */
-
 package org.chocosolver.solver.variables;
 
 import org.chocosolver.solver.Model;
@@ -25,10 +24,8 @@ import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.solver.variables.view.OffsetView;
 import org.chocosolver.util.objects.ValueSortedMap;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableRangeSet;
-
 import java.util.ArrayList;
 import java.util.function.Consumer;
-
 import static org.chocosolver.util.objects.setDataStructures.iterable.IntIterableSetUtils.unionOf;
 
 /**
@@ -43,14 +40,13 @@ public class Task {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private IntVar start, duration, end;
+
     private IVariableMonitor<IntVar> update;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * Container representing a task:
      * It ensures that: start + duration = end, end being an offset view of start + duration.
@@ -65,7 +61,7 @@ public class Task {
     public Task(Model model, int est, int lst, int d, int ect, int lct) {
         start = model.intVar(est, lst);
         duration = model.intVar(d);
-        if(ect == est+d && lct == lst+d) {
+        if (ect == est + d && lct == lst + d) {
             end = start.getModel().intOffsetView(start, d);
         } else {
             end = model.intVar(ect, lct);
@@ -98,7 +94,7 @@ public class Task {
         start = s;
         duration = start.getModel().intVar(d);
         end = e;
-        if(!isOffsetView(s, d, e)) {
+        if (!isOffsetView(s, d, e)) {
             declareMonitor();
         }
     }
@@ -115,13 +111,13 @@ public class Task {
         start = s;
         duration = d;
         end = e;
-        if(!d.isInstantiated() || !isOffsetView(s, d.getValue(), e)) {
+        if (!d.isInstantiated() || !isOffsetView(s, d.getValue(), e)) {
             declareMonitor();
         }
     }
 
     private static boolean isOffsetView(IntVar s, int d, IntVar e) {
-        if(e instanceof OffsetView) {
+        if (e instanceof OffsetView) {
             OffsetView offsetView = (OffsetView) e;
             return offsetView.cste == d && offsetView.getVariable().equals(s);
         }
@@ -137,7 +133,7 @@ public class Task {
         Model model = start.getModel();
         //noinspection unchecked
         ArrayList<Task> tset = (ArrayList<Task>) model.getHook(Model.TASK_SET_HOOK_NAME);
-        if(tset == null){
+        if (tset == null) {
             tset = new ArrayList<>();
             model.addHook(Model.TASK_SET_HOOK_NAME, tset);
         }
@@ -147,40 +143,30 @@ public class Task {
     //***********************************************************************************
     // METHODS
     //***********************************************************************************
-
-    /**
-     * Applies BC-filtering so that start + duration = end
-     *
-     * @throws ContradictionException thrown if a inconsistency has been detected between start, end and duration
-     */
     public void ensureBoundConsistency() throws ContradictionException {
-        update.onUpdate(start, IntEventType.REMOVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // ACCESSORS
     //***********************************************************************************
-
     public IntVar getStart() {
-        return start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntVar getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntVar getEnd() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IVariableMonitor<IntVar> getMonitor() {
-        return update;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void doExplain(IntVar S, IntVar D, IntVar E,
-        ExplanationForSignedClause clause,
-        ValueSortedMap<IntVar> front,
-        Implications ig, int p) {
+    private static void doExplain(IntVar S, IntVar D, IntVar E, ExplanationForSignedClause clause, ValueSortedMap<IntVar> front, Implications ig, int p) {
         IntVar pivot = ig.getIntVarAt(p);
         IntIterableRangeSet dom;
         dom = clause.getComplementSet(S);
@@ -208,15 +194,13 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task[" +
-            "start=" + start +
-            ", duration=" + duration +
-            ", end=" + end +
-            ']';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class TaskMonitor implements IVariableMonitor<IntVar> {
+
         private final IntVar S, D, E;
+
         private final boolean isEnum;
 
         private TaskMonitor(IntVar S, IntVar D, IntVar E, boolean isEnum) {
@@ -231,34 +215,22 @@ public class Task {
 
         @Override
         public void onUpdate(IntVar var, IEventType evt) throws ContradictionException {
-            boolean fixpoint;
-            do {
-                // start
-                fixpoint = S.updateBounds(E.getLB() - D.getUB(), E.getUB() - D.getLB(), this);
-                // end
-                fixpoint |= E.updateBounds(S.getLB() + D.getLB(), S.getUB() + D.getUB(), this);
-                // duration
-                fixpoint |= D.updateBounds(E.getLB() - S.getUB(), E.getUB() - S.getLB(), this);
-            } while (fixpoint && isEnum);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void explain(ExplanationForSignedClause clause,
-            ValueSortedMap<IntVar> front,
-            Implications ig, int p) {
-            doExplain(S, D, E, clause, front, ig, p);
+        public void explain(ExplanationForSignedClause clause, ValueSortedMap<IntVar> front, Implications ig, int p) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void forEachIntVar(Consumer<IntVar> action) {
-            action.accept(S);
-            action.accept(D);
-            action.accept(E);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "Task["+S.getName()+"+"+D.getName()+"="+E.getName()+"]";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

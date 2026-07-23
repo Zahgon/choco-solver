@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -33,21 +33,16 @@ public class ClauseConstraint extends Constraint {
         clauseStore = (ClauseStore) propagators[0];
     }
 
-    /**
-     * Add a new clause to the clause store, like: (vars[0] ∈ ranges[0]) &or; (vars[1] ∈ ranges[1]) &or; ...
-     * @param vars set of variables
-     * @param ranges set of allowed ranges
-     */
-    public void addClause(IntVar[] vars, IntIterableRangeSet[] ranges){
-        clauseStore.add(vars, ranges);
+    public void addClause(IntVar[] vars, IntIterableRangeSet[] ranges) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isSatisfied() {
-        return clauseStore.isEntailed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClauseStore getClauseStore() {
-        return clauseStore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

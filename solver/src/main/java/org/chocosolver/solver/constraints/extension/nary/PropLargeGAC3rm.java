@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,7 +15,6 @@ import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.iterators.DisposableValueIterator;
 import org.chocosolver.util.objects.setDataStructures.iterable.IntIterableBitSet;
-
 import java.util.Arrays;
 
 /**
@@ -46,17 +45,15 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
         this.size = vs.length;
         this.blocks = new int[size];
         this.offsets = new int[size];
-
         int nbElt = 0;
-
         for (int i = 0; i < size; i++) {
             offsets[i] = vs[i].getLB();
             blocks[i] = nbElt;
             if (!vars[i].hasEnumeratedDomain()) {
                 nbElt += 2;
-            } else nbElt += vars[i].getUB() - vars[i].getLB() + 1;
+            } else
+                nbElt += vars[i].getUB() - vars[i].getLB() + 1;
         }
-
         this.supports = new int[nbElt * size];
         this.seekIter = new DisposableValueIterator[size];
         for (int i = 0; i < size; i++) {
@@ -70,34 +67,19 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
         this(vs, RelationFactory.makeLargeRelation(tuples, vs));
     }
 
-
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if ((evtmask & PropagatorEventType.FULL_PROPAGATION.getMask()) != 0) {
-            for (int i = 0; i < vars.length; i++) {
-                initializeSupports(i);
-            }
-        }
-
-        for (int i = 0; i < size; i++)
-            reviseVar(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public void propagate(int idxVarInProp, int mask) throws ContradictionException {
-        for (int i = 0; i < size; i++)
-            if (idxVarInProp != i) reviseVar(i);
-        if (!vars[idxVarInProp].hasEnumeratedDomain()) {
-            reviseVar(idxVarInProp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
     /**
      * initialize the supports of each value of indexVar
      *
@@ -113,7 +95,8 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
             try {
                 while (it.hasNext()) {
                     val = it.next();
-                    if (lastSupport(indexVar, val)[0] == Integer.MIN_VALUE) { // no supports initialized yet for this value
+                    if (lastSupport(indexVar, val)[0] == Integer.MIN_VALUE) {
+                        // no supports initialized yet for this value
                         currentSupport = seekNextSupport(indexVar, val);
                         if (currentSupport != null) {
                             setSupport(currentSupport);
@@ -132,7 +115,8 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
                 currentSupport = seekNextSupport(indexVar, val);
                 if (currentSupport != null) {
                     setBoundSupport(indexVar, 0, currentSupport);
-                    break; //stop at the first consistent lower bound !
+                    //stop at the first consistent lower bound !
+                    break;
                 }
             }
             vars[indexVar].updateLowerBound(val, this);
@@ -140,7 +124,8 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
                 currentSupport = seekNextSupport(indexVar, val);
                 if (currentSupport != null) {
                     setBoundSupport(indexVar, 1, currentSupport);
-                    break; //stop at the first consistent upper bound !
+                    //stop at the first consistent upper bound !
+                    break;
                 }
             }
             vars[indexVar].updateUpperBound(val, this);
@@ -180,7 +165,8 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
                     currentSupport = seekNextSupport(indexVar, val);
                     if (currentSupport != null) {
                         setBoundSupport(indexVar, 0, currentSupport);
-                        break; //stop at the first consistent lower bound !
+                        //stop at the first consistent lower bound !
+                        break;
                     }
                 }
                 vars[indexVar].updateLowerBound(val, this);
@@ -191,7 +177,8 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
                     currentSupport = seekNextSupport(indexVar, val);
                     if (currentSupport != null) {
                         setBoundSupport(indexVar, 1, currentSupport);
-                        break; //stop at the first consistent upper bound !
+                        //stop at the first consistent upper bound !
+                        break;
                     }
                 }
                 vars[indexVar].updateUpperBound(val, this);
@@ -211,12 +198,10 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
         System.arraycopy(support, 0, supports, (blocks[indexVar] + value - offsets[indexVar]) * size, vars.length);
     }
 
-
     // Store Last(x_i, val) = support
     private void setBoundSupport(int indexVar, int idxBound, int[] support) {
         System.arraycopy(support, 0, supports, (blocks[indexVar] + idxBound) * size, vars.length);
     }
-
 
     // Get Last(x_i, val)
     private int[] getUBport(int indexVar, int value) {
@@ -224,7 +209,6 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
         System.arraycopy(supports, (blocks[indexVar] + value - offsets[indexVar]) * size, resultat, 0, size);
         return resultat;
     }
-
 
     // return the support standing for the lower bound
     // of indexVar if idxBound = 0 or upperbound if idxBound = 1
@@ -245,11 +229,10 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
         return getBoundSupport(indexVar, idxBound);
     }
 
-
     // Is tuple invalid ?
     private boolean isInvalid(int[] tuple) {
-        for (int i = 0; i < size; i++)
-            if (!vars[i].contains(tuple[i])) return true;
+        for (int i = 0; i < size; i++) if (!vars[i].contains(tuple[i]))
+            return true;
         return false;
     }
 
@@ -262,13 +245,15 @@ public class PropLargeGAC3rm extends PropLargeCSP<LargeRelation> {
             seekIter[i] = vars[i].getValueIterator(true);
             if (i != indexVar)
                 currentSupport[i] = seekIter[i].next();
-            else currentSupport[i] = val;
+            else
+                currentSupport[i] = val;
         }
         if (relation.isConsistent(currentSupport)) {
             return currentSupport;
         }
         while (k < vars.length) {
-            if (k == indexVar) k++;
+            if (k == indexVar)
+                k++;
             if (k < vars.length) {
                 if (!seekIter[k].hasNext()) {
                     seekIter[k].dispose();

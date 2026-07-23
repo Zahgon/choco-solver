@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -38,7 +38,6 @@ public class LogStatEveryXXms implements IMonitorInitialize, IMonitorClose {
      * @param duration delay between two outputs, in milliseconds
      */
     public LogStatEveryXXms(final Solver solver, final long duration) {
-
         printer = new Thread(() -> {
             alive = true;
             try {
@@ -56,14 +55,11 @@ public class LogStatEveryXXms implements IMonitorInitialize, IMonitorClose {
 
     @Override
     public void afterInitialize(boolean correct) {
-        if(correct){
-            printer.start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterClose() {
-        alive = false;
-        printer.interrupt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

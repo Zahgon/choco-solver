@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.util;
-
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -19,7 +18,7 @@ import java.util.Deque;
  * @author Charles Prud'homme
  * @since 17/02/11
  */
-public class PoolManager<E>  {
+public class PoolManager<E> {
 
     private Deque<E> elements;
 
@@ -32,14 +31,10 @@ public class PoolManager<E>  {
     }
 
     public E getE() {
-        if (elements.isEmpty()) {
-            return null;
-        } else {
-            return elements.remove();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void returnE(E element) {
-        elements.add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

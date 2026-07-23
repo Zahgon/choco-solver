@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -15,9 +15,7 @@ import org.chocosolver.solver.exception.ContradictionException;
 import org.chocosolver.solver.variables.IntVar;
 import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.util.ESat;
-
 import java.util.BitSet;
-
 import static org.chocosolver.solver.constraints.PropagatorPriority.QUADRATIC;
 import static org.chocosolver.util.tools.ArrayUtils.concat;
 
@@ -41,21 +39,27 @@ public class PropAtMostNValues_BC extends Propagator<IntVar> {
     //***********************************************************************************
     // VARIABLES
     //***********************************************************************************
-
     private int n;
+
     private int nbMaxValues;
+
     private int minValue;
+
     private int minIndex, maxIndex;
+
     private TIntArrayList[] bound;
+
     private TIntArrayList stamp;
+
     private int[] minVal, maxVal;
+
     private BitSet kerRepresentant;
+
     private int[] orderedNodes;
 
     //***********************************************************************************
     // CONSTRUCTORS
     //***********************************************************************************
-
     /**
      * The number of distinct values in vars is at most nValues
      * Performs Bound Consistency in O(n+d) with
@@ -92,7 +96,6 @@ public class PropAtMostNValues_BC extends Propagator<IntVar> {
     //***********************************************************************************
     // Initialization and sort
     //***********************************************************************************
-
     private void computeBounds() throws ContradictionException {
         minIndex = vars[0].getLB();
         maxIndex = vars[0].getUB();
@@ -127,7 +130,6 @@ public class PropAtMostNValues_BC extends Propagator<IntVar> {
     //***********************************************************************************
     // PRUNING
     //***********************************************************************************
-
     private boolean pruneLB() throws ContradictionException {
         int node;
         int min = Integer.MIN_VALUE;
@@ -241,58 +243,21 @@ public class PropAtMostNValues_BC extends Propagator<IntVar> {
     //***********************************************************************************
     // PROPAGATION
     //***********************************************************************************
-
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        boolean hasChanged;
-        do {
-            computeBounds();
-            sortLB();
-            hasChanged = pruneLB();
-            sortUB();
-            hasChanged |= pruneUB();
-        } while (hasChanged);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //***********************************************************************************
     // INFO
     //***********************************************************************************
-
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat isEntailed() {
-        BitSet values = new BitSet(nbMaxValues);
-        BitSet mandatoryValues = new BitSet(nbMaxValues);
-        IntVar v;
-        int ub;
-        int minVal = 0;
-        for (int i = 0; i < n; i++) {
-            if (minVal > vars[i].getLB()) {
-                minVal = vars[i].getLB();
-            }
-        }
-        for (int i = 0; i < n; i++) {
-            v = vars[i];
-            ub = v.getUB();
-            if (v.isInstantiated()) {
-                mandatoryValues.set(ub - minVal);
-            }
-            for (int j = v.getLB(); j <= ub; j++) {
-                values.set(j - minVal);
-            }
-        }
-        if (values.cardinality() <= vars[n].getLB()) {
-            return ESat.TRUE;
-        }
-        if (mandatoryValues.cardinality() > vars[n].getUB()) {
-            return ESat.FALSE;
-        }
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

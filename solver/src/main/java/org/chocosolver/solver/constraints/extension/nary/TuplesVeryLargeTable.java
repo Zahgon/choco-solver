@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -10,7 +10,6 @@
 package org.chocosolver.solver.constraints.extension.nary;
 
 import gnu.trove.map.hash.TIntObjectHashMap;
-
 import org.chocosolver.solver.constraints.extension.Tuples;
 import org.chocosolver.solver.variables.IntVar;
 
@@ -47,20 +46,11 @@ public class TuplesVeryLargeTable extends LargeRelation {
 
     @SuppressWarnings("unchecked")
     public boolean checkTuple(int[] tuple) {
-        TIntObjectHashMap<TIntObjectHashMap> current = supports;
-        int i = 0;
-        while (i < n - 1) {
-            current = current.get(tuple[i++]);
-            if (current == null) {
-                return false;
-            }
-        }
-        current = current.get(tuple[i]);
-        return current != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConsistent(int[] tuple) {
-        return checkTuple(tuple) == feasible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -78,10 +68,7 @@ public class TuplesVeryLargeTable extends LargeRelation {
 
     @Override
     public Tuples convert() {
-        Tuples tuples = new Tuples(feasible);
-        int[] tt = new int[n];
-        tuple(supports, tt, 0, tuples);
-        return tuples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -95,5 +82,4 @@ public class TuplesVeryLargeTable extends LargeRelation {
             }
         }
     }
-
 }

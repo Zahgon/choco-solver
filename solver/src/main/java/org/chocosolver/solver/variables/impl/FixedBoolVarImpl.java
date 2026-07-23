@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -38,66 +38,61 @@ public class FixedBoolVarImpl extends FixedIntVarImpl implements BoolVar {
 
     @Override
     public int getTypeAndKind() {
-        return Variable.BOOL | Variable.CSTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EvtScheduler createScheduler() {
-        return new BoolEvtScheduler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ESat getBooleanValue() {
-        return ESat.eval(constante == 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean setToTrue(ICause cause) throws ContradictionException {
-        return instantiateTo(1, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean setToFalse(ICause cause) throws ContradictionException {
-        return instantiateTo(0, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BoolVar not() {
-        if (!hasNot()) {
-            not = model.boolNotView(this);
-            not._setNot(this);
-        }
-        return not;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void _setNot(BoolVar not) {
-        this.not = not;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLit() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNot() {
-        return not != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNot() {
-        return constante == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNot(boolean isNot) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name + " = " + constante;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,14 +1,13 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
  * See LICENSE file in the project root for full license information.
  */
 package org.chocosolver.memory.trailing.trail.chunck;
-
 
 import org.chocosolver.memory.structure.IOperation;
 import org.chocosolver.memory.trailing.trail.IOperationTrail;
@@ -34,24 +33,15 @@ public class ChunckedOperationTrail extends ChunckedTrail<OperationWorld> implem
      * @param loadfactor how to resize world
      */
     public ChunckedOperationTrail(int ws, int nbWorlds, double loadfactor) {
-            worlds = new OperationWorld[nbWorlds];
-            this.ws = ws;
-            this.loadfactor = loadfactor;
-            worlds[0] = current = new OperationWorld(ws, loadfactor);
+        worlds = new OperationWorld[nbWorlds];
+        this.ws = ws;
+        this.loadfactor = loadfactor;
+        worlds[0] = current = new OperationWorld(ws, loadfactor);
     }
 
     @Override
     public void worldPush(int worldIndex) {
-        if (worlds[worldIndex] == null) {
-            current = new OperationWorld(ws, loadfactor);
-            worlds[worldIndex] = current;
-        } else {
-            current = worlds[worldIndex];
-            current.clear();
-        }
-        if (worldIndex == worlds.length - 1) {
-            resizeWorlds();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void resizeWorlds() {
@@ -63,6 +53,6 @@ public class ChunckedOperationTrail extends ChunckedTrail<OperationWorld> implem
 
     @Override
     public void savePreviousState(IOperation oldValue) {
-        current.savePreviousState(oldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -28,44 +28,27 @@ public interface Interval extends Comparable<Interval> {
      */
     int end();
 
-    /**
-     * Returns the length of this.
-     */
     default int length() {
-        return end() - start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns if this interval is adjacent to the specified interval. <p> Two intervals are
-     * adjacent if either one ends where the other starts.
-     *
-     * @param other - the interval to compare this one to
-     * @return if this interval is adjacent to the specified interval.
-     */
     default boolean isAdjacent(Interval other) {
-        return start() == other.end() || end() == other.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean overlaps(Interval o) {
-        return end() > o.start() && o.end() > start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean overlaps(int start, int end) {
-        return end() > start && end > start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default int compareTo(Interval o) {
-        return compareTo(o.start(), o.end());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default int compareTo(int s, int e) {
-        int d = start() -s;
-        assert (start() > s && d > 0) || (start() < s && d < 0) || (start() == s && d  == 0);
-        if(d == 0){
-            d = end() - e;
-            assert (end() > e && d > 0) || (end() < e && d < 0) || (end() == e && d  == 0);
-        }
-        return Integer.signum(d);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * This file is part of choco-solver, http://choco-solver.org/
  *
- * Copyright (c) 2020, IMT Atlantique. All rights reserved.
+ * Copyright (c) 2026, IMT Atlantique. All rights reserved.
  *
  * Licensed under the BSD 4-clause license.
  *
@@ -17,7 +17,6 @@ import org.chocosolver.solver.variables.events.IntEventType;
 import org.chocosolver.solver.variables.events.PropagatorEventType;
 import org.chocosolver.util.ESat;
 import org.chocosolver.util.tools.ArrayUtils;
-
 import java.util.Arrays;
 import java.util.BitSet;
 
@@ -40,8 +39,11 @@ import java.util.BitSet;
 public class PropInverseChannelBC extends Propagator<IntVar> {
 
     private int minX, minY;
+
     private int n;
+
     private IntVar[] X, Y;
+
     private BitSet toCompute;
 
     public PropInverseChannelBC(IntVar[] X, IntVar[] Y, int minX, int minY) {
@@ -56,42 +58,17 @@ public class PropInverseChannelBC extends Propagator<IntVar> {
 
     @Override
     public int getPropagationConditions(int vIdx) {
-        return IntEventType.boundAndInst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int evtmask) throws ContradictionException {
-        if (PropagatorEventType.isFullPropagation(evtmask)) {
-            for (int i = 0; i < n; i++) {
-                X[i].updateBounds(minX, n - 1 + minX, this);
-                Y[i].updateBounds(minY, n - 1 + minY, this);
-            }
-            toCompute.clear();
-            for (int i = 0; i < n; i++) {
-                boundedFilteringOfX(i);
-                boundedFilteringOfY(i);
-            }
-        }
-        while (!toCompute.isEmpty()) {
-            int next = toCompute.nextSetBit(0);
-            toCompute.clear(next);
-            if (next < n) {
-                boundedFilteringOfX(next);
-            } else {
-                boundedFilteringOfY(next - n);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void propagate(int varIdx, int mask) throws ContradictionException {
-        //bounds
-        if (varIdx < n) {
-            boundedFilteringOfX(varIdx);
-        } else {
-            boundedFilteringOfY(varIdx - n);
-        }
-        forcePropagate(PropagatorEventType.CUSTOM_PROPAGATION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void boundedFilteringOfX(int var) throws ContradictionException {
@@ -140,25 +117,11 @@ public class PropInverseChannelBC extends Propagator<IntVar> {
 
     @Override
     public ESat isEntailed() {
-        boolean allInst = true;
-        for (int i = 0; i < n; i++) {
-            if (!(vars[i].isInstantiated() && vars[i + n].isInstantiated())) {
-                allInst = false;
-            }
-            if (X[i].isInstantiated() && !Y[X[i].getValue() - minX].contains(i + minY)) {
-                return ESat.FALSE;
-            }
-            if (Y[i].isInstantiated() && !X[Y[i].getValue() - minY].contains(i + minX)) {
-                return ESat.FALSE;
-            }
-        }
-        if (allInst) return ESat.TRUE;
-        return ESat.UNDEFINED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Inverse_BC({" + X[0] + "...}{" + Y[0] + "...})";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
